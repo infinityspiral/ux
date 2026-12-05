@@ -109,6 +109,59 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
     max-width: none;
 }
 
+// Vertical rhythm inside case-study columns (design-system tokens space/prose/*):
+//   text → text 16 · anything ↔ media, callout block or new subsection (h3): 24 mobile / 40 desktop.
+// Sibling margins collapse, so two images in a row also sit 40 apart, not 80.
+.content > :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .device-laptop, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
+    margin-block: var(--ds-space-prose-block-mobile);
+
+    @media (min-width: $breakForDesktop) {
+        margin-block: var(--ds-space-prose-block);
+    }
+}
+// A label (h5/h6) directly above a media block belongs to it, so it sits close: 16px, like a label above its list.
+.content > :is(h5, h6) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
+    margin-top: var(--ds-space-prose-paragraph);
+}
+// A label inside an image block (div.full-img > h6 + img) gets the same 16px as a label above a standalone image.
+.full-img > :is(h5, h6) {
+    margin-bottom: var(--ds-space-prose-paragraph);
+}
+// Ordered lists get the same heading spacing as unordered ones (ul + h* already has it).
+ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
+    margin-top: $padding-xs;
+
+    @media (min-width: $breakForDesktop) {
+        margin-top: $padding-sm;
+    }
+}
+// Body lists space like a paragraph: no extra padding above/below, 16 after
+// (collapses into the 40 a following heading or media block brings).
+.content > :is(ul, ol):not(.bubble-list, .user-list) {
+    padding-block: 0;
+    margin-bottom: var(--ds-space-prose-paragraph);
+
+    > li:last-child { margin-bottom: 0; }
+}
+.content > h3:not(:first-child) {
+    margin-top: var(--ds-space-prose-block-mobile);
+
+    @media (min-width: $breakForDesktop) {
+        margin-top: var(--ds-space-prose-block);
+    }
+}
+
+// Graphs sit in the same centered column as the text, so the chart and its legend line up with the copy above.
+.content > .graph-priority {
+    display: block;
+    max-width: $measure;
+    margin-inline: auto;
+}
+// Fixed-width blocks (prototype links, color chips) start at the text column's left edge instead of the container's.
+.content > :is(.figma-prototype, .color-chip) {
+    margin-left: max(0px, calc((100% - #{$measure}) / 2));
+}
+
 small {
     @include typeScale($typeRatio,-1);
   display: block;
@@ -128,8 +181,9 @@ ul ,ol{
 	counter-reset: inst;
 
 }
+// Items in a list sit closer together (8) than paragraphs do (16).
 li {
-	margin-bottom: $gridUnit*2;
+	margin-bottom: var(--ds-space-prose-list-item);
 	counter-increment: inst;
 	padding-left: $gridUnit*2;
 }

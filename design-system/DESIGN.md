@@ -4,7 +4,7 @@
 source: Figma file "UX Portfolio"
 scope: 3 page(s)
 date: 2026-12-05
-nodes-scanned: 2442
+nodes-scanned: 2549
 generator: figma-cli extract
 -->
 
@@ -848,7 +848,7 @@ _6 top-level frame(s)_
           - **tokens: component/stat** · `TEXT` · 360×20 · “tokens: component/stat”
         - **Sample** · `FRAME` · 848×24 · vertical stack · 1 children
           - **3 days** · `TEXT` · 848×24 · “3 days”
-- **Foundations / Spacing** · `FRAME` · 1440×1676 · vertical stack, gap 40px, padding 64px · 3 children
+- **Foundations / Spacing** · `FRAME` · 1440×1844 · vertical stack, gap 40px, padding 64px · 3 children
   - **Section Header** · `FRAME` · 800×112 · vertical stack, gap 16px · 2 children
     - **Spacing** · `TEXT` · 800×48 · “Spacing”
     - **An 8px system. Each value is a straight row of 8px blocks at true size. The row's width is bound to the token, so changing a token changes its block count.** · `TEXT` · 800×48 · “An 8px system. Each value is a straight row of 8px blocks at true size. The row'”
@@ -856,7 +856,7 @@ _6 top-level frame(s)_
     - **Unit** · `FRAME` · 8×8 · horizontal row · 1 children
       - **Block** · `FRAME` · 8×8 · vertical stack
     - **1 block = 8px. A 4px value shows as half a block.** · `TEXT` · 276×20 · “1 block = 8px. A 4px value shows as half a block.”
-  - **Spacing Grid** · `FRAME` · 1312×1336 · horizontal row, gap 24px · 11 children
+  - **Spacing Grid** · `FRAME` · 1312×1504 · horizontal row, gap 24px · 12 children
     - **Space Group / inset** · `FRAME` · 421×400 · vertical stack, gap 16px, padding 24px · 7 children
       - **inset** · `TEXT` · 373×16 · “inset”
       - **Space / space/inset/xs** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
@@ -1125,6 +1125,38 @@ _6 top-level frame(s)_
           - **12px · 1.5 block** · `TEXT` · 200×20 · “12px · 1.5 block”
         - **Bar** · `FRAME` · 12×8 · horizontal row · 16 children
           - **Block** · `FRAME` · 8×8 · vertical stack · ×16
+    - **Space Group / prose** · `FRAME` · 421×344 · vertical stack, gap 16px, padding 24px · 6 children
+      - **prose** · `TEXT` · 373×16 · “prose”
+      - **Space / space/prose/paragraph** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
+        - **Names** · `FRAME` · 200×40 · vertical stack · 2 children
+          - **prose/paragraph** · `TEXT` · 200×20 · “prose/paragraph”
+          - **16px · 2 blocks** · `TEXT` · 200×20 · “16px · 2 blocks”
+        - **Bar** · `FRAME` · 16×8 · horizontal row · 16 children
+          - **Block** · `FRAME` · 8×8 · vertical stack · ×16
+      - **Space / space/prose/label** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
+        - **Names** · `FRAME` · 200×40 · vertical stack · 2 children
+          - **prose/label** · `TEXT` · 200×20 · “prose/label”
+          - **8px · 1 block** · `TEXT` · 200×20 · “8px · 1 block”
+        - **Bar** · `FRAME` · 8×8 · horizontal row · 16 children
+          - **Block** · `FRAME` · 8×8 · vertical stack · ×16
+      - **Space / space/prose/list-item** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
+        - **Names** · `FRAME` · 200×40 · vertical stack · 2 children
+          - **prose/list-item** · `TEXT` · 200×20 · “prose/list-item”
+          - **8px · 1 block** · `TEXT` · 200×20 · “8px · 1 block”
+        - **Bar** · `FRAME` · 8×8 · horizontal row · 16 children
+          - **Block** · `FRAME` · 8×8 · vertical stack · ×16
+      - **Space / space/prose/block** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
+        - **Names** · `FRAME` · 200×40 · vertical stack · 2 children
+          - **prose/block** · `TEXT` · 200×20 · “prose/block”
+          - **40px · 5 blocks** · `TEXT` · 200×20 · “40px · 5 blocks”
+        - **Bar** · `FRAME` · 40×8 · horizontal row · 16 children
+          - **Block** · `FRAME` · 8×8 · vertical stack · ×16
+      - **Space / space/prose/block-mobile** · `FRAME` · 373×40 · horizontal row, gap 16px · 2 children
+        - **Names** · `FRAME` · 200×40 · vertical stack · 2 children
+          - **prose/block-mobile** · `TEXT` · 200×20 · “prose/block-mobile”
+          - **24px · 3 blocks** · `TEXT` · 200×20 · “24px · 3 blocks”
+        - **Bar** · `FRAME` · 24×8 · horizontal row · 16 children
+          - **Block** · `FRAME` · 8×8 · vertical stack · ×16
 
 ### Page: Components
 
@@ -1256,20 +1288,20 @@ _35 top-level frame(s)_
 
 _2 top-level frame(s)_
 
-- **Homepage / Desktop** · `FRAME` · 1440×3667 · vertical stack · 5 children
+- **Homepage / Desktop** · `FRAME` · 1440×3695 · vertical stack · 5 children
   - **Nav** · `INSTANCE` · 1440×60 · horizontal row · instance of Nav
   - **Hero** · `FRAME` · 1440×729 · vertical stack, padding 128/128/64/128px · 1 children
     - **Hero Card** · `INSTANCE` · 600×442 · vertical stack, gap 16px, padding 64/64/80/64px · instance of Hero Card
-  - **Experience** · `FRAME` · 1440×810 · vertical stack, padding 80/0/80/0px · 1 children
-    - **Experience Bubble** · `INSTANCE` · 1200×650 · vertical stack, padding 80/112/80/112px · instance of Experience Bubble
+  - **Experience** · `FRAME` · 1440×838 · vertical stack, padding 80/0/80/0px · 1 children
+    - **Experience Bubble** · `INSTANCE` · 1200×678 · vertical stack, padding 80/112/80/112px · instance of Experience Bubble
   - **Industries & Domains** · `INSTANCE` · 1440×544 · vertical stack, padding 80/112/80/112px · instance of Industries & Domains
   - **Projects** · `INSTANCE` · 1440×1524 · vertical stack, padding 80/112/80/112px · instance of Projects
-- **Homepage / Mobile** · `FRAME` · 375×4793 · vertical stack · 5 children
+- **Homepage / Mobile** · `FRAME` · 375×4901 · vertical stack · 5 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
   - **Hero** · `FRAME` · 375×589 · vertical stack, padding 16px · 1 children
     - **Hero Card** · `INSTANCE` · 343×518 · vertical stack, gap 16px, padding 44/32/32/32px · instance of Hero Card
-  - **Experience** · `FRAME` · 375×762 · vertical stack, padding 0/0/40/0px · 1 children
-    - **Experience Bubble** · `INSTANCE` · 343×722 · vertical stack, padding 16/24/16/24px · instance of Experience Bubble
+  - **Experience** · `FRAME` · 375×870 · vertical stack, padding 16/0/40/0px · 1 children
+    - **Experience Bubble** · `INSTANCE` · 343×814 · vertical stack, padding 16/24/16/24px · instance of Experience Bubble
   - **Industries & Domains** · `INSTANCE` · 375×686 · vertical stack, padding 16/24/16/24px · instance of Industries & Domains
   - **Projects** · `INSTANCE` · 375×2696 · vertical stack, padding 16/24/16/24px · instance of Projects
 
@@ -1279,9 +1311,9 @@ _2 top-level frame(s)_
 
 | Token | Hex | Usage count |
 |---|---|---|
-| background | `#ffffff` | 722 |
-| accent | `#4d85ff` | 661 |
-| text-primary | `#000000` | 522 |
+| background | `#ffffff` | 803 |
+| accent | `#4d85ff` | 741 |
+| text-primary | `#000000` | 533 |
 | surface | `#dddddd` | 122 |
 | accent-alt | `#74b4d0` | 21 |
 | accent-3 | `#f1f5e9` | 14 |
@@ -1462,7 +1494,7 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | blur/12 | FLOAT | 12 |
 | blur/16 | FLOAT | 16 |
 
-### Collection: portfolio-tokens  ·  188 variables  ·  modes: Default
+### Collection: portfolio-tokens  ·  193 variables  ·  modes: Default
 
 | Variable | Type | Default |
 |---|---|---|
@@ -1654,6 +1686,11 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | typography/component/button/size | FLOAT | → var:font-size/15 |
 | typography/component/button/line-height | FLOAT | → var:line-height/20 |
 | typography/component/card/company-line-height | FLOAT | → var:line-height/16 |
+| space/prose/paragraph | FLOAT | → var:space/16 |
+| space/prose/label | FLOAT | → var:space/8 |
+| space/prose/list-item | FLOAT | → var:space/8 |
+| space/prose/block | FLOAT | → var:space/40 |
+| space/prose/block-mobile | FLOAT | → var:space/24 |
 
 ## 5. Typography
 
@@ -4615,6 +4652,51 @@ The block below is the canonical token map. It mirrors the tables above but is u
           "values": {
             "Default": {
               "alias": "line-height/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/prose/paragraph": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/prose/label": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/8",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/prose/list-item": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/8",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/prose/block": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/prose/block-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/24",
               "collection": "portfolio-primitives"
             }
           }

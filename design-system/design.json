@@ -19289,7 +19289,7 @@
             "#f1f5e9"
           ],
           "gap": 40,
-          "h": 1676,
+          "h": 1844,
           "kids": [
             {
               "gap": 16,
@@ -19458,7 +19458,7 @@
             },
             {
               "gap": 24,
-              "h": 1336,
+              "h": 1504,
               "kids": [
                 {
                   "bv": {
@@ -42527,6 +42527,2798 @@
                   "r": 24,
                   "t": "FRAME",
                   "w": 421
+                },
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ]
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "gap": 16,
+                  "h": 344,
+                  "kids": [
+                    {
+                      "bv": {
+                        "fills": [
+                          "portfolio-tokens:color/text/caption"
+                        ],
+                        "fontFamily": [
+                          "portfolio-tokens:typography/family/body"
+                        ],
+                        "fontSize": [
+                          "portfolio-tokens:typography/scale/overline/size"
+                        ],
+                        "fontStyle": [
+                          "portfolio-tokens:typography/style/regular"
+                        ],
+                        "letterSpacing": [
+                          "portfolio-tokens:typography/scale/overline/tracking"
+                        ],
+                        "lineHeight": [
+                          "portfolio-tokens:typography/scale/overline/line-height"
+                        ]
+                      },
+                      "fills": [
+                        "#000000@62"
+                      ],
+                      "h": 16,
+                      "n": "prose",
+                      "t": "TEXT",
+                      "txt": {
+                        "chars": "prose",
+                        "font": "Source Sans 3",
+                        "lh": 15.4,
+                        "ls": 0.66,
+                        "size": 11,
+                        "style": "Regular"
+                      },
+                      "w": 373
+                    },
+                    {
+                      "gap": 16,
+                      "h": 40,
+                      "kids": [
+                        {
+                          "h": 40,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/default"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000"
+                              ],
+                              "h": 20,
+                              "n": "prose/paragraph",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "prose/paragraph",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/caption"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000@62"
+                              ],
+                              "h": 20,
+                              "n": "16px · 2 blocks",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "16px · 2 blocks",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            }
+                          ],
+                          "lm": "VERTICAL",
+                          "n": "Names",
+                          "t": "FRAME",
+                          "w": 200
+                        },
+                        {
+                          "bv": {
+                            "height": "portfolio-tokens:space/inset/sm",
+                            "width": "portfolio-tokens:space/prose/paragraph"
+                          },
+                          "h": 8,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            }
+                          ],
+                          "lm": "HORIZONTAL",
+                          "n": "Bar",
+                          "t": "FRAME",
+                          "w": 16
+                        }
+                      ],
+                      "lm": "HORIZONTAL",
+                      "n": "Space / space/prose/paragraph",
+                      "t": "FRAME",
+                      "w": 373
+                    },
+                    {
+                      "gap": 16,
+                      "h": 40,
+                      "kids": [
+                        {
+                          "h": 40,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/default"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000"
+                              ],
+                              "h": 20,
+                              "n": "prose/label",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "prose/label",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/caption"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000@62"
+                              ],
+                              "h": 20,
+                              "n": "8px · 1 block",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "8px · 1 block",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            }
+                          ],
+                          "lm": "VERTICAL",
+                          "n": "Names",
+                          "t": "FRAME",
+                          "w": 200
+                        },
+                        {
+                          "bv": {
+                            "height": "portfolio-tokens:space/inset/sm",
+                            "width": "portfolio-tokens:space/prose/label"
+                          },
+                          "h": 8,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            }
+                          ],
+                          "lm": "HORIZONTAL",
+                          "n": "Bar",
+                          "t": "FRAME",
+                          "w": 8
+                        }
+                      ],
+                      "lm": "HORIZONTAL",
+                      "n": "Space / space/prose/label",
+                      "t": "FRAME",
+                      "w": 373
+                    },
+                    {
+                      "gap": 16,
+                      "h": 40,
+                      "kids": [
+                        {
+                          "h": 40,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/default"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000"
+                              ],
+                              "h": 20,
+                              "n": "prose/list-item",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "prose/list-item",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/caption"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000@62"
+                              ],
+                              "h": 20,
+                              "n": "8px · 1 block",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "8px · 1 block",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            }
+                          ],
+                          "lm": "VERTICAL",
+                          "n": "Names",
+                          "t": "FRAME",
+                          "w": 200
+                        },
+                        {
+                          "bv": {
+                            "height": "portfolio-tokens:space/inset/sm",
+                            "width": "portfolio-tokens:space/prose/list-item"
+                          },
+                          "h": 8,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            }
+                          ],
+                          "lm": "HORIZONTAL",
+                          "n": "Bar",
+                          "t": "FRAME",
+                          "w": 8
+                        }
+                      ],
+                      "lm": "HORIZONTAL",
+                      "n": "Space / space/prose/list-item",
+                      "t": "FRAME",
+                      "w": 373
+                    },
+                    {
+                      "gap": 16,
+                      "h": 40,
+                      "kids": [
+                        {
+                          "h": 40,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/default"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000"
+                              ],
+                              "h": 20,
+                              "n": "prose/block",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "prose/block",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/caption"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000@62"
+                              ],
+                              "h": 20,
+                              "n": "40px · 5 blocks",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "40px · 5 blocks",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            }
+                          ],
+                          "lm": "VERTICAL",
+                          "n": "Names",
+                          "t": "FRAME",
+                          "w": 200
+                        },
+                        {
+                          "bv": {
+                            "height": "portfolio-tokens:space/inset/sm",
+                            "width": "portfolio-tokens:space/prose/block"
+                          },
+                          "h": 8,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            }
+                          ],
+                          "lm": "HORIZONTAL",
+                          "n": "Bar",
+                          "t": "FRAME",
+                          "w": 40
+                        }
+                      ],
+                      "lm": "HORIZONTAL",
+                      "n": "Space / space/prose/block",
+                      "t": "FRAME",
+                      "w": 373
+                    },
+                    {
+                      "gap": 16,
+                      "h": 40,
+                      "kids": [
+                        {
+                          "h": 40,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/default"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000"
+                              ],
+                              "h": 20,
+                              "n": "prose/block-mobile",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "prose/block-mobile",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/text/caption"
+                                ],
+                                "fontFamily": [
+                                  "portfolio-tokens:typography/family/body"
+                                ],
+                                "fontSize": [
+                                  "portfolio-tokens:typography/scale/body-small/size"
+                                ],
+                                "fontStyle": [
+                                  "portfolio-tokens:typography/style/regular"
+                                ],
+                                "lineHeight": [
+                                  "portfolio-tokens:typography/scale/body-small/line-height"
+                                ]
+                              },
+                              "fills": [
+                                "#000000@62"
+                              ],
+                              "h": 20,
+                              "n": "24px · 3 blocks",
+                              "t": "TEXT",
+                              "txt": {
+                                "chars": "24px · 3 blocks",
+                                "font": "Source Sans 3",
+                                "lh": 20,
+                                "size": 14,
+                                "style": "Regular"
+                              },
+                              "w": 200
+                            }
+                          ],
+                          "lm": "VERTICAL",
+                          "n": "Names",
+                          "t": "FRAME",
+                          "w": 200
+                        },
+                        {
+                          "bv": {
+                            "height": "portfolio-tokens:space/inset/sm",
+                            "width": "portfolio-tokens:space/prose/block-mobile"
+                          },
+                          "h": 8,
+                          "kids": [
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            },
+                            {
+                              "bv": {
+                                "fills": [
+                                  "portfolio-tokens:color/accent/nav"
+                                ],
+                                "height": "portfolio-tokens:space/inset/sm",
+                                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                                "strokes": [
+                                  "portfolio-tokens:color/surface/raised"
+                                ],
+                                "width": "portfolio-tokens:space/inset/sm"
+                              },
+                              "fills": [
+                                "#4d85ff"
+                              ],
+                              "h": 8,
+                              "lm": "VERTICAL",
+                              "n": "Block",
+                              "strokes": [
+                                "#ffffff"
+                              ],
+                              "sw": 1,
+                              "t": "FRAME",
+                              "w": 8
+                            }
+                          ],
+                          "lm": "HORIZONTAL",
+                          "n": "Bar",
+                          "t": "FRAME",
+                          "w": 24
+                        }
+                      ],
+                      "lm": "HORIZONTAL",
+                      "n": "Space / space/prose/block-mobile",
+                      "t": "FRAME",
+                      "w": 373
+                    }
+                  ],
+                  "lm": "VERTICAL",
+                  "n": "Space Group / prose",
+                  "pad": [
+                    24,
+                    24,
+                    24,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "FRAME",
+                  "w": 421
                 }
               ],
               "lm": "HORIZONTAL",
@@ -46551,7 +49343,7 @@
         }
       ],
       "name": "Foundations",
-      "nodeCount": 1717
+      "nodeCount": 1824
     },
     {
       "frames": [
@@ -46564,7 +49356,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 3667,
+          "h": 3695,
           "kids": [
             {
               "bv": {
@@ -46646,7 +49438,7 @@
                 "paddingBottom": "portfolio-tokens:space/section/y",
                 "paddingTop": "portfolio-tokens:space/section/y"
               },
-              "h": 810,
+              "h": 838,
               "kids": [
                 {
                   "bv": {
@@ -46681,7 +49473,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 650,
+                  "h": 678,
                   "lm": "VERTICAL",
                   "mc": "Experience Bubble",
                   "n": "Experience Bubble",
@@ -46712,10 +49504,8 @@
                 "fills": [
                   "portfolio-tokens:color/surface/band-2"
                 ],
-                "paddingBottom": "portfolio-tokens:space/section/y",
                 "paddingLeft": "portfolio-tokens:space/section/x",
-                "paddingRight": "portfolio-tokens:space/section/x",
-                "paddingTop": "portfolio-tokens:space/section/y"
+                "paddingRight": "portfolio-tokens:space/section/x"
               },
               "fills": [
                 "#caece6"
@@ -46774,7 +49564,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 4793,
+          "h": 4901,
           "kids": [
             {
               "bv": {
@@ -46861,9 +49651,10 @@
             },
             {
               "bv": {
-                "paddingBottom": "portfolio-tokens:space/mobile/section-y"
+                "paddingBottom": "portfolio-tokens:space/mobile/section-y",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
               },
-              "h": 762,
+              "h": 870,
               "kids": [
                 {
                   "bv": {
@@ -46898,7 +49689,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 722,
+                  "h": 814,
                   "lm": "VERTICAL",
                   "mc": "Experience Bubble",
                   "n": "Experience Bubble",
@@ -46916,7 +49707,7 @@
               "lm": "VERTICAL",
               "n": "Experience",
               "pad": [
-                0,
+                16,
                 0,
                 40,
                 0
@@ -49300,6 +52091,56 @@
           "values": {
             "Default": {
               "alias": "space/24",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/prose/block",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/prose/block-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/24",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/prose/label",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/8",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/prose/list-item",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/8",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/prose/paragraph",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/16",
               "collection": "portfolio-primitives"
             }
           }
