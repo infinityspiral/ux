@@ -6040,7 +6040,7 @@
                 "#141416"
               ],
               "gap": 16,
-              "h": 622,
+              "h": 610,
               "kids": [
                 {
                   "bv": {
@@ -6073,7 +6073,7 @@
                     "paddingBottom": "portfolio-tokens:space/card/header-bottom",
                     "paddingTop": "portfolio-tokens:space/inset/md"
                   },
-                  "h": 128,
+                  "h": 116,
                   "kids": [
                     {
                       "bv": {
@@ -6134,13 +6134,13 @@
                       "fills": [
                         "#ffffff"
                       ],
-                      "h": 36,
+                      "h": 24,
                       "n": "Title",
                       "t": "TEXT",
                       "txt": {
                         "chars": "Color Compare",
                         "font": "Arimo",
-                        "lh": 36,
+                        "lh": 24,
                         "size": 16,
                         "style": "Bold"
                       },
@@ -52576,7 +52576,7 @@
                           "w": 360
                         },
                         {
-                          "h": 36,
+                          "h": 24,
                           "kids": [
                             {
                               "bv": {
@@ -52599,13 +52599,13 @@
                               "fills": [
                                 "#000000"
                               ],
-                              "h": 36,
+                              "h": 24,
                               "n": "Client Proofing Gallery",
                               "t": "TEXT",
                               "txt": {
                                 "chars": "Client Proofing Gallery",
                                 "font": "Arimo",
-                                "lh": 36,
+                                "lh": 24,
                                 "size": 16,
                                 "style": "Bold"
                               },
@@ -57419,7 +57419,7 @@
           "type": "FLOAT",
           "values": {
             "Default": {
-              "alias": "line-height/36",
+              "alias": "line-height/24",
               "collection": "portfolio-primitives"
             }
           }

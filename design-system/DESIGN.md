@@ -784,8 +784,8 @@ _6 top-level frame(s)_
           - **Card/Title** · `TEXT` · 360×20 · “Card/Title”
           - **Arimo Bold · 16/36** · `TEXT` · 360×20 · “Arimo Bold · 16/36”
           - **tokens: component/card** · `TEXT` · 360×20 · “tokens: component/card”
-        - **Sample** · `FRAME` · 848×36 · vertical stack · 1 children
-          - **Client Proofing Gallery** · `TEXT` · 848×36 · “Client Proofing Gallery”
+        - **Sample** · `FRAME` · 848×24 · vertical stack · 1 children
+          - **Client Proofing Gallery** · `TEXT` · 848×24 · “Client Proofing Gallery”
       - **Type / Component/Card/Company** · `FRAME` · 1232×64 · horizontal row, gap 24px · 2 children
         - **Meta** · `FRAME` · 360×64 · vertical stack, gap 2px · 3 children
           - **Card/Company** · `TEXT` · 360×20 · “Card/Company”
@@ -1224,12 +1224,12 @@ _35 top-level frame(s)_
   - **Background=Light-1, Breakpoint=Desktop** · `COMPONENT` · 1440×260 · vertical stack, padding 80/112/80/112px · 1 children
     - **Content** · `SLOT` · 1216×100 · vertical stack, gap 40px, padding 40px
 - **Project Card** · `COMPONENT_SET` · 5378×549 · 17 children
-  - **Brand=Color Compare, Side=Front** · `COMPONENT` · 347×622 · vertical stack, gap 16px, padding 24px · 3 children
+  - **Brand=Color Compare, Side=Front** · `COMPONENT` · 347×610 · vertical stack, gap 16px, padding 24px · 3 children
     - **Preview** · `FRAME` · 283×254 · vertical stack · 1 children
       - **App Icon** · `FRAME` · 152×152
-    - **Header** · `FRAME` · 283×128 · vertical stack, padding 16/0/24/0px · 3 children
+    - **Header** · `FRAME` · 283×116 · vertical stack, padding 16/0/24/0px · 3 children
       - **Company** · `TEXT` · 283×16 · “InfinitySpiral”
-      - **Title** · `TEXT` · 283×36 · “Color Compare”
+      - **Title** · `TEXT` · 283×24 · “Color Compare”
       - **Tags** · `FRAME` · 283×36 · horizontal row, gap 4px · 4 children
         - **Tag** · `INSTANCE` · 33×22 · horizontal row, padding 4/8/4/8px · instance of Tag
         - **Tag** · `INSTANCE` · 30×22 · horizontal row, padding 4/8/4/8px · instance of Tag
@@ -1879,7 +1879,7 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | space/stack/paragraph | FLOAT | → var:space/32 |
 | size/card/tags-row | FLOAT | → var:size/36 |
 | size/card/preview-height | FLOAT | → var:size/254 |
-| typography/component/card/title-line-height | FLOAT | → var:line-height/36 |
+| typography/component/card/title-line-height | FLOAT | → var:line-height/24 |
 | space/card/header-bottom | FLOAT | → var:space/24 |
 | color/surface/subtle | COLOR | → var:color/neutral/20 |
 | color/surface/table-header | COLOR | → var:color/neutral/40 |
@@ -2011,7 +2011,7 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | body-lg | Source Sans 3 | 16px | 400 | 24px |
 | body-lg-2 | Source Sans 3 | 16px | 700 | 24px |
 | body-lg-3 | Source Sans 3 | 16px | 700 | 20px |
-| body-lg-4 | Arimo | 16px | 700 | 36px |
+| body-lg-4 | Arimo | 16px | 700 | 24px |
 | body-lg-5 | Arimo | 16px | 400 | 16px |
 | body-lg-6 | Source Sans 3 | 16px | 400 | 20.799999237060547px |
 | body | Source Sans 3 | 15px | 600 | 20px |
@@ -2146,12 +2146,12 @@ _no variant properties_
 
 Sample variant structure:
 
-- **Brand=Color Compare, Side=Front** · `COMPONENT` · 347×622 · vertical stack, gap 16px, padding 24px · 3 children
+- **Brand=Color Compare, Side=Front** · `COMPONENT` · 347×610 · vertical stack, gap 16px, padding 24px · 3 children
   - **Preview** · `FRAME` · 283×254 · vertical stack · 1 children
     - **App Icon** · `FRAME` · 152×152
-  - **Header** · `FRAME` · 283×128 · vertical stack, padding 16/0/24/0px · 3 children
+  - **Header** · `FRAME` · 283×116 · vertical stack, padding 16/0/24/0px · 3 children
     - **Company** · `TEXT` · 283×16 · “InfinitySpiral”
-    - **Title** · `TEXT` · 283×36 · “Color Compare”
+    - **Title** · `TEXT` · 283×24 · “Color Compare”
     - **Tags** · `FRAME` · 283×36 · horizontal row, gap 4px · 4 children
       - **Tag** · `INSTANCE` · 33×22 · horizontal row, padding 4/8/4/8px · instance of Tag
       - **Tag** · `INSTANCE` · 30×22 · horizontal row, padding 4/8/4/8px · instance of Tag
@@ -2397,7 +2397,7 @@ The block below is the canonical token map. It mirrors the tables above but is u
       "fontFamily": "Arimo",
       "fontSize": 16,
       "fontWeight": 700,
-      "lineHeight": 36
+      "lineHeight": 24
     },
     "body-lg-5": {
       "fontFamily": "Arimo",
@@ -4742,7 +4742,7 @@ The block below is the canonical token map. It mirrors the tables above but is u
           "type": "FLOAT",
           "values": {
             "Default": {
-              "alias": "line-height/36",
+              "alias": "line-height/24",
               "collection": "portfolio-primitives"
             }
           }

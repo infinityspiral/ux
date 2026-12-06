@@ -12,7 +12,7 @@ require:
     scope: all-variants
   geometry:
     Brand=Color Compare, Side=Front:
-      height: 622
+      height: 610
       tolerance: 2
 axes:
   Brand:
