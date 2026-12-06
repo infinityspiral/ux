@@ -286,12 +286,12 @@
 /* ── Drawer: label above section list ────────────────────────── */
 .ds-nav__drawer-eyebrow {
   font-family: var(--nav-mono);
-  font-size: .75rem; // was .67rem — barely legible at small sizes
-  letter-spacing: .06em;
+  font-size: 1.2rem; // was .75rem = 7.5px with the 10px root, too small to read
+  font-weight: 600;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--nav-muted);
-  padding: 8px 16px 4px;
-  opacity: .65; // was .55 — a touch more legible
+  color: var(--nav-muted); // full opacity: #999 on #0d0d0d is ~6.9:1 (WCAG AA needs 4.5:1)
+  padding: 16px 16px 4px;
 }
 
 /* ── Drawer: shared link + toggle ────────────────────────────── */
@@ -465,6 +465,9 @@
 /* dot indicator */
 .ds-section-nav__dot {
   width: 6px; height: 6px;
+  // 10px slot per dot: the active dot scales to 9.6px (transform doesn't
+  // affect layout), so this keeps it clear of its label like the others
+  margin-inline: 2px;
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
@@ -479,8 +482,64 @@
   opacity: .7;
   transition: opacity .15s;
 }
-.ds-section-nav__link:hover .ds-section-nav__label,
-.ds-section-nav__link.is-active .ds-section-nav__label { opacity: 1; }
+/* full-opacity hover/active labels are set in the expanded-state rules
+   below; a bare rule here kept the active label visible while collapsing */
+
+/* compact by default: dots only, so it stays clear of the content.
+   Labels slide out on hover or keyboard focus (:focus-visible, so a mouse
+   click on a link does not hold it open). On page load navbar.js
+   adds .is-expanded so visitors see the full list first, then it
+   collapses. Collapsing: labels fade out first (.15s), then the gap,
+   width and padding shrink, so text never slides into the dots.
+   Expanding: space opens first, then the labels fade in. */
+.ds-section-nav {
+  padding: 4px;
+  transition: opacity .3s ease, background .3s, border-color .3s, padding .25s ease .15s;
+}
+.ds-section-nav__link {
+  gap: 0;
+  padding: 8px;
+  transition: color .15s, background .15s, gap .25s ease .15s;
+}
+.ds-section-nav__label {
+  max-width: 0;
+  overflow: hidden;
+  // line-height is 10px under 14px text, so the clip box needs room for
+  // descenders (y, g, p); the negative margin keeps the row height unchanged
+  padding-block: 4px;
+  margin-block: -4px;
+  opacity: 0;
+  transition: opacity .15s ease, max-width .35s ease .15s;
+}
+.ds-section-nav__divider { margin: 4px; }
+
+.ds-section-nav.is-expanded,
+.ds-section-nav:hover,
+.ds-section-nav:has(:focus-visible) {
+  padding: 8px;
+  transition: opacity .3s ease, background .3s, border-color .3s, padding .2s ease;
+}
+.ds-section-nav.is-expanded .ds-section-nav__link,
+.ds-section-nav:hover .ds-section-nav__link,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link {
+  gap: 8px;
+  transition: color .15s, background .15s, gap .2s ease;
+}
+.ds-section-nav.is-expanded .ds-section-nav__label,
+.ds-section-nav:hover .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__label {
+  max-width: 20em;
+  opacity: .7;
+  transition: max-width .3s ease, opacity .2s ease .1s;
+}
+.ds-section-nav:hover .ds-section-nav__link:hover .ds-section-nav__label,
+.ds-section-nav.is-expanded .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:hover .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link:focus-visible .ds-section-nav__label { opacity: 1; }
+.ds-section-nav.is-expanded .ds-section-nav__divider,
+.ds-section-nav:hover .ds-section-nav__divider,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__divider { margin: 4px 8px; }
 
 /* thin divider between items */
 .ds-section-nav__divider {
@@ -493,12 +552,28 @@
 @media (max-width: 767px) { .ds-section-nav { display: none !important; } }
 
 @media (max-width: 767px) {
-  // force dark mode on mobile
+  // force dark mode on mobile. Switch the tokens too, so drawer parts that
+  // read them (eyebrow, Main menu button, borders) get light-on-dark colours.
+  .ds-nav {
+    --nav-bg:          #0d0d0d;
+    --nav-border:      rgba(255,255,255,.08);
+    --nav-text:        #f0f0f0;
+    --nav-muted:       #999999;
+    --nav-accent:      #4d8aff;
+    --nav-dropdown-bg: #1a1a1a;
+  }
   .ds-nav__logo-wordmark, .ds-nav__drawer-link,.ds-nav,.ds-nav__drawer-panel .ds-nav__drawer-link{
     background: #0d0d0d; color: #f0f0f0;
   }
   .ds-nav__burger span {
     background: #f0f0f0;
+  }
+  // the force-dark rule above flattens every link, so restore the current
+  // section: accent text (~6:1 on #0d0d0d) plus a tinted row and a bar
+  .ds-nav__drawer-panel .ds-nav__drawer-link.is-active {
+    color: var(--nav-accent);
+    background: rgba(77,138,255,.14);
+    box-shadow: inset 3px 0 0 var(--nav-accent);
   }
 
 }

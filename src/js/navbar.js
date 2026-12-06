@@ -176,7 +176,18 @@ window.addEventListener('load', () => {
         sectionNavEl.appendChild(a)
       })
 
-      sectionNavEl.classList.add('is-visible')
+      // Show the full list on arrival, then shrink to dots so it stays
+      // out of the content. Hover or focus opens it again.
+      // Scrolling collapses it straight away, so it never sits over the
+      // content someone has started reading.
+      sectionNavEl.classList.add('is-visible', 'is-expanded')
+      const collapseIntro = () => {
+        clearTimeout(introTimer)
+        window.removeEventListener('scroll', collapseIntro)
+        sectionNavEl.classList.remove('is-expanded')
+      }
+      const introTimer = setTimeout(collapseIntro, 1500)
+      window.addEventListener('scroll', collapseIntro, { passive: true })
 
       /* ── Build mobile drawer section panel ─────────────────────── */
       sections.forEach(sec => {

@@ -3425,12 +3425,12 @@ blockquote {
 /* ── Drawer: label above section list ────────────────────────── */
 .ds-nav__drawer-eyebrow {
   font-family: var(--nav-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--nav-muted);
-  padding: 8px 16px 4px;
-  opacity: 0.65;
+  padding: 16px 16px 4px;
 }
 
 /* ── Drawer: shared link + toggle ────────────────────────────── */
@@ -3660,6 +3660,7 @@ blockquote {
 .ds-section-nav__dot {
   width: 6px;
   height: 6px;
+  margin-inline: 2px;
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
@@ -3678,9 +3679,73 @@ blockquote {
   transition: opacity 0.15s;
 }
 
-.ds-section-nav__link:hover .ds-section-nav__label,
-.ds-section-nav__link.is-active .ds-section-nav__label {
+/* full-opacity hover/active labels are set in the expanded-state rules
+   below; a bare rule here kept the active label visible while collapsing */
+/* compact by default: dots only, so it stays clear of the content.
+   Labels slide out on hover or keyboard focus (:focus-visible, so a mouse
+   click on a link does not hold it open). On page load navbar.js
+   adds .is-expanded so visitors see the full list first, then it
+   collapses. Collapsing: labels fade out first (.15s), then the gap,
+   width and padding shrink, so text never slides into the dots.
+   Expanding: space opens first, then the labels fade in. */
+.ds-section-nav {
+  padding: 4px;
+  transition: opacity 0.3s ease, background 0.3s, border-color 0.3s, padding 0.25s ease 0.15s;
+}
+
+.ds-section-nav__link {
+  gap: 0;
+  padding: 8px;
+  transition: color 0.15s, background 0.15s, gap 0.25s ease 0.15s;
+}
+
+.ds-section-nav__label {
+  max-width: 0;
+  overflow: hidden;
+  padding-block: 4px;
+  margin-block: -4px;
+  opacity: 0;
+  transition: opacity 0.15s ease, max-width 0.35s ease 0.15s;
+}
+
+.ds-section-nav__divider {
+  margin: 4px;
+}
+
+.ds-section-nav.is-expanded,
+.ds-section-nav:hover,
+.ds-section-nav:has(:focus-visible) {
+  padding: 8px;
+  transition: opacity 0.3s ease, background 0.3s, border-color 0.3s, padding 0.2s ease;
+}
+
+.ds-section-nav.is-expanded .ds-section-nav__link,
+.ds-section-nav:hover .ds-section-nav__link,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link {
+  gap: 8px;
+  transition: color 0.15s, background 0.15s, gap 0.2s ease;
+}
+
+.ds-section-nav.is-expanded .ds-section-nav__label,
+.ds-section-nav:hover .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__label {
+  max-width: 20em;
+  opacity: 0.7;
+  transition: max-width 0.3s ease, opacity 0.2s ease 0.1s;
+}
+
+.ds-section-nav:hover .ds-section-nav__link:hover .ds-section-nav__label,
+.ds-section-nav.is-expanded .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:hover .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link.is-active .ds-section-nav__label,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__link:focus-visible .ds-section-nav__label {
   opacity: 1;
+}
+
+.ds-section-nav.is-expanded .ds-section-nav__divider,
+.ds-section-nav:hover .ds-section-nav__divider,
+.ds-section-nav:has(:focus-visible) .ds-section-nav__divider {
+  margin: 4px 8px;
 }
 
 /* thin divider between items */
@@ -3697,12 +3762,25 @@ blockquote {
   }
 }
 @media (max-width: 767px) {
+  .ds-nav {
+    --nav-bg: #0d0d0d;
+    --nav-border: rgba(255,255,255,.08);
+    --nav-text: #f0f0f0;
+    --nav-muted: #999999;
+    --nav-accent: #4d8aff;
+    --nav-dropdown-bg: #1a1a1a;
+  }
   .ds-nav__logo-wordmark, .ds-nav__drawer-link, .ds-nav, .ds-nav__drawer-panel .ds-nav__drawer-link {
     background: #0d0d0d;
     color: #f0f0f0;
   }
   .ds-nav__burger span {
     background: #f0f0f0;
+  }
+  .ds-nav__drawer-panel .ds-nav__drawer-link.is-active {
+    color: var(--nav-accent);
+    background: rgba(77, 138, 255, 0.14);
+    box-shadow: inset 3px 0 0 var(--nav-accent);
   }
 }
 .sweden {
