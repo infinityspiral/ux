@@ -1,3 +1,16 @@
+// A project page opened from a homepage card fades in (the flag is set in _header.pug).
+@keyframes pageEnter {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+// Same colour as the homepage veil (.card-zoom-veil), so the hand-off has no white flash.
+html.page-enter {
+	background: $color-bg-1;
+}
+html.page-enter body {
+	animation: pageEnter 0.5s ease-out both;
+}
+
 @keyframes heroAnimation {
 	from {
 		opacity: 1;

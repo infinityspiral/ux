@@ -859,6 +859,53 @@ section.bg-dark-3 {
 			}
 		}
 	}
+
+	// Desktop click (js/card-zoom.js): the card grows toward the viewer above a veil that
+	// fades the page out, then the project page opens. It stays on its screenshot side even
+	// if the pointer slips off while it moves.
+	&.is-launching {
+		position: relative;
+		z-index: 1101;
+		// Grows until it covers the screen. It stays opaque; its ::after washes it to the
+		// project page's background colour on the way, so the page fades in out of the card.
+		transition: transform 0.55s cubic-bezier(0.55, 0, 0.3, 1);
+		pointer-events: none;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 2;
+			border-radius: inherit;
+			background: $color-bg-1;
+			opacity: 0;
+			animation: cardWash 0.4s ease-in 0.1s forwards;
+		}
+
+		.project-flip__inner {
+			transform: rotateY(180deg);
+		}
+	}
+}
+@keyframes cardWash {
+	to { opacity: 1; }
+}
+// Lifted above the sticky nav (z-index 1000) while a card zooms; see js/card-zoom.js.
+.is-zoom-host {
+	z-index: 1101;
+}
+.card-zoom-veil {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	background: $color-bg-1;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.35s ease-out;
+
+	&.is-visible {
+		opacity: 1;
+	}
 }
 .features {
 	display: grid;

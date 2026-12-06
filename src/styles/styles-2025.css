@@ -2255,6 +2255,47 @@ section.bg-dark-3::before {
     opacity: 1;
   }
 }
+.project-flip.is-launching {
+  position: relative;
+  z-index: 1101;
+  transition: transform 0.55s cubic-bezier(0.55, 0, 0.3, 1);
+  pointer-events: none;
+}
+.project-flip.is-launching::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: #f1f5e9;
+  opacity: 0;
+  animation: cardWash 0.4s ease-in 0.1s forwards;
+}
+.project-flip.is-launching .project-flip__inner {
+  transform: rotateY(180deg);
+}
+
+@keyframes cardWash {
+  to {
+    opacity: 1;
+  }
+}
+.is-zoom-host {
+  z-index: 1101;
+}
+
+.card-zoom-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: #f1f5e9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease-out;
+}
+.card-zoom-veil.is-visible {
+  opacity: 1;
+}
 
 .features {
   display: grid;
@@ -3734,6 +3775,22 @@ blockquote {
 }
 .flag span {
   font-size: 1.2rem;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html.page-enter {
+  background: #f1f5e9;
+}
+
+html.page-enter body {
+  animation: pageEnter 0.5s ease-out both;
 }
 
 @keyframes heroAnimation {
