@@ -598,13 +598,13 @@ section.bg-dark-3 {
 		display: flex;
 		flex-flow: column;
 		align-items: flex-start;
-		font-size: 2rem;
+		font-size: var(--ds-typography-component-card-size-desktop);
 		font-weight: bold;
 		font-family: $fontHeading;
 		// own line height (not the 36px body one) so a title that wraps stays one block
 		line-height: var(--ds-typography-component-card-title-line-height);
         @media (max-width: $breakForTablet) {
-    		font-size: 1.6rem;
+    		font-size: var(--ds-typography-component-card-size);
         }
 	.company {
 		font-weight: 400;

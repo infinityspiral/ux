@@ -670,6 +670,7 @@ template {
   --ds-typography-component-card-company-line-height: var(--ds-p-line-height-16);
   --ds-typography-component-card-company-tracking: var(--ds-p-tracking-0-15);
   --ds-typography-component-card-size: var(--ds-p-font-size-16);
+  --ds-typography-component-card-size-desktop: var(--ds-p-font-size-20);
   --ds-typography-component-card-title-line-height: var(--ds-p-line-height-24);
   --ds-typography-component-comparison-table-cell-line-height: var(--ds-p-line-height-21);
   --ds-typography-component-comparison-table-cell-size: var(--ds-p-font-size-14);
@@ -1789,7 +1790,7 @@ section.bg-dark-3::before {
   display: flex;
   flex-flow: column;
   align-items: flex-start;
-  font-size: 2rem;
+  font-size: var(--ds-typography-component-card-size-desktop);
   font-weight: bold;
   font-family: "Arimo", serif;
   line-height: var(--ds-typography-component-card-title-line-height);
@@ -1804,7 +1805,7 @@ section.bg-dark-3::before {
   .bg-dark-2 a.project .title,
   .bg-dark-3 a.project .title,
   .project-flip .project .title {
-    font-size: 1.6rem;
+    font-size: var(--ds-typography-component-card-size);
   }
 }
 .project .title .company,
