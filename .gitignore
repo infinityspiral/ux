@@ -10,3 +10,4 @@ output
 *.swp
 coverage
 claude
+styles/*.css.map
