@@ -594,13 +594,15 @@ section.bg-dark-3 {
 		box-shadow: none;
     }
 	.title {
-		margin-bottom: 0;
+		margin-bottom: var(--ds-space-gap-sm); // keeps the tags apart now the line box is tighter
 		display: flex;
 		flex-flow: column;
 		align-items: flex-start;
 		font-size: 2rem;
 		font-weight: bold;
 		font-family: $fontHeading;
+		// own line height (not the 36px body one) so a title that wraps stays one block
+		line-height: var(--ds-typography-component-card-title-line-height);
         @media (max-width: $breakForTablet) {
     		font-size: 1.6rem;
         }
@@ -612,6 +614,12 @@ section.bg-dark-3 {
 		line-height: 1;
 		margin-top: 16px;
 		text-shadow: 1px 1px rgba(0, 0, 0, .2);
+	}
+	// Third line under the project name ("Enterprise Applications"), muted like the company name.
+	.card-subtitle {
+		@include ds-text-scale-body-small;
+		opacity: .65;
+		margin-top: var(--ds-space-gap-2xs);
 	}
 		small {
 			font-weight: normal;
@@ -702,6 +710,11 @@ section.bg-dark-3 {
 
 
 	}
+	// Asset Object case study: Aprimo front, its own screenshot on the back
+	&.aprimo-asset.project--back .preview {
+		background: url("../images/aprimo/ooux/fidelity-page.jpg") no-repeat top left;
+		background-size: cover;
+	}
 	&.proofing-gallery {
 		background: #232323;
 
@@ -729,7 +742,7 @@ section.bg-dark-3 {
 			background: darken(white, 5%);
 
 			.preview {
-				background: url("../images/colorcompare/04-stage3-eyedropper-markers.jpg") no-repeat left top;
+				background: url("../images/colorcompare/06-hsl-face1.jpg") no-repeat left top;
 				background-size: cover;
 			}
 		}

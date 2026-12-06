@@ -670,7 +670,7 @@ template {
   --ds-typography-component-card-company-line-height: var(--ds-p-line-height-16);
   --ds-typography-component-card-company-tracking: var(--ds-p-tracking-0-15);
   --ds-typography-component-card-size: var(--ds-p-font-size-16);
-  --ds-typography-component-card-title-line-height: var(--ds-p-line-height-36);
+  --ds-typography-component-card-title-line-height: var(--ds-p-line-height-24);
   --ds-typography-component-comparison-table-cell-line-height: var(--ds-p-line-height-21);
   --ds-typography-component-comparison-table-cell-size: var(--ds-p-font-size-14);
   --ds-typography-component-comparison-table-head-line-height: var(--ds-p-line-height-36);
@@ -1116,6 +1116,16 @@ ul li {
   margin-bottom: 0;
   padding-top: 0;
   padding-bottom: 0;
+}
+
+.overline--subtitle {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-scale-body-small-size);
+  line-height: var(--ds-typography-scale-body-small-line-height);
+  font-weight: var(--ds-typography-style-regular);
+  color: var(--ds-color-text-caption);
+  margin-top: 0;
+  margin-bottom: var(--ds-space-gap-sm);
 }
 
 .section-overline {
@@ -1775,13 +1785,14 @@ section.bg-dark-3::before {
 .bg-dark-2 a.project .title,
 .bg-dark-3 a.project .title,
 .project-flip .project .title {
-  margin-bottom: 0;
+  margin-bottom: var(--ds-space-gap-sm);
   display: flex;
   flex-flow: column;
   align-items: flex-start;
   font-size: 2rem;
   font-weight: bold;
   font-family: "Arimo", serif;
+  line-height: var(--ds-typography-component-card-title-line-height);
 }
 @media (max-width: 767px) {
   .project .title,
@@ -1812,6 +1823,22 @@ section.bg-dark-3::before {
   line-height: 1;
   margin-top: 16px;
   text-shadow: 1px 1px rgba(0, 0, 0, 0.2);
+}
+.project .title .card-subtitle,
+.bg-neutral a.project .title .card-subtitle,
+.bg-light-1 a.project .title .card-subtitle,
+.bg-light-2 a.project .title .card-subtitle,
+.bg-light-3 a.project .title .card-subtitle,
+.bg-light-4 a.project .title .card-subtitle,
+.bg-dark-2 a.project .title .card-subtitle,
+.bg-dark-3 a.project .title .card-subtitle,
+.project-flip .project .title .card-subtitle {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-scale-body-small-size);
+  line-height: var(--ds-typography-scale-body-small-line-height);
+  font-weight: var(--ds-typography-style-regular);
+  opacity: 0.65;
+  margin-top: var(--ds-space-gap-2xs);
 }
 .project .title small,
 .bg-neutral a.project .title small,
@@ -2057,6 +2084,18 @@ section.bg-dark-3::before {
   background: url("../images/aprimo/qc-figma2.jpg") no-repeat top center;
   background-size: cover;
 }
+.project.aprimo-asset.project--back .preview,
+.bg-neutral a.project.aprimo-asset.project--back .preview,
+.bg-light-1 a.project.aprimo-asset.project--back .preview,
+.bg-light-2 a.project.aprimo-asset.project--back .preview,
+.bg-light-3 a.project.aprimo-asset.project--back .preview,
+.bg-light-4 a.project.aprimo-asset.project--back .preview,
+.bg-dark-2 a.project.aprimo-asset.project--back .preview,
+.bg-dark-3 a.project.aprimo-asset.project--back .preview,
+.project-flip .project.aprimo-asset.project--back .preview {
+  background: url("../images/aprimo/ooux/fidelity-page.jpg") no-repeat top left;
+  background-size: cover;
+}
 .project.proofing-gallery,
 .bg-neutral a.project.proofing-gallery,
 .bg-light-1 a.project.proofing-gallery,
@@ -2146,7 +2185,7 @@ section.bg-dark-3::before {
 .bg-dark-2 a.project.colorcompare.project--back .preview,
 .bg-dark-3 a.project.colorcompare.project--back .preview,
 .project-flip .project.colorcompare.project--back .preview {
-  background: url("../images/colorcompare/04-stage3-eyedropper-markers.jpg") no-repeat left top;
+  background: url("../images/colorcompare/06-hsl-face1.jpg") no-repeat left top;
   background-size: cover;
 }
 .project.aquent,

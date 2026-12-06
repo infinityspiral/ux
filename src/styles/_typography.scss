@@ -257,6 +257,13 @@ ol li {
   padding-top: 0;
   padding-bottom: 0;
 }
+// Third heading line on a case study (e.g. "Enterprise Applications"): reads as a subtitle under the project name.
+.overline--subtitle {
+  @include ds-text-scale-body-small;
+  color: var(--ds-color-text-caption);
+  margin-top: 0; // the two lines' own leading gives the gap to the project line
+  margin-bottom: var(--ds-space-gap-sm); // room before the tags
+}
 // Small label above a section heading (design-system overline style).
 .section-overline {
   @include ds-text-scale-label-overline;

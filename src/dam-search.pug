@@ -7,7 +7,8 @@ body
                 .content
                     h2.overline Aprimo
                     //a(href='https://chrome.google.com/webstore/detail/aprimo-quickconnect/lgifolfphnohppapdhljncfahjaedmea' target='_blank') Chrome Web Store - QuickConnect
-                    p.overline DAM & Marketing Ops Applications
+                    p.overline DAM Search Legacy Conversion
+                    p.overline.overline--subtitle Enterprise Web Applications
                     .tags
                         .tag.ux UX
                         .tag.ui UI
@@ -298,92 +299,5 @@ body
                         li Speed up design decisions and prototyping
                         li Allow development teams to work on new competitive features vs supporting decades old flows
                         li Reduce load and training for customer support by supporting fewer products
-
-            section.bg-white(data-title="Bonus: Managing Complexity")
-                .content
-                    h3 More on Managing complex design decisions with OOUX
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/navigation.png' width='1200' height='598' style='width: 100%;')
-                    small.caption Object map: how content items connect in PM vs DAM. Dashed lines represent broken functionality of the same object in PM vs DAM.
-                    p Content items are used throughout all of Aprimo's enterprise level applications so even the smallest change has the potential to break consistency and functionality across the entire platform of apps. Additionally content items are represented across different levels of fidelity inside different features.
-                    //- one asset in three component views, cut from images/aprimo/ooux/fidelity.jpg
-                    .fidelity-views
-                        .fidelity-views__row
-                            div
-                                h6 Card view
-                                img.ui-shot(src='images/aprimo/ooux/fidelity-card.jpg' width='440' height='480' alt='Asset card with its parts labeled: selections and actions, preview, type, title, metadata, child object shortcuts, status messaging')
-                            div
-                                h6 Grid view
-                                img.ui-shot(src='images/aprimo/ooux/fidelity-grid.jpg' width='1037' height='368' alt='The same asset as rows in a grid view')
-                        div
-                            h6 Page view
-                            img.ui-shot(src='images/aprimo/ooux/fidelity-page.jpg' width='1406' height='710' alt='A collection page in Aprimo showing assets as cards')
-
-                    h6 Affected Applications
-                    ul
-                        li DAM
-                        li Marketing Ops
-                        li Legacy Apps
-                        li Browser Plugins
-
-                    h6 Fidelity Levels of a Content Item
-                    ul
-                        li Card
-                        li List/Table Row
-                        li NEW - Intermediate Preview
-                        li Full Detail Page
-
-
-            section.bg-light-1
-                .content
-                    h3 Building consistency across fidelity.
-                    //- OOUX architecture view, cut from images/aprimo/ooux/ci-board.jpg
-                    .fidelity-views
-                        .fidelity-views__row.fidelity-views__row--architecture
-                            div
-                                h6 Attributes
-                                img.ui-shot(src='images/aprimo/ooux/ci-attributes.jpg' width='348' height='827' alt='Content item attributes in order: thumbnail, content type, title, state, general meta, type specific meta, custom meta, status/warning')
-                            div
-                                h6 Card mapping
-                                img.ui-shot(src='images/aprimo/ooux/ci-card-map.jpg' width='658' height='423' alt='Asset card with each region labeled: preview/type/title, metadata, actions, status actions, selection/status/state')
-                                small.caption Orange is OOUX core content: unique values like a name, ID or image. Pink is OOUX metadata: values you can sort and filter, like dates.
-                    p The trick to getting any object to feel similar across various levels of fidelity is to keep the order of properies and provide similar styling callbacks. To compare all the instances of content items I audited the visibility and order of attributes using Object Maps.
-                    //- attribute comparison, cut from images/aprimo/ooux/ci-comp.jpg
-                    .fidelity-views
-                        .fidelity-views__row.fidelity-views__row--thirds
-                            div
-                                h6 PM card view
-                                img.ui-shot(src='images/aprimo/ooux/ci-comp-pm-card.jpg' width='348' height='834' alt='Attributes shown on the PM card: thumbnail, content type, title, general meta')
-                            div
-                                h6 DAM card view
-                                img.ui-shot(src='images/aprimo/ooux/ci-comp-dam-card.jpg' width='352' height='834' alt='Attributes shown on the DAM card: thumbnail, content type, title, general meta, type specific meta, custom meta')
-                            div
-                                h6 Detail page view
-                                img.ui-shot(src='images/aprimo/ooux/ci-comp-detail-page.jpg' width='350' height='834' alt='Attributes shown on the detail page: thumbnail, content type, title, general meta, type specific meta')
-
-            section.bg-white
-                .content
-                    h3 Object Maps
-                    p Mapping out the information architecture for core objects with OOUX inside AirTable allowed me to track variations of how a content item appears across the platform and between features. It's a methodical way to uncover decades of inconsistency and flag missing expected functionality that is critical to making things feel intuitive. Mapping objects this way also provides a chance to consolidate code and point out opportunities for reusable components.
-
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/qc-attributes-grid.jpg' width='2204' height='1667' style='width: 100%;')
-            section.bg-light-1
-                .content
-                    h3 Preventing Future Chaos
-                    p By tracking parents or children of ojects in OOUX I also knew which related objects would also need consideration if any functionality changed. For example what should happen to a user-created content item in the system if the user who created it is removed? Should it get removed as well or just display a missing token where the source link is normally?
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/object-map.png' width='2560' height='1393' style='width: 100%;')
-
-            section.bg-white
-                .content
-                    h3 Tracking Complex Decisions
-                    p Tracking objects in AirTable allowed me to tag object properties with release data so I could dynamically filter on what's really necessary. I also attached questions that needed to be sent to various groups or flagged for validation.
-
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/open-questions.jpg' width='1415' height='994' style='width: 100%;')
-
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/questions.jpg' width='1600' height='1005' style='width: 100%;')
 
 include _footer.pug
