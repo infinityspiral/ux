@@ -1348,6 +1348,42 @@ blockquote {
 .video-container {
   @media (max-width: $breakForTablet) {
     padding: $gridUnit*4 0;
+
+    // a static image narrower than the column: center it
+    img {
+      display: block;
+      margin-inline: auto;
+    }
+  }
+
+  // phone mockup (230x480 still / video with an off-white border)
+  &--phone {
+    position: relative;
+
+    img, video {
+      position: relative; // paints above the glow
+      // trim the off-white border to the phone's rounded outline so the glow below shows
+      // (measured: ~5px border, ~26px top / ~30px bottom corners)
+      clip-path: inset(5px 3px 6px round 26px 26px 30px 30px);
+    }
+
+    // soft white glow under the phone, fading into the page texture
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(100vw, 480px);
+      height: 100%; // mobile: the container's 32px padding gives the glow room above and below
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgb(255 255 255 / .85), rgb(255 255 255 / .45) 60%, rgb(255 255 255 / 0));
+      pointer-events: none;
+    }
+    @media (min-width: $breakForTablet) {
+      &::before {
+        height: calc(100% + 64px); // no padding here: same room as mobile
+      }
+    }
   }
 
 	video {

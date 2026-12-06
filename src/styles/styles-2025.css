@@ -2725,6 +2725,33 @@ blockquote {
   .video-container {
     padding: 32px 0;
   }
+  .video-container img {
+    display: block;
+    margin-inline: auto;
+  }
+}
+.video-container--phone {
+  position: relative;
+}
+.video-container--phone img, .video-container--phone video {
+  position: relative;
+  clip-path: inset(5px 3px 6px round 26px 26px 30px 30px);
+}
+.video-container--phone::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 480px);
+  height: 100%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+@media (min-width: 767px) {
+  .video-container--phone::before {
+    height: calc(100% + 64px);
+  }
 }
 .video-container video {
   display: none;
