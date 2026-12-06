@@ -1,0 +1,349 @@
+// Case-study figures built from split pieces instead of one composite image, so text stays
+// readable on phones: framed image rows that stack on mobile, numbered legends, a stage timeline
+// and attention-flow step lists. Used on the Color Compare page.
+
+// Colours of the Color Compare visuals (docs/visuals/build_visuals.py in that repo), so the
+// HTML parts match the badges and callouts baked into the cropped images.
+// Not in the Figma token set yet.
+.split-figure,
+.cc-timeline {
+	--cc-accent: #ff6b3d;
+	--cc-accent-text: #b23c14;
+	--cc-accent-tint: #fff1ec;
+	--cc-ref-text: #2f4a80;
+	--cc-ref-tint: #eef2fa;
+	--cc-good-text: #1e7a4a;
+	--cc-good-tint: #e9f6ee;
+}
+
+.split-figure {
+	display: flex;
+	flex-direction: column;
+	// Parts of one figure (lede, image row, legend) sit 16 apart; separate groups get block spacing.
+	gap: var(--ds-space-prose-paragraph);
+	margin-block: var(--ds-space-prose-block-mobile);
+
+	> .split-figure__group + .split-figure__group {
+		margin-top: calc(var(--ds-space-prose-block-mobile) - var(--ds-space-prose-paragraph));
+
+		@media (min-width: $breakForDesktop) {
+			margin-top: calc(var(--ds-space-prose-block) - var(--ds-space-prose-paragraph));
+		}
+	}
+	img {
+		display: block;
+		width: 100%;
+	}
+	small.caption {
+		display: block;
+		margin-top: var(--ds-space-prose-label);
+	}
+	@media (min-width: $breakForDesktop) {
+		margin-block: var(--ds-space-prose-block);
+	}
+}
+// A closing caption belongs to its figure: 8px under it, like small.caption under a lone image
+// (_typography.scss); the caption then carries the block spacing to what follows.
+.content > :is(.split-figure, ol.cc-timeline):has(+ small.caption) {
+	margin-bottom: var(--ds-space-prose-label);
+}
+// A section heading directly above a figure sits at text distance, not block distance.
+.content > h3 + :is(.split-figure, ol.cc-timeline) {
+	margin-top: var(--ds-space-prose-paragraph);
+}
+.split-figure__title {
+	margin: 0;
+	font-weight: var(--ds-p-font-weight-700);
+}
+.split-figure__lede {
+	margin: var(--ds-space-prose-label) 0 var(--ds-space-prose-paragraph);
+	color: var(--ds-color-text-caption);
+
+	.split-figure > &:first-child {
+		margin: 0;
+	}
+}
+.split-figure__note {
+	margin: var(--ds-space-prose-paragraph) 0 0;
+}
+
+// Images side by side on desktop, stacked on mobile. Column ratios are the pieces' aspect
+// ratios (width / height), so every piece in a row renders at the same height.
+.split-figure__row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-prose-paragraph);
+
+	@media (min-width: $breakForDesktop) {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+	}
+}
+@media (min-width: $breakForDesktop) {
+	.split-figure__row--stage1 {
+		grid-template-columns: 1.3235fr 0.8683fr;
+	}
+	.split-figure__row--stage2 {
+		grid-template-columns: 1.3235fr 0.7333fr; // 900x680 viewer, 440x600 scope
+	}
+	.split-figure__row--stage3 {
+		grid-template-columns: 1.3333fr 1.3333fr 0.8405fr; // two 512x384 frames, 432x514 scope
+	}
+}
+
+.split-figure__table {
+	margin-top: var(--ds-space-prose-paragraph);
+	border-collapse: collapse;
+	width: 100%;
+	max-width: 440px;
+	font-size: var(--ds-p-font-size-15);
+	line-height: 1.4;
+
+	caption {
+		text-align: left;
+		font-size: var(--ds-p-font-size-16);
+		font-weight: var(--ds-p-font-weight-700);
+		padding-bottom: var(--ds-space-prose-label);
+	}
+	th {
+		text-align: left;
+		font-weight: var(--ds-p-font-weight-400);
+	}
+	th,
+	td {
+		padding: var(--ds-space-gap-xs) var(--ds-space-gap-sm);
+	}
+	td:nth-child(2) {
+		font-weight: var(--ds-p-font-weight-700);
+	}
+	tr.is-key {
+		background: var(--cc-good-tint);
+		color: var(--cc-good-text);
+	}
+}
+
+// Numbered legend that explains the orange badges in the images.
+.cc-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 1.75em;
+	height: 1.75em;
+	border-radius: var(--ds-radius-full);
+	background: var(--cc-accent);
+	color: var(--ds-color-text-on-inverse);
+	font-size: var(--ds-p-font-size-14);
+	font-weight: var(--ds-p-font-weight-700);
+	line-height: 1;
+}
+.cc-legend {
+	display: grid;
+	gap: var(--ds-space-prose-paragraph);
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-areas: 'badge title' '. text';
+		align-items: start;
+		align-content: start;
+		column-gap: var(--ds-space-gap-sm);
+		margin: 0;
+		padding: 0;
+		&::before {
+			content: none;
+		}
+	}
+	.cc-badge {
+		grid-area: badge;
+	}
+	.cc-legend__title {
+		grid-area: title;
+		font-weight: var(--ds-p-font-weight-700);
+	}
+	.cc-legend__text {
+		grid-area: text;
+		color: var(--ds-color-text-caption);
+		font-size: var(--ds-p-font-size-15);
+		line-height: 1.45;
+	}
+	@media (min-width: $breakForDesktop) {
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: var(--ds-space-gap-lg);
+	}
+}
+
+// Design timeline: one card per stage; the pivot that led into a stage is a pill at the top
+// of its card. One column on mobile, two on desktop (four would squeeze the bullets).
+// `.content > ol` numbers its items and indents them; these lists are not numbered prose.
+.content > ol.cc-timeline > li::before {
+	content: none;
+}
+.content > ol.cc-timeline > li.cc-timeline__stage {
+	padding: var(--ds-space-card-top) var(--ds-space-card-x) var(--ds-space-card-bottom);
+}
+.cc-timeline {
+	display: grid;
+	gap: var(--ds-space-gap-md);
+	margin: var(--ds-space-prose-block-mobile) 0 var(--ds-space-prose-label);
+	padding: 0;
+	list-style: none;
+
+	> li {
+		margin: 0;
+	}
+	@media (min-width: $breakForDesktop) {
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--ds-space-gap-lg);
+		margin-top: var(--ds-space-prose-block);
+	}
+}
+.cc-timeline__pivot {
+	align-self: flex-start;
+	margin-bottom: var(--ds-space-gap-md) !important;
+	padding: var(--ds-space-gap-xs) var(--ds-space-gap-md);
+	border: var(--ds-border-width-sm) solid var(--cc-accent);
+	border-radius: var(--ds-radius-md);
+	background: var(--cc-accent-tint);
+	color: var(--cc-accent-text);
+	font-size: var(--ds-p-font-size-13);
+}
+.cc-timeline__pivot--refine {
+	border-color: var(--ds-color-border-button);
+	background: var(--ds-color-surface-subtle);
+	color: var(--ds-color-text-caption);
+}
+.cc-timeline__stage {
+	display: flex;
+	flex-direction: column;
+	padding: var(--ds-space-card-top) var(--ds-space-card-x) var(--ds-space-card-bottom);
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
+	background: var(--ds-color-surface-raised);
+	box-shadow: var(--ds-elevation-level-1);
+
+	p {
+		margin: 0;
+	}
+	ul {
+		margin: var(--ds-space-prose-paragraph) 0;
+		padding: 0 0 0 1.1em;
+		font-size: var(--ds-p-font-size-15);
+		line-height: 1.45;
+	}
+	li {
+		margin-bottom: var(--ds-space-prose-list-item);
+		padding-left: var(--ds-space-gap-xs);
+	}
+}
+.cc-timeline__date {
+	color: var(--ds-color-text-caption);
+	font-size: var(--ds-p-font-size-14);
+}
+.cc-timeline__title {
+	margin-top: var(--ds-space-gap-xs) !important;
+	font-weight: var(--ds-p-font-weight-700);
+	font-size: var(--ds-p-font-size-16);
+}
+.cc-timeline__question {
+	margin-top: var(--ds-space-gap-sm) !important;
+	font-style: italic;
+	color: var(--ds-color-text-caption);
+	font-size: var(--ds-p-font-size-15);
+}
+.cc-timeline__ref {
+	align-self: flex-start;
+	margin-top: var(--ds-space-gap-sm) !important;
+	padding: var(--ds-space-gap-xs) var(--ds-space-gap-sm);
+	border-radius: var(--ds-radius-md);
+	background: var(--cc-ref-tint);
+	color: var(--cc-ref-text);
+	font-size: var(--ds-p-font-size-13);
+}
+.cc-timeline__result {
+	margin-top: auto !important;
+	padding-top: var(--ds-space-gap-md);
+	border-top: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	color: var(--cc-accent-text);
+	font-size: var(--ds-p-font-size-15);
+}
+
+// Attention flow: the chart on desktop; on mobile, where its labels would be too small,
+// the same steps as a list with the row (where your attention is) as a tag.
+.cc-flow {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-prose-paragraph);
+	margin-top: var(--ds-space-prose-paragraph);
+
+	@media (min-width: $breakForDesktop) {
+		display: grid;
+		grid-template-columns: 1fr 220px;
+		gap: var(--ds-space-gap-lg);
+		align-items: center;
+	}
+}
+.cc-flow__chart {
+	display: none;
+
+	@media (min-width: $breakForDesktop) {
+		display: block;
+	}
+}
+.cc-flow__steps {
+	display: grid;
+	gap: var(--ds-space-gap-sm);
+	margin: 0;
+	padding: 0 0 0 1.5em;
+
+	li {
+		margin: 0;
+		padding-left: var(--ds-space-gap-xs);
+	}
+	.cc-flow__lane {
+		display: inline-block;
+		margin-right: var(--ds-space-gap-sm);
+		padding: 0 var(--ds-space-gap-sm);
+		border-radius: var(--ds-radius-xs);
+		background: var(--ds-color-surface-table-header);
+		font-size: var(--ds-p-font-size-13);
+		font-weight: var(--ds-p-font-weight-600);
+	}
+	@media (min-width: $breakForDesktop) {
+		display: none;
+	}
+}
+.cc-flow__stat {
+	padding: var(--ds-space-inset-md);
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
+	background: var(--ds-color-surface-raised);
+	text-align: center;
+
+	p {
+		margin: 0;
+	}
+}
+.cc-flow__n {
+	color: var(--cc-accent);
+	font-size: var(--ds-p-font-size-48);
+	font-weight: var(--ds-p-font-weight-700);
+	line-height: 1;
+
+	.split-figure__group:last-of-type & {
+		color: var(--cc-good-text);
+	}
+}
+.cc-flow__label {
+	font-weight: var(--ds-p-font-weight-600);
+}
+.cc-flow__note {
+	margin-top: var(--ds-space-gap-sm) !important;
+	color: var(--ds-color-text-caption);
+	font-size: var(--ds-p-font-size-14);
+}

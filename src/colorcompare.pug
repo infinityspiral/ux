@@ -48,9 +48,44 @@ body
                         li <strong>Its color readout markers report RGB.</strong> Three channel values don't map to how I think about skin ("a bit too orange," "too saturated"). Hue, saturation and lightness do.
                         li <strong>The markers sit at fixed positions that are the same on every image.</strong> When the subject moves between frames, the marker lands on a different part of the face, or off it entirely.
 
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/06-fixed-rgb-vs-free-hsl.jpg' width='1600' height='1330' alt='Fixed RGB readouts vs. free HSL markers' loading='lazy')
-                    small.caption Fixed RGB readouts vs. free HSL markers
+                    .split-figure
+                        .split-figure__group
+                            p.split-figure__title Built-in readout: fixed position, RGB
+                            p.split-figure__lede Same pixel coordinates on every image.
+                            .split-figure__row
+                                div
+                                    img.ui-shot(src='images/colorcompare/06-rgb-face1.jpg' width='1140' height='855' alt="Frame 1: the fixed RGB readout sits on her cheek" loading='lazy')
+                                    small.caption Frame 1
+                                div
+                                    img.ui-shot(src='images/colorcompare/06-rgb-face2.jpg' width='1140' height='855' alt="Frame 2: the same coordinates now land on her forehead" loading='lazy')
+                                    small.caption Frame 2: she moved, so the same coordinates now land on her forehead, not her cheek.
+                            p.split-figure__note Even placed on both cheeks, RGB reads R 250 G 166 B 89 vs R 244 G 144 B 54. All three channels shift, so it isn't obvious what changed.
+                        .split-figure__group
+                            p.split-figure__title Color Compare: markers placed per image, HSL
+                            p.split-figure__lede Dropped where the skin is, in each frame.
+                            .split-figure__row
+                                div
+                                    img.ui-shot(src='images/colorcompare/06-hsl-face1.jpg' width='1140' height='855' alt="Frame 1: an HSL marker on her cheek reads H 29° S 94% L 66%" loading='lazy')
+                                    small.caption Frame 1
+                                div
+                                    img.ui-shot(src='images/colorcompare/06-hsl-face2.jpg' width='1140' height='855' alt="Frame 2: an HSL marker on her cheek reads H 28° S 90% L 58%" loading='lazy')
+                                    small.caption Frame 2
+                            table.split-figure__table
+                                caption Frame 2 vs frame 1, cheek
+                                tbody
+                                    tr
+                                        th(scope="row") Hue
+                                        td -1°
+                                        td about the same
+                                    tr
+                                        th(scope="row") Saturation
+                                        td -5%
+                                        td less saturated
+                                    tr.is-key
+                                        th(scope="row") Lightness
+                                        td -8%
+                                        td the real difference
+                    small.caption Fixed RGB readouts vs. free HSL markers. Two uncropped photos from the same shoot; readings are sampled from them (5×5 average, like the app).
 
                     p Video editors use vectorscopes for this. I wanted something like that for stills.
 
@@ -69,9 +104,55 @@ body
                     p A vectorscope tells you what's in the image. It doesn't easily tell you whether <em>this</em> cheek matches <em>that</em> cheek. My real question was always a comparison between specific points, not a distribution. And with the scope and its readout in a separate window, every check meant looking away from the image.
 
                     h3(data-title="Solutioning") Solutioning
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/01-timeline.png' width='1600' height='622' alt='Design timeline: vectorscope, two-slot compare, eyedropper markers, refinements' loading='lazy')
-                    small.caption Design timeline
+                    ol.cc-timeline(aria-label="Design timeline")
+                        li.cc-timeline__stage
+                            p.cc-timeline__date Nov 5 · morning
+                            p.cc-timeline__title Stage 1 · Vectorscope
+                            p.cc-timeline__question “Where do the colors in this image fall?”
+                            p.cc-timeline__ref Reference: DaVinci Resolve’s vectorscope
+                            ul
+                                li Always-on-top scope reads the screen, so it works on top of the editor without a plugin
+                                li Hover probe lights up the pixels under the cursor on the scope
+                                li HSL readout in a footer below the scope
+                                li Region outline added so the hidden “what am I reading?” state became visible
+                            p.cc-timeline__result Learned: a scope shows the spread, not whether two spots match.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot.cc-timeline__pivot--pivot Pivot: distribution → comparison
+                            p.cc-timeline__date Nov 5 · afternoon → Nov 8
+                            p.cc-timeline__title Stage 2 · Two-slot compare
+                            p.cc-timeline__question “Do these two colors match?”
+                            p.cc-timeline__ref Reference: Photoshop’s two color swatches
+                            ul
+                                li Two color slots for A/B; only the active slot updates (Ctrl+X to switch)
+                                li Pin (Ctrl+P) freezes the sampling point
+                                li Cut the chroma-only mode: a scope feature, not a comparison one
+                                li Renamed Vectorscope → Color Compare to name the job, not the chart
+                            p.cc-timeline__result Learned: the slot-and-pin flow pulled attention off the color.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot.cc-timeline__pivot--pivot Pivot: slots + pin → direct manipulation
+                            p.cc-timeline__date Nov 16
+                            p.cc-timeline__title Stage 3 · Eyedropper markers
+                            p.cc-timeline__question “How do all these colors compare, right where I’m looking?”
+                            p.cc-timeline__ref Reference: PowerToys Color Picker’s readout
+                            ul
+                                li Eyedropper drops any number of markers on the image
+                                li Each marker shows live HSL at its tip (5×5 average)
+                                li Lock freezes a reading; drift shows as a second, live row
+                                li Markers move freely across images, not tied to fixed coordinates
+                                li Footer removed: the readout lives at the point of focus
+                            p.cc-timeline__result Result: comparisons happen at the cursor, in HSL.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot.cc-timeline__pivot--refine Refine: feedback + consistency
+                            p.cc-timeline__date Dec 5
+                            p.cc-timeline__title Refinements
+                            p.cc-timeline__question “Can I tell what changed, and what the scope is reading?”
+                            ul
+                                li Bold marks the H, S or L values that still match a locked reading
+                                li Orange dashed ring on the scope while a region limits it
+                                li On-screen instructions while choosing a region
+                                li Right-click, middle-click and Esc cancel picking and region selection, on release
+                            p.cc-timeline__result Result: what the tool is doing shows on the tool.
+                    small.caption Design timeline. Each stage answered a sharper question, and each pivot came from using it on real edits.
 
                     h6 Design references
                     p I didn't invent these patterns from scratch. Each stage borrowed from a tool that already solved part of the problem well:
@@ -96,9 +177,31 @@ body
                     h5(data-title="Stage 1: Vectorscope") Stage 1 · Vectorscope (Nov 5, morning)
                     p <strong>Assumption:</strong> I needed a vectorscope, the kind video editors use, that works on still images.
                     p <strong>Reference:</strong> DaVinci Resolve's vectorscope. I kept its graticule (rings, a skin-tone line and 75% color targets) so it would read like a familiar grading tool.
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/02-stage1-vectorscope.jpg' width='1600' height='1040' alt='Stage 1: Vectorscope' loading='lazy')
-                    small.caption Stage 1: Vectorscope
+                    .split-figure
+                        .split-figure__row.split-figure__row--stage1
+                            div
+                                img.ui-shot(src='images/colorcompare/02-viewer.jpg' width='1800' height='1360' alt="The editor's viewer with the selected region outlined and the cursor on her cheek" loading='lazy')
+                            div
+                                img.ui-shot(src='images/colorcompare/02-scope.jpg' width='976' height='1124' alt="The vectorscope window: region and chroma-only buttons, the hover probe on the skin line, and the HSL footer" loading='lazy')
+                                small.caption Eyes leave the image to read the value.
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden="true") 1
+                                span.cc-legend__title Select region
+                                span.cc-legend__text Drag a box over the editor’s viewer. Hovering the button outlines what’s being read.
+                            li
+                                span.cc-badge(aria-hidden="true") 2
+                                span.cc-legend__title Chroma-only toggle
+                                span.cc-legend__text Switches the trace between true pixel color and chroma only. Cut in stage 2.
+                            li
+                                span.cc-badge(aria-hidden="true") 3
+                                span.cc-legend__title Hover probe
+                                span.cc-legend__text Pixels under the cursor light up on the scope (white cluster on the skin line).
+                            li
+                                span.cc-badge(aria-hidden="true") 4
+                                span.cc-legend__title Footer readout
+                                span.cc-legend__text HSL of the probe sits below the scope, far from where you’re looking.
+                    small.caption Stage 1: Vectorscope. “Where do the colors in this image fall?”
 
                     h6 What I built
                     ul
@@ -115,9 +218,30 @@ body
                     h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-Slot Compare (Nov 5, afternoon)
                     p <strong>Insight:</strong> I didn't need to know where colors fell on the wheel. I needed to know whether two colors matched.
                     p <strong>Reference:</strong> Photoshop's foreground and background color swatches. Two overlapping circles, with the active one larger and on top, is a pattern photographers already know for "two colors, one active."
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/03-stage2-two-slot-compare.jpg' width='1600' height='1040' alt='Stage 2: Two-slot compare' loading='lazy')
-                    small.caption Stage 2: Two-slot compare
+                    .split-figure
+                        .split-figure__row.split-figure__row--stage2
+                            div
+                                img.ui-shot(src='images/colorcompare/03-viewer.jpg' width='1800' height='1360' alt="The viewer: reading #1 on her cheek is now stale, and pinned point #2 on her arm has no mark on the image" loading='lazy')
+                            div
+                                img.ui-shot(src='images/colorcompare/03-scope.jpg' width='880' height='1200' alt="The Color Compare window: two color slots, the pin button, and both readings in the footer" loading='lazy')
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden="true") 1
+                                span.cc-legend__title Two color slots
+                                span.cc-legend__text Click a slot or press Ctrl+X to switch. Only the active slot keeps updating.
+                            li
+                                span.cc-badge(aria-hidden="true") 2
+                                span.cc-legend__title Pin (Ctrl+P)
+                                span.cc-legend__text Freezes the sampling point so the reading holds while you move to the editor’s sliders.
+                            li
+                                span.cc-badge(aria-hidden="true") 3
+                                span.cc-legend__title Both readings in the footer
+                                span.cc-legend__text Comparing #1 and #2 still means looking away from the image.
+                            li
+                                span.cc-badge(aria-hidden="true") 4
+                                span.cc-legend__title The friction
+                                span.cc-legend__text Switch, hover, pin, switch back: attention goes to running the tool, not to the color.
+                    small.caption Stage 2: Two-slot compare. “Do these two colors match?”
 
                     h6 Decisions
                     ul
@@ -131,13 +255,93 @@ body
                     h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper Markers (Nov 16)
                     p <strong>What using it revealed:</strong> The slot-and-pin flow was confusing and pulled me away from the color itself. To compare two colors I had to pick a slot, hover, pin the mouse position with Ctrl+P, switch slots and do it again. My attention went to managing the tool instead of the color. The result of the comparison was also down in a footer, far from the cursor. And each reading was tied to one pinned point, so it was hard to consider more than two colors at once, let alone across several images. That repeated the same limit I'd had with Capture One's fixed-position markers.
                     p <strong>Insight:</strong> The comparison should live where the cursor is. Manipulate the color point directly, read the result right there, and don't limit how many points you can hold at once.
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/05-attention-flow.png' width='1600' height='920' alt='Comparing two skin tones while adjusting: attention jumps in stage 2 vs stage 3' loading='lazy')
-                    small.caption Comparing two skin tones while adjusting: attention jumps in stage 2 vs stage 3
+                    .split-figure
+                        p.split-figure__lede Where your attention has to go at each step. Every change of row is a jump.
+                        .split-figure__group
+                            p.split-figure__title Stage 2 · Slots + pin
+                            .cc-flow
+                                .cc-flow__chart
+                                    img.ui-shot(src='images/colorcompare/05-stage2.png' width='2400' height='540' alt="Stage 2 attention path across image, keyboard, tool panel and editor sliders: 7 steps, 6 jumps" loading='lazy')
+                                ol.cc-flow__steps
+                                    li
+                                        span.cc-flow__lane Image
+                                        span Hover point A
+                                    li
+                                        span.cc-flow__lane Keyboard
+                                        span Ctrl+X: switch slot
+                                    li
+                                        span.cc-flow__lane Image
+                                        span Hover point B
+                                    li
+                                        span.cc-flow__lane Keyboard
+                                        span Ctrl+P: pin B
+                                    li
+                                        span.cc-flow__lane Tool panel
+                                        span Read #1 vs #2 in footer
+                                    li
+                                        span.cc-flow__lane Editor sliders
+                                        span Adjust
+                                    li
+                                        span.cc-flow__lane Tool panel
+                                        span Re-read footer: only #2 changed
+                                .cc-flow__stat
+                                    p.cc-flow__n 6
+                                    p.cc-flow__label attention jumps
+                                    p.cc-flow__note 1 live reading at a time. The other slot goes stale.
+                        .split-figure__group
+                            p.split-figure__title Stage 3 · Eyedropper markers
+                            .cc-flow
+                                .cc-flow__chart
+                                    img.ui-shot(src='images/colorcompare/05-stage3.png' width='2400' height='560' alt="Stage 3 attention path: 4 steps, 3 jumps" loading='lazy')
+                                ol.cc-flow__steps
+                                    li
+                                        span.cc-flow__lane Tool panel
+                                        span Pick up eyedropper
+                                    li
+                                        span.cc-flow__lane Image
+                                        span Click A, B, C…
+                                    li
+                                        span.cc-flow__lane Editor sliders
+                                        span Adjust
+                                    li
+                                        span.cc-flow__lane Image
+                                        span Read every value at its point
+                                .cc-flow__stat
+                                    p.cc-flow__n 3
+                                    p.cc-flow__label attention jumps
+                                    p.cc-flow__note Every marker stays live, and lock keeps a before value next to it.
+                    small.caption Comparing two skin tones while adjusting: 6 attention jumps in stage 2, 3 in stage 3. Steps reconstructed from each build’s controls (stage 2: 90fa84a, stage 3: bf5a4eb).
                     p <strong>Reference:</strong> The PowerToys Color Picker. Its small readout sits right next to the cursor and can show HSL. I took that idea, a value that floats beside the point being sampled, and made it persistent: each marker keeps its readout on screen after you click.
-                    p.full-img
-                        img.ui-shot(src='images/colorcompare/04-stage3-eyedropper-markers.jpg' width='1600' height='820' alt='Stage 3: Eyedropper markers' loading='lazy')
-                    small.caption Stage 3: Eyedropper markers
+                    .split-figure
+                        .split-figure__row.split-figure__row--stage3
+                            div
+                                img.ui-shot(src='images/colorcompare/04-frame1.jpg' width='1024' height='768' alt="Frame 1 with three markers: a locked cheek reading that has drifted onto a second row, and two more on the arm and hand" loading='lazy')
+                            div
+                                img.ui-shot(src='images/colorcompare/04-frame2.jpg' width='1024' height='768' alt="Frame 2 with markers on the cheek and hand, and the eyedropper in hand" loading='lazy')
+                            div
+                                img.ui-shot(src='images/colorcompare/04-scope.jpg' width='864' height='1028' alt="The Color Compare window with the eyedropper dock and no footer" loading='lazy')
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden="true") 1
+                                span.cc-legend__title Eyedropper dock
+                                span.cc-legend__text Pick it up, click to drop markers. It stays in hand until you dock it or press Esc.
+                            li
+                                span.cc-badge(aria-hidden="true") 2
+                                span.cc-legend__title Readout at the point
+                                span.cc-legend__text Each marker shows live HSL (5×5 average) right next to its tip.
+                            li
+                                span.cc-badge(aria-hidden="true") 3
+                                span.cc-legend__title Lock
+                                span.cc-legend__text Freezes a reading. When the live value drifts, it appears on a second row.
+                            li
+                                span.cc-badge(aria-hidden="true") 4
+                                span.cc-legend__title Across images
+                                span.cc-legend__text Markers go anywhere on screen, so cheek and hand can be read in every frame.
+                            li
+                                span.cc-badge(aria-hidden="true") 5
+                                span.cc-legend__title No footer
+                                span.cc-legend__text The scope just shows where each marker’s pixels land.
+                    small.caption Stage 3: Eyedropper markers. “How do all these colors compare, right where I’m looking?”
 
                     h6 Decisions
                     ul
