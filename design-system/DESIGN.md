@@ -4,7 +4,7 @@
 source: Figma file "UX Portfolio"
 scope: 8 page(s)
 date: 2026-12-06
-nodes-scanned: 8495
+nodes-scanned: 8662
 generator: figma-cli extract
 -->
 
@@ -14,7 +14,7 @@ generator: figma-cli extract
 
 **Signature Techniques:**
 - Consistent auto-layout spacing system
-- Component library with 57 variants across 10 component sets
+- Component library with 59 variants across 11 component sets
 
 ## 2. Structure
 
@@ -1202,11 +1202,6 @@ _35 top-level frame(s)_
 - **Icon/Industry/TV-Film** · `COMPONENT` · 42×42 · 1 children
   - **Vector** · `VECTOR` · 36×35
 - **Logo Tile** · `COMPONENT` · 80×80 · vertical stack
-- **Feature Item** · `COMPONENT` · 216×42 · horizontal row, gap 8px · 2 children
-  - **Icon** · `INSTANCE` · 42×42 · instance of Icon
-  - **Text** · `FRAME` · 166×39 · vertical stack, gap 2px · 2 children
-    - **Label** · `TEXT` · 166×21 · “B2B”
-    - **Client** · `TEXT` · 166×16 · “Client”
 - **Nav** · `COMPONENT_SET` · 1440×200 · 2 children
   - **Breakpoint=Desktop** · `COMPONENT` · 1440×60 · horizontal row · 1 children
     - **Inner** · `FRAME` · 1200×60 · horizontal row, padding 0/24/0/24px · 2 children
@@ -1288,51 +1283,59 @@ _35 top-level frame(s)_
   - **State=Expanded** · `COMPONENT` · 249×198 · vertical stack, padding 8px · 1 children
     - **Links** · `SLOT` · 231×180 · vertical stack · 5 children
       - **Section Nav Link** · `INSTANCE` · 231×36 · horizontal row, gap 8px, padding 8px · instance of Section Nav Link · ×5
+- **Feature Item** · `COMPONENT_SET` · 488×74 · horizontal row, gap 24px, padding 16px · 2 children
+  - **Breakpoint=Desktop** · `COMPONENT` · 216×42 · horizontal row, gap 8px · 2 children
+    - **Icon** · `INSTANCE` · 42×42 · instance of Icon
+    - **Text** · `FRAME` · 166×39 · vertical stack, gap 2px · 2 children
+      - **Label** · `TEXT` · 166×21 · “B2B”
+      - **Client** · `TEXT` · 166×16 · “Client”
 
 ### Page: Homepage
 
 _2 top-level frame(s)_
 
-- **Homepage / Desktop** · `FRAME` · 1440×3827 · vertical stack · 5 children
+- **Homepage / Desktop** · `FRAME` · 1440×3811 · vertical stack · 5 children
   - **Nav** · `INSTANCE` · 1440×60 · horizontal row · instance of Nav
   - **Hero** · `FRAME` · 1440×729 · vertical stack, padding 128/128/64/128px · 1 children
-    - **Hero Card** · `INSTANCE` · 600×442 · vertical stack, gap 16px, padding 64/64/80/64px · instance of Hero Card
-  - **Experience** · `FRAME` · 1440×838 · vertical stack, padding 80/0/80/0px · 1 children
-    - **Experience Bubble** · `INSTANCE` · 1200×678 · vertical stack, padding 80/112/80/112px · instance of Experience Bubble
+    - **Hero Card Margin** · `FRAME` · 600×538 · vertical stack, padding 32/0/64/0px · 1 children
+      - **Hero Card** · `INSTANCE` · 600×442 · vertical stack, gap 16px, padding 64/64/80/64px · instance of Hero Card
+  - **Experience** · `FRAME` · 1440×790 · vertical stack, padding 80/0/80/0px · 1 children
+    - **Experience Bubble** · `INSTANCE` · 1200×630 · vertical stack, padding 80/112/80/112px · instance of Experience Bubble
   - **Industries & Domains** · `INSTANCE` · 1440×676 · vertical stack, padding 80/112/80/112px · instance of Industries & Domains
-  - **Projects** · `INSTANCE` · 1440×1524 · vertical stack, padding 80/112/80/112px · instance of Projects
-- **Homepage / Mobile** · `FRAME` · 375×5769 · vertical stack · 5 children
+  - **Projects** · `INSTANCE` · 1440×1556 · vertical stack, padding 80/112/80/112px · instance of Projects
+- **Homepage / Mobile** · `FRAME` · 375×5605 · vertical stack · 5 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
-  - **Hero** · `FRAME` · 375×589 · vertical stack, padding 16px · 1 children
-    - **Hero Card** · `INSTANCE` · 343×500 · vertical stack, gap 16px, padding 44/32/32/32px · instance of Hero Card
+  - **Hero** · `FRAME` · 375×588 · vertical stack, padding 16px · 1 children
+    - **Hero Card Margin** · `FRAME` · 343×556 · vertical stack, padding 32/0/24/0px · 1 children
+      - **Hero Card** · `INSTANCE` · 343×500 · vertical stack, gap 16px, padding 44/32/32/32px · instance of Hero Card
   - **Experience** · `FRAME` · 375×852 · vertical stack, padding 16/0/40/0px · 1 children
     - **Experience Bubble** · `INSTANCE` · 343×796 · vertical stack, padding 16/24/16/24px · instance of Experience Bubble
-  - **Industries & Domains** · `INSTANCE` · 375×902 · vertical stack, padding 16/24/16/24px · instance of Industries & Domains
-  - **Projects** · `INSTANCE` · 375×3366 · vertical stack, padding 16/24/16/24px · instance of Projects
+  - **Industries & Domains** · `INSTANCE` · 375×659 · vertical stack, padding 16/24/16/24px · instance of Industries & Domains
+  - **Projects** · `INSTANCE` · 375×3446 · vertical stack, padding 16/24/16/24px · instance of Projects
 
 ### Page: Aprimo DAM
 
 _2 top-level frame(s)_
 
-- **Aprimo DAM / Desktop** · `FRAME` · 1440×23834 · vertical stack · 22 children
+- **Aprimo DAM / Desktop** · `FRAME` · 1440×23833 · vertical stack · 22 children
   - **Nav** · `INSTANCE` · 1440×60 · horizontal row · instance of Nav
   - **Overview wrap** · `FRAME` · 1440×1374 · vertical stack, padding 80/0/0/0px · 1 children
     - **Overview** · `INSTANCE` · 1200×1294 · vertical stack, padding 80/112/80/112px · instance of Overview
   - **Context wrap** · `FRAME` · 1440×693 · vertical stack, padding 80/0/0/0px · 1 children
     - **Context · Dark-2** · `INSTANCE` · 1440×613 · vertical stack, padding 80/112/80/112px · instance of Context · Dark-2
-  - **Section · Light-3** · `INSTANCE` · 1440×757 · vertical stack, padding 80/112/80/112px · instance of Section · Light-3
-  - **Section · Light-2** · `INSTANCE` · 1440×530 · vertical stack, padding 80/112/80/112px · instance of Section · Light-2
+  - **Section · Light-3** · `INSTANCE` · 1440×763 · vertical stack, padding 80/112/80/112px · instance of Section · Light-3
+  - **Section · Light-2** · `INSTANCE` · 1440×532 · vertical stack, padding 80/112/80/112px · instance of Section · Light-2
   - **Section · White** · `INSTANCE` · 1440×1106 · vertical stack, padding 80/112/80/112px · instance of Section · White
   - **Thinking · Light-1** · `INSTANCE` · 1440×732 · vertical stack, padding 80/112/80/112px · instance of Thinking · Light-1
   - **Section · Dark-3** · `INSTANCE` · 1440×614 · vertical stack, padding 80/112/80/112px · instance of Section · Dark-3
-  - **Section · White** · `INSTANCE` · 1440×1904 · vertical stack, padding 80/112/80/112px · instance of Section · White
+  - **Section · White** · `INSTANCE` · 1440×1900 · vertical stack, padding 80/112/80/112px · instance of Section · White
   - **Quick Wins · Light-2** · `INSTANCE` · 1440×1195 · vertical stack, padding 80/112/80/112px · instance of Quick Wins · Light-2
   - **Solutioning · Dark-3** · `INSTANCE` · 1440×930 · vertical stack, padding 80/112/80/112px · instance of Solutioning · Dark-3
   - **Section · Light-1** · `INSTANCE` · 1440×582 · vertical stack, padding 80/112/80/112px · instance of Section · Light-1
-  - **Bubble wrap** · `FRAME` · 1440×1590 · vertical stack, padding 80/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 1200×1510 · vertical stack, padding 80/112/80/112px · instance of Bubble
-  - **Bubble wrap** · `FRAME` · 1440×1486 · vertical stack, padding 80/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 1200×1406 · vertical stack, padding 80/112/80/112px · instance of Bubble
+  - **Bubble wrap** · `FRAME` · 1440×1586 · vertical stack, padding 80/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 1200×1506 · vertical stack, padding 80/112/80/112px · instance of Bubble
+  - **Bubble wrap** · `FRAME` · 1440×1485 · vertical stack, padding 80/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 1200×1405 · vertical stack, padding 80/112/80/112px · instance of Bubble
   - **Bubble wrap** · `FRAME` · 1440×1045 · vertical stack, padding 80/0/0/0px · 1 children
     - **Section · White** · `INSTANCE` · 1440×965 · vertical stack, padding 80/112/80/112px · instance of Section · White
   - **Results · Light-1** · `INSTANCE` · 1440×476 · vertical stack, padding 80/112/80/112px · instance of Results · Light-1
@@ -1342,25 +1345,25 @@ _2 top-level frame(s)_
   - **Section · White** · `INSTANCE` · 1440×1140 · vertical stack, padding 80/112/80/112px · instance of Section · White
   - **Section · Light-1** · `INSTANCE` · 1440×923 · vertical stack, padding 80/112/80/112px · instance of Section · Light-1
   - **Section · White** · `INSTANCE` · 1440×1657 · vertical stack, padding 80/112/80/112px · instance of Section · White
-- **Aprimo DAM / Mobile** · `FRAME` · 375×20655 · vertical stack · 22 children
+- **Aprimo DAM / Mobile** · `FRAME` · 375×20669 · vertical stack · 22 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
   - **Overview wrap** · `FRAME` · 375×1025 · vertical stack, padding 40/0/0/0px · 1 children
     - **Overview** · `INSTANCE` · 343×985 · vertical stack, padding 16/24/16/24px · instance of Overview
   - **Context wrap** · `FRAME` · 375×642 · vertical stack, padding 40/0/0/0px · 1 children
     - **Context · Dark-2** · `INSTANCE` · 375×602 · vertical stack, padding 16/24/16/24px · instance of Context · Dark-2
-  - **Section · Light-3** · `INSTANCE` · 375×963 · vertical stack, padding 16/24/16/24px · instance of Section · Light-3
-  - **Section · Light-2** · `INSTANCE` · 375×506 · vertical stack, padding 16/24/16/24px · instance of Section · Light-2
+  - **Section · Light-3** · `INSTANCE` · 375×977 · vertical stack, padding 16/24/16/24px · instance of Section · Light-3
+  - **Section · Light-2** · `INSTANCE` · 375×512 · vertical stack, padding 16/24/16/24px · instance of Section · Light-2
   - **Section · White** · `INSTANCE` · 375×787 · vertical stack, padding 16/24/16/24px · instance of Section · White
   - **Thinking · Light-1** · `INSTANCE` · 375×820 · vertical stack, padding 16/24/16/24px · instance of Thinking · Light-1
   - **Section · Dark-3** · `INSTANCE` · 375×597 · vertical stack, padding 16/24/16/24px · instance of Section · Dark-3
-  - **Section · White** · `INSTANCE` · 375×1836 · vertical stack, padding 16/24/16/24px · instance of Section · White
+  - **Section · White** · `INSTANCE` · 375×1828 · vertical stack, padding 16/24/16/24px · instance of Section · White
   - **Quick Wins · Light-2** · `INSTANCE` · 375×947 · vertical stack, padding 16/24/16/24px · instance of Quick Wins · Light-2
   - **Solutioning · Dark-3** · `INSTANCE` · 375×537 · vertical stack, padding 16/24/16/24px · instance of Solutioning · Dark-3
   - **Section · Light-1** · `INSTANCE` · 375×460 · vertical stack, padding 16/24/16/24px · instance of Section · Light-1
   - **Bubble wrap** · `FRAME` · 375×1160 · vertical stack, padding 40/0/0/0px · 1 children
     - **Bubble** · `INSTANCE` · 343×1120 · vertical stack, padding 16/24/16/24px · instance of Bubble
-  - **Bubble wrap** · `FRAME` · 375×1035 · vertical stack, padding 40/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 343×995 · vertical stack, padding 16/24/16/24px · instance of Bubble
+  - **Bubble wrap** · `FRAME` · 375×1037 · vertical stack, padding 40/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 343×997 · vertical stack, padding 16/24/16/24px · instance of Bubble
   - **Bubble wrap** · `FRAME` · 375×633 · vertical stack, padding 40/0/0/0px · 1 children
     - **Section · White** · `INSTANCE` · 375×593 · vertical stack, padding 16/24/16/24px · instance of Section · White
   - **Results · Light-1** · `INSTANCE` · 375×354 · vertical stack, padding 16/24/16/24px · instance of Results · Light-1
@@ -1375,14 +1378,14 @@ _2 top-level frame(s)_
 
 _2 top-level frame(s)_
 
-- **Client Proofing Gallery / Desktop** · `FRAME` · 1440×15925 · vertical stack · 2 children
+- **Client Proofing Gallery / Desktop** · `FRAME` · 1440×15893 · vertical stack · 2 children
   - **Nav** · `INSTANCE` · 1440×60 · horizontal row · instance of Nav
-  - **Bubble wrap** · `FRAME` · 1440×15865 · vertical stack, padding 80/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 1200×15785 · vertical stack, padding 80/112/80/112px · instance of Bubble
-- **Client Proofing Gallery / Mobile** · `FRAME` · 375×15996 · vertical stack · 2 children
+  - **Bubble wrap** · `FRAME` · 1440×15833 · vertical stack, padding 80/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 1200×15753 · vertical stack, padding 80/112/80/112px · instance of Bubble
+- **Client Proofing Gallery / Mobile** · `FRAME` · 375×15943 · vertical stack · 2 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
-  - **Bubble wrap** · `FRAME` · 375×15936 · vertical stack, padding 40/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 343×15896 · vertical stack, padding 16/24/16/24px · instance of Bubble
+  - **Bubble wrap** · `FRAME` · 375×15883 · vertical stack, padding 40/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 343×15843 · vertical stack, padding 16/24/16/24px · instance of Bubble
 
 ### Page: Aquent
 
@@ -1397,28 +1400,28 @@ _2 top-level frame(s)_
   - **Section · Dark-3** · `INSTANCE` · 1440×574 · vertical stack, padding 80/112/80/112px · instance of Section · Dark-3
   - **Solutions · White** · `INSTANCE` · 1440×5053 · vertical stack, padding 80/112/80/112px · instance of Solutions · White
   - **Validation · Light-1** · `INSTANCE` · 1440×498 · vertical stack, padding 80/112/80/112px · instance of Validation · Light-1
-- **Aquent / Mobile** · `FRAME` · 375×10724 · vertical stack · 8 children
+- **Aquent / Mobile** · `FRAME` · 375×10722 · vertical stack · 8 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
   - **Overview · White** · `INSTANCE` · 375×1685 · vertical stack, padding 16/24/16/24px · instance of Overview · White
   - **Thinking · Light-1** · `INSTANCE` · 375×820 · vertical stack, padding 16/24/16/24px · instance of Thinking · Light-1
   - **Section · Dark-3** · `INSTANCE` · 375×610 · vertical stack, padding 16/24/16/24px · instance of Section · Dark-3
   - **Section · White** · `INSTANCE` · 375×1523 · vertical stack, padding 16/24/16/24px · instance of Section · White
   - **Section · Dark-3** · `INSTANCE` · 375×476 · vertical stack, padding 16/24/16/24px · instance of Section · Dark-3
-  - **Solutions · White** · `INSTANCE` · 375×4885 · vertical stack, padding 16/24/16/24px · instance of Solutions · White
+  - **Solutions · White** · `INSTANCE` · 375×4883 · vertical stack, padding 16/24/16/24px · instance of Solutions · White
   - **Validation · Light-1** · `INSTANCE` · 375×664 · vertical stack, padding 16/24/16/24px · instance of Validation · Light-1
 
 ### Page: Boeing New Business Generator
 
 _2 top-level frame(s)_
 
-- **Boeing New Business Generator / Desktop** · `FRAME` · 1440×8703 · vertical stack · 2 children
+- **Boeing New Business Generator / Desktop** · `FRAME` · 1440×8645 · vertical stack · 2 children
   - **Nav** · `INSTANCE` · 1440×60 · horizontal row · instance of Nav
-  - **Bubble wrap** · `FRAME` · 1440×8643 · vertical stack, padding 80/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 1200×8563 · vertical stack, padding 80/112/80/112px · instance of Bubble
-- **Boeing New Business Generator / Mobile** · `FRAME` · 375×6405 · vertical stack · 2 children
+  - **Bubble wrap** · `FRAME` · 1440×8585 · vertical stack, padding 80/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 1200×8505 · vertical stack, padding 80/112/80/112px · instance of Bubble
+- **Boeing New Business Generator / Mobile** · `FRAME` · 375×7936 · vertical stack · 2 children
   - **Nav** · `INSTANCE` · 375×60 · horizontal row, padding 0/24/0/24px · instance of Nav
-  - **Bubble wrap** · `FRAME` · 375×6345 · vertical stack, padding 40/0/0/0px · 1 children
-    - **Bubble** · `INSTANCE` · 343×6305 · vertical stack, padding 16/24/16/24px · instance of Bubble
+  - **Bubble wrap** · `FRAME` · 375×7876 · vertical stack, padding 40/0/0/0px · 1 children
+    - **Bubble** · `INSTANCE` · 343×7836 · vertical stack, padding 16/24/16/24px · instance of Bubble
 
 ### Page: Archive
 
@@ -1556,14 +1559,14 @@ _8 top-level frame(s)_
 | accent-19 | `#1a369d` | 2 |
 | accent-20 | `#e29b32` | 2 |
 | accent-21 | `#e18839` | 2 |
-| accent-22 | `#3d5f73` | 1 |
 | text-primary-7 | `#141416` | 1 |
+| accent-22 | `#3d5f73` | 1 |
 
 ## 4. Variables
 
 Real Figma variable collections — the authoritative tokens (names, modes, values). These come straight from the file, unlike the sampled palette above. `figma-cli import` can recreate them as variables.
 
-### Collection: portfolio-primitives  ·  148 variables  ·  modes: Value
+### Collection: portfolio-primitives  ·  164 variables  ·  modes: Value
 
 | Variable | Type | Value |
 |---|---|---|
@@ -1715,8 +1718,24 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | radius/0 | FLOAT | 0 |
 | tracking/-0-80 | FLOAT | -0.7962999939918518 |
 | tracking/-0-66 | FLOAT | -0.6636000275611877 |
+| size/18 | FLOAT | 18 |
+| font-size/13-0 | FLOAT | 13 |
+| line-height/17 | FLOAT | 16.899999618530273 |
+| line-height/14 | FLOAT | 14.300000190734863 |
+| color/alpha/black-2 | COLOR | `#00000005` |
+| color/alpha/black-13 | COLOR | `#00000020` |
+| color/green/checkmark | COLOR | `#4fc100` |
+| color/green/forest | COLOR | `#228b22` |
+| color/pink/pale-violet-red | COLOR | `#db7093` |
+| color/neutral/530 | COLOR | `#777777` |
+| color/neutral/015 | COLOR | `#f9fbfd` |
+| border-width/3 | FLOAT | 3 |
+| space/56 | FLOAT | 56 |
+| font-size/20 | FLOAT | 20 |
+| font-size/18 | FLOAT | 18 |
+| color/alpha/black-19 | COLOR | `#00000030` |
 
-### Collection: portfolio-tokens  ·  222 variables  ·  modes: Default
+### Collection: portfolio-tokens  ·  249 variables  ·  modes: Default
 
 | Variable | Type | Default |
 |---|---|---|
@@ -1942,6 +1961,33 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | typography/scale/caption/size | FLOAT | → var:font-size/13 |
 | typography/scale/caption/line-height | FLOAT | → var:line-height/16 |
 | radius/none | FLOAT | → var:radius/0 |
+| size/icon/feature-mobile | FLOAT | → var:size/18 |
+| typography/component/feature/label-size-mobile | FLOAT | → var:font-size/13-0 |
+| typography/component/feature/label-line-height-mobile | FLOAT | → var:line-height/17 |
+| typography/component/feature/client-size-mobile | FLOAT | → var:font-size/11 |
+| typography/component/feature/client-line-height-mobile | FLOAT | → var:line-height/14 |
+| color/surface/list-card | COLOR | → var:color/alpha/black-2 |
+| color/border/question-card | COLOR | → var:color/alpha/black-13 |
+| color/icon/checkmark | COLOR | → var:color/green/checkmark |
+| color/icon/positive | COLOR | → var:color/green/forest |
+| color/icon/negative | COLOR | → var:color/pink/pale-violet-red |
+| color/text/table-muted | COLOR | → var:color/neutral/530 |
+| color/surface/table-highlight | COLOR | → var:color/neutral/015 |
+| border-width/dashed-card | FLOAT | → var:border-width/3 |
+| typography/component/question/title/size | FLOAT | → var:font-size/20 |
+| typography/component/question/title/line-height | FLOAT | → var:line-height/20 |
+| typography/component/graph/axis/size | FLOAT | → var:font-size/18 |
+| typography/component/graph/point/size | FLOAT | → var:font-size/24 |
+| typography/component/graph/point/line-height | FLOAT | → var:line-height/40 |
+| typography/component/graph/point-mobile/size | FLOAT | → var:font-size/16 |
+| typography/component/graph/point-mobile/line-height | FLOAT | → var:line-height/28 |
+| typography/component/comparison-table/head/size | FLOAT | → var:font-size/11 |
+| typography/component/comparison-table/head/line-height | FLOAT | → var:line-height/36 |
+| typography/component/comparison-table/cell/size | FLOAT | → var:font-size/14 |
+| typography/component/comparison-table/cell/line-height | FLOAT | → var:line-height/21 |
+| color/border/card-outline | COLOR | → var:color/alpha/black-19 |
+| space/graph-axis-offset | FLOAT | → var:space/56 |
+| space/link-icon-inset | FLOAT | → var:space/56 |
 
 ## 5. Typography
 
@@ -1987,10 +2033,9 @@ Real Figma variable collections — the authoritative tokens (names, modes, valu
 | Token | Value |
 |---|---|
 | radius-sm | 4px |
-| radius-md | 5px |
-| radius-lg | 8px |
-| radius-lg-2 | 16px |
-| radius-lg-3 | 24px |
+| radius-md | 8px |
+| radius-lg | 16px |
+| radius-lg-2 | 24px |
 | radius-full | 9999px |
 
 ## 7. Depth & Motion
@@ -2179,6 +2224,24 @@ Sample variant structure:
   - **Links** · `SLOT` · 231×180 · vertical stack · 5 children
     - **Section Nav Link** · `INSTANCE` · 231×36 · horizontal row, gap 8px, padding 8px · instance of Section Nav Link · ×5
 
+### Feature Item
+
+Page: Components · 2 variants
+
+Reuse: import existing — key `d20672b127756a7e79b6b28a7c52180c1b6b4620` · node `2:403`
+
+| Property | Values |
+|---|---|
+| Breakpoint | Desktop, Mobile |
+
+Sample variant structure:
+
+- **Breakpoint=Desktop** · `COMPONENT` · 216×42 · horizontal row, gap 8px · 2 children
+  - **Icon** · `INSTANCE` · 42×42 · instance of Icon
+  - **Text** · `FRAME` · 166×39 · vertical stack, gap 2px · 2 children
+    - **Label** · `TEXT` · 166×21 · “B2B”
+    - **Client** · `TEXT` · 166×16 · “Client”
+
 ## 9. States
 
 State tokens should be derived from the base palette above. Recommended mappings:
@@ -2262,8 +2325,8 @@ The block below is the canonical token map. It mirrors the tables above but is u
     "accent-19": "#1a369d",
     "accent-20": "#e29b32",
     "accent-21": "#e18839",
-    "accent-22": "#3d5f73",
-    "text-primary-7": "#141416"
+    "text-primary-7": "#141416",
+    "accent-22": "#3d5f73"
   },
   "typography": {
     "display": {
@@ -2400,10 +2463,9 @@ The block below is the canonical token map. It mirrors the tables above but is u
   },
   "radius": {
     "radius-sm": "4px",
-    "radius-md": "5px",
-    "radius-lg": "8px",
-    "radius-lg-2": "16px",
-    "radius-lg-3": "24px",
+    "radius-md": "8px",
+    "radius-lg": "16px",
+    "radius-lg-2": "24px",
     "radius-full": "9999px"
   },
   "shadow": {
@@ -3311,6 +3373,102 @@ The block below is the canonical token map. It mirrors the tables above but is u
           "type": "FLOAT",
           "values": {
             "Value": -0.6636000275611877
+          }
+        },
+        "size/18": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 18
+          }
+        },
+        "font-size/13-0": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 13
+          }
+        },
+        "line-height/17": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 16.899999618530273
+          }
+        },
+        "line-height/14": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 14.300000190734863
+          }
+        },
+        "color/alpha/black-2": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000005"
+          }
+        },
+        "color/alpha/black-13": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000020"
+          }
+        },
+        "color/green/checkmark": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#4fc100"
+          }
+        },
+        "color/green/forest": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#228b22"
+          }
+        },
+        "color/pink/pale-violet-red": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#db7093"
+          }
+        },
+        "color/neutral/530": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#777777"
+          }
+        },
+        "color/neutral/015": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#f9fbfd"
+          }
+        },
+        "border-width/3": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 3
+          }
+        },
+        "space/56": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 56
+          }
+        },
+        "font-size/20": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
+          }
+        },
+        "font-size/18": {
+          "type": "FLOAT",
+          "values": {
+            "Value": 18
+          }
+        },
+        "color/alpha/black-19": {
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000030"
           }
         }
       }
@@ -5314,6 +5472,249 @@ The block below is the canonical token map. It mirrors the tables above but is u
           "values": {
             "Default": {
               "alias": "radius/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "size/icon/feature-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "size/18",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/feature/label-size-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/13-0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/feature/label-line-height-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/17",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/feature/client-size-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/11",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/feature/client-line-height-mobile": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/14",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/surface/list-card": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-2",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/border/question-card": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-13",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/icon/checkmark": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/green/checkmark",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/icon/positive": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/green/forest",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/icon/negative": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/pink/pale-violet-red",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/text/table-muted": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/neutral/530",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/surface/table-highlight": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/neutral/015",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "border-width/dashed-card": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "border-width/3",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/question/title/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/20",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/question/title/line-height": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/20",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/graph/axis/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/18",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/graph/point/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/24",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/graph/point/line-height": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/graph/point-mobile/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/graph/point-mobile/line-height": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/28",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/comparison-table/head/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/11",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/comparison-table/head/line-height": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/36",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/comparison-table/cell/size": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/14",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "typography/component/comparison-table/cell/line-height": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/21",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "color/border/card-outline": {
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-19",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/graph-axis-offset": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/56",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        "space/link-icon-inset": {
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/56",
               "collection": "portfolio-primitives"
             }
           }

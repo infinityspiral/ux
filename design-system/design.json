@@ -21,7 +21,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 23834,
+          "h": 23833,
           "kids": [
             {
               "bv": {
@@ -41,6 +41,9 @@
               "w": 1440
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
               "h": 1374,
               "kids": [
                 {
@@ -103,6 +106,9 @@
               "w": 1440
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
               "h": 693,
               "kids": [
                 {
@@ -156,7 +162,7 @@
               "fills": [
                 "#9dd9de"
               ],
-              "h": 757,
+              "h": 763,
               "lm": "VERTICAL",
               "mc": "Section · Light-3",
               "n": "Section · Light-3",
@@ -182,7 +188,7 @@
               "fills": [
                 "#caece6"
               ],
-              "h": 530,
+              "h": 532,
               "lm": "VERTICAL",
               "mc": "Section · Light-2",
               "n": "Section · Light-2",
@@ -286,7 +292,7 @@
               "fills": [
                 "#ffffff"
               ],
-              "h": 1904,
+              "h": 1900,
               "lm": "VERTICAL",
               "mc": "Section · White",
               "n": "Section · White",
@@ -378,7 +384,10 @@
               "w": 1440
             },
             {
-              "h": 1590,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
+              "h": 1586,
               "kids": [
                 {
                   "bv": {
@@ -413,7 +422,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 1510,
+                  "h": 1506,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -440,7 +449,10 @@
               "w": 1440
             },
             {
-              "h": 1486,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
+              "h": 1485,
               "kids": [
                 {
                   "bv": {
@@ -475,7 +487,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 1406,
+                  "h": 1405,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -502,6 +514,9 @@
               "w": 1440
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
               "h": 1045,
               "kids": [
                 {
@@ -739,7 +754,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 20655,
+          "h": 20669,
           "kids": [
             {
               "bv": {
@@ -767,6 +782,9 @@
               "w": 375
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
               "h": 1025,
               "kids": [
                 {
@@ -829,6 +847,9 @@
               "w": 375
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
               "h": 642,
               "kids": [
                 {
@@ -882,7 +903,7 @@
               "fills": [
                 "#9dd9de"
               ],
-              "h": 963,
+              "h": 977,
               "lm": "VERTICAL",
               "mc": "Section · Light-3",
               "n": "Section · Light-3",
@@ -908,7 +929,7 @@
               "fills": [
                 "#caece6"
               ],
-              "h": 506,
+              "h": 512,
               "lm": "VERTICAL",
               "mc": "Section · Light-2",
               "n": "Section · Light-2",
@@ -1012,7 +1033,7 @@
               "fills": [
                 "#ffffff"
               ],
-              "h": 1836,
+              "h": 1828,
               "lm": "VERTICAL",
               "mc": "Section · White",
               "n": "Section · White",
@@ -1104,6 +1125,9 @@
               "w": 375
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
               "h": 1160,
               "kids": [
                 {
@@ -1166,7 +1190,10 @@
               "w": 375
             },
             {
-              "h": 1035,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
+              "h": 1037,
               "kids": [
                 {
                   "bv": {
@@ -1201,7 +1228,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 995,
+                  "h": 997,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -1228,6 +1255,9 @@
               "w": 375
             },
             {
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
               "h": 633,
               "kids": [
                 {
@@ -1687,7 +1717,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 10724,
+          "h": 10722,
           "kids": [
             {
               "bv": {
@@ -1857,7 +1887,7 @@
               "fills": [
                 "#ffffff"
               ],
-              "h": 4885,
+              "h": 4883,
               "lm": "VERTICAL",
               "mc": "Solutions · White",
               "n": "Solutions · White",
@@ -4155,7 +4185,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 8703,
+          "h": 8645,
           "kids": [
             {
               "bv": {
@@ -4175,7 +4205,10 @@
               "w": 1440
             },
             {
-              "h": 8643,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
+              "h": 8585,
               "kids": [
                 {
                   "bv": {
@@ -4210,7 +4243,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 8563,
+                  "h": 8505,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -4251,7 +4284,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 6405,
+          "h": 7936,
           "kids": [
             {
               "bv": {
@@ -4279,7 +4312,10 @@
               "w": 375
             },
             {
-              "h": 6345,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
+              "h": 7876,
               "kids": [
                 {
                   "bv": {
@@ -4314,7 +4350,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 6305,
+                  "h": 7836,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -4348,7 +4384,7 @@
         }
       ],
       "name": "Boeing New Business Generator",
-      "nodeCount": 344
+      "nodeCount": 502
     },
     {
       "frames": [
@@ -4361,7 +4397,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 15925,
+          "h": 15893,
           "kids": [
             {
               "bv": {
@@ -4381,7 +4417,10 @@
               "w": 1440
             },
             {
-              "h": 15865,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
+              },
+              "h": 15833,
               "kids": [
                 {
                   "bv": {
@@ -4416,7 +4455,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 15785,
+                  "h": 15753,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -4457,7 +4496,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 15996,
+          "h": 15943,
           "kids": [
             {
               "bv": {
@@ -4485,7 +4524,10 @@
               "w": 375
             },
             {
-              "h": 15936,
+              "bv": {
+                "paddingTop": "portfolio-tokens:space/inset/xl"
+              },
+              "h": 15883,
               "kids": [
                 {
                   "bv": {
@@ -4520,7 +4562,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 15896,
+                  "h": 15843,
                   "lm": "VERTICAL",
                   "mc": "Bubble",
                   "n": "Bubble",
@@ -4559,6 +4601,12 @@
     {
       "frames": [
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 144,
           "kidCount": 2,
           "kids": [
@@ -4643,7 +4691,7 @@
             }
           ],
           "n": "Back Button",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "State": {
@@ -4656,6 +4704,12 @@
           "w": 124
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 312,
           "kidCount": 2,
           "kids": [
@@ -4730,7 +4784,7 @@
             }
           ],
           "n": "Bubble",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Breakpoint": {
@@ -4744,111 +4798,154 @@
         },
         {
           "bv": {
-            "itemSpacing": "portfolio-tokens:space/gap/sm"
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "itemSpacing": "portfolio-tokens:space/prose/block-mobile",
+            "paddingBottom": "portfolio-tokens:space/inset/md",
+            "paddingLeft": "portfolio-tokens:space/inset/md",
+            "paddingRight": "portfolio-tokens:space/inset/md",
+            "paddingTop": "portfolio-tokens:space/inset/md",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
           },
-          "gap": 8,
-          "h": 42,
+          "gap": 24,
+          "h": 74,
+          "kidCount": 2,
           "kids": [
             {
-              "h": 42,
-              "mc": "Icon",
-              "n": "Icon",
-              "t": "INSTANCE",
-              "w": 42
-            },
-            {
               "bv": {
-                "itemSpacing": "portfolio-tokens:space/gap/2xs"
+                "itemSpacing": "portfolio-tokens:space/gap/sm"
               },
-              "gap": 2,
-              "h": 39,
+              "gap": 8,
+              "h": 42,
               "kids": [
                 {
-                  "bv": {
-                    "fills": [
-                      "portfolio-tokens:color/text/default"
-                    ],
-                    "fontFamily": [
-                      "portfolio-tokens:typography/family/body"
-                    ],
-                    "fontSize": [
-                      "portfolio-tokens:typography/scale/body/size"
-                    ],
-                    "fontStyle": [
-                      "portfolio-tokens:typography/style/regular"
-                    ],
-                    "letterSpacing": [
-                      "portfolio-tokens:typography/scale/body/tracking"
-                    ],
-                    "lineHeight": [
-                      "portfolio-tokens:typography/component/feature/label-line-height"
-                    ]
-                  },
-                  "fills": [
-                    "#000000"
-                  ],
-                  "h": 21,
-                  "n": "Label",
-                  "t": "TEXT",
-                  "txt": {
-                    "chars": "B2B",
-                    "font": "Source Sans 3",
-                    "lh": 20.8,
-                    "size": 16,
-                    "style": "Regular"
-                  },
-                  "w": 166
+                  "h": 42,
+                  "mc": "Icon",
+                  "n": "Icon",
+                  "t": "INSTANCE",
+                  "w": 42
                 },
                 {
                   "bv": {
-                    "fills": [
-                      "portfolio-tokens:color/text/feature-client"
-                    ],
-                    "fontFamily": [
-                      "portfolio-tokens:typography/family/body"
-                    ],
-                    "fontSize": [
-                      "portfolio-tokens:typography/component/feature/client-size"
-                    ],
-                    "fontStyle": [
-                      "portfolio-tokens:typography/style/regular"
-                    ],
-                    "letterSpacing": [
-                      "portfolio-tokens:typography/component/feature/client-tracking"
-                    ],
-                    "lineHeight": [
-                      "portfolio-tokens:typography/component/feature/client-line-height"
-                    ]
+                    "itemSpacing": "portfolio-tokens:space/gap/2xs"
                   },
-                  "fills": [
-                    "#3d5f73"
+                  "gap": 2,
+                  "h": 39,
+                  "kids": [
+                    {
+                      "bv": {
+                        "fills": [
+                          "portfolio-tokens:color/text/default"
+                        ],
+                        "fontFamily": [
+                          "portfolio-tokens:typography/family/body"
+                        ],
+                        "fontSize": [
+                          "portfolio-tokens:typography/scale/body/size"
+                        ],
+                        "fontStyle": [
+                          "portfolio-tokens:typography/style/regular"
+                        ],
+                        "letterSpacing": [
+                          "portfolio-tokens:typography/scale/body/tracking"
+                        ],
+                        "lineHeight": [
+                          "portfolio-tokens:typography/component/feature/label-line-height"
+                        ]
+                      },
+                      "fills": [
+                        "#000000"
+                      ],
+                      "h": 21,
+                      "n": "Label",
+                      "t": "TEXT",
+                      "txt": {
+                        "chars": "B2B",
+                        "font": "Source Sans 3",
+                        "lh": 20.8,
+                        "size": 16,
+                        "style": "Regular"
+                      },
+                      "w": 166
+                    },
+                    {
+                      "bv": {
+                        "fills": [
+                          "portfolio-tokens:color/text/feature-client"
+                        ],
+                        "fontFamily": [
+                          "portfolio-tokens:typography/family/body"
+                        ],
+                        "fontSize": [
+                          "portfolio-tokens:typography/component/feature/client-size"
+                        ],
+                        "fontStyle": [
+                          "portfolio-tokens:typography/style/regular"
+                        ],
+                        "letterSpacing": [
+                          "portfolio-tokens:typography/component/feature/client-tracking"
+                        ],
+                        "lineHeight": [
+                          "portfolio-tokens:typography/component/feature/client-line-height"
+                        ]
+                      },
+                      "fills": [
+                        "#3d5f73"
+                      ],
+                      "h": 16,
+                      "n": "Client",
+                      "t": "TEXT",
+                      "txt": {
+                        "chars": "Client",
+                        "font": "Source Sans 3",
+                        "lh": 16,
+                        "ls": 0.24,
+                        "size": 12,
+                        "style": "Regular"
+                      },
+                      "w": 166
+                    }
                   ],
-                  "h": 16,
-                  "n": "Client",
-                  "t": "TEXT",
-                  "txt": {
-                    "chars": "Client",
-                    "font": "Source Sans 3",
-                    "lh": 16,
-                    "ls": 0.24,
-                    "size": 12,
-                    "style": "Regular"
-                  },
+                  "lm": "VERTICAL",
+                  "n": "Text",
+                  "t": "FRAME",
                   "w": 166
                 }
               ],
-              "lm": "VERTICAL",
-              "n": "Text",
-              "t": "FRAME",
-              "w": 166
+              "lm": "HORIZONTAL",
+              "n": "Breakpoint=Desktop",
+              "t": "COMPONENT",
+              "w": 216
             }
           ],
           "lm": "HORIZONTAL",
           "n": "Feature Item",
-          "t": "COMPONENT",
-          "w": 216
+          "pad": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "r": 4,
+          "t": "COMPONENT_SET",
+          "vp": {
+            "Breakpoint": {
+              "values": [
+                "Desktop",
+                "Mobile"
+              ]
+            }
+          },
+          "w": 488
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 767,
           "kidCount": 2,
           "kids": [
@@ -5020,7 +5117,7 @@
             }
           ],
           "n": "Hero Card",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Breakpoint": {
@@ -5721,6 +5818,12 @@
           "w": 80
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 200,
           "kidCount": 2,
           "kids": [
@@ -5889,7 +5992,7 @@
             }
           ],
           "n": "Nav",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Breakpoint": {
@@ -5902,6 +6005,12 @@
           "w": 1440
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 549,
           "kidCount": 17,
           "kids": [
@@ -6283,7 +6392,7 @@
             }
           ],
           "n": "Project Card",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "w": 5378
         },
@@ -6645,6 +6754,12 @@
           "w": 560
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 2456,
           "kidCount": 16,
           "kids": [
@@ -6698,7 +6813,7 @@
             }
           ],
           "n": "Section",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Background": {
@@ -6723,6 +6838,13 @@
           "w": 1440
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "itemSpacing": "portfolio-tokens:space/prose/block",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "gap": 40,
           "h": 198,
           "kidCount": 2,
@@ -6933,7 +7055,7 @@
           ],
           "lm": "HORIZONTAL",
           "n": "Section Nav",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "State": {
@@ -6946,6 +7068,12 @@
           "w": 325
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 106,
           "kidCount": 4,
           "kids": [
@@ -7053,7 +7181,7 @@
             }
           ],
           "n": "Section Nav Link",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Label": {
@@ -7319,6 +7447,12 @@
           "w": 896
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 171,
           "kidCount": 3,
           "kids": [
@@ -7388,7 +7522,7 @@
             }
           ],
           "n": "Table Cell",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Type": {
@@ -7402,6 +7536,12 @@
           "w": 234
         },
         {
+          "bv": {
+            "bottomLeftRadius": "portfolio-tokens:radius/xs",
+            "bottomRightRadius": "portfolio-tokens:radius/xs",
+            "topLeftRadius": "portfolio-tokens:radius/xs",
+            "topRightRadius": "portfolio-tokens:radius/xs"
+          },
           "h": 25,
           "kidCount": 7,
           "kids": [
@@ -7483,7 +7623,7 @@
             }
           ],
           "n": "Tag",
-          "r": 5,
+          "r": 4,
           "t": "COMPONENT_SET",
           "vp": {
             "Type": {
@@ -7502,7 +7642,7 @@
         }
       ],
       "name": "Components",
-      "nodeCount": 484
+      "nodeCount": 491
     },
     {
       "frames": [
@@ -53970,7 +54110,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 3827,
+          "h": 3811,
           "kids": [
             {
               "bv": {
@@ -54004,35 +54144,54 @@
               "kids": [
                 {
                   "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
-                    "bottomRightRadius": "portfolio-tokens:radius/lg",
-                    "fills": [
-                      "portfolio-tokens:color/surface/raised"
-                    ],
-                    "itemSpacing": "portfolio-tokens:space/gap/md",
-                    "paddingBottom": "portfolio-tokens:space/hero-card/bottom",
-                    "paddingLeft": "portfolio-tokens:space/hero-card/x",
-                    "paddingRight": "portfolio-tokens:space/hero-card/x",
-                    "paddingTop": "portfolio-tokens:space/hero-card/top",
-                    "topLeftRadius": "portfolio-tokens:radius/lg",
-                    "topRightRadius": "portfolio-tokens:radius/lg"
+                    "paddingBottom": "portfolio-primitives:space/64",
+                    "paddingTop": "portfolio-primitives:space/32"
                   },
-                  "fills": [
-                    "#ffffff"
+                  "h": 538,
+                  "kids": [
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                        "bottomRightRadius": "portfolio-tokens:radius/lg",
+                        "fills": [
+                          "portfolio-tokens:color/surface/raised"
+                        ],
+                        "itemSpacing": "portfolio-tokens:space/gap/md",
+                        "paddingBottom": "portfolio-tokens:space/hero-card/bottom",
+                        "paddingLeft": "portfolio-tokens:space/hero-card/x",
+                        "paddingRight": "portfolio-tokens:space/hero-card/x",
+                        "paddingTop": "portfolio-tokens:space/hero-card/top",
+                        "topLeftRadius": "portfolio-tokens:radius/lg",
+                        "topRightRadius": "portfolio-tokens:radius/lg"
+                      },
+                      "fills": [
+                        "#ffffff"
+                      ],
+                      "gap": 16,
+                      "h": 442,
+                      "lm": "VERTICAL",
+                      "mc": "Hero Card",
+                      "n": "Hero Card",
+                      "pad": [
+                        64,
+                        64,
+                        80,
+                        64
+                      ],
+                      "r": 24,
+                      "t": "INSTANCE",
+                      "w": 600
+                    }
                   ],
-                  "gap": 16,
-                  "h": 442,
                   "lm": "VERTICAL",
-                  "mc": "Hero Card",
-                  "n": "Hero Card",
+                  "n": "Hero Card Margin",
                   "pad": [
+                    32,
+                    0,
                     64,
-                    64,
-                    80,
-                    64
+                    0
                   ],
-                  "r": 24,
-                  "t": "INSTANCE",
+                  "t": "FRAME",
                   "w": 600
                 }
               ],
@@ -54052,7 +54211,7 @@
                 "paddingBottom": "portfolio-tokens:space/section/y",
                 "paddingTop": "portfolio-tokens:space/section/y"
               },
-              "h": 838,
+              "h": 790,
               "kids": [
                 {
                   "bv": {
@@ -54087,7 +54246,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 678,
+                  "h": 630,
                   "lm": "VERTICAL",
                   "mc": "Experience Bubble",
                   "n": "Experience Bubble",
@@ -54118,8 +54277,10 @@
                 "fills": [
                   "portfolio-tokens:color/surface/band-2"
                 ],
+                "paddingBottom": "portfolio-tokens:space/gap/2xl",
                 "paddingLeft": "portfolio-tokens:space/section/x",
-                "paddingRight": "portfolio-tokens:space/section/x"
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/gap/2xl"
               },
               "fills": [
                 "#caece6"
@@ -54150,7 +54311,7 @@
               "fills": [
                 "#f1f5e9"
               ],
-              "h": 1524,
+              "h": 1556,
               "lm": "VERTICAL",
               "mc": "Projects",
               "n": "Projects",
@@ -54178,7 +54339,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 5769,
+          "h": 5605,
           "kids": [
             {
               "bv": {
@@ -54207,7 +54368,6 @@
             },
             {
               "bv": {
-                "height": "portfolio-tokens:size/hero/min-height-mobile",
                 "paddingBottom": "portfolio-tokens:space/hero/mobile",
                 "paddingLeft": "portfolio-tokens:space/hero/mobile",
                 "paddingRight": "portfolio-tokens:space/hero/mobile",
@@ -54216,39 +54376,58 @@
               "fills": [
                 "IMAGE"
               ],
-              "h": 589,
+              "h": 588,
               "kids": [
                 {
                   "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
-                    "bottomRightRadius": "portfolio-tokens:radius/lg",
-                    "fills": [
-                      "portfolio-tokens:color/surface/raised"
-                    ],
-                    "itemSpacing": "portfolio-tokens:space/gap/md",
-                    "paddingBottom": "portfolio-tokens:space/hero-card/bottom-mobile",
-                    "paddingLeft": "portfolio-tokens:space/hero-card/x-mobile",
-                    "paddingRight": "portfolio-tokens:space/hero-card/x-mobile",
-                    "paddingTop": "portfolio-tokens:space/hero-card/top-mobile",
-                    "topLeftRadius": "portfolio-tokens:radius/lg",
-                    "topRightRadius": "portfolio-tokens:radius/lg"
+                    "paddingBottom": "portfolio-primitives:space/24",
+                    "paddingTop": "portfolio-primitives:space/32"
                   },
-                  "fills": [
-                    "#ffffff"
+                  "h": 556,
+                  "kids": [
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                        "bottomRightRadius": "portfolio-tokens:radius/lg",
+                        "fills": [
+                          "portfolio-tokens:color/surface/raised"
+                        ],
+                        "itemSpacing": "portfolio-tokens:space/gap/md",
+                        "paddingBottom": "portfolio-tokens:space/hero-card/bottom-mobile",
+                        "paddingLeft": "portfolio-tokens:space/hero-card/x-mobile",
+                        "paddingRight": "portfolio-tokens:space/hero-card/x-mobile",
+                        "paddingTop": "portfolio-tokens:space/hero-card/top-mobile",
+                        "topLeftRadius": "portfolio-tokens:radius/lg",
+                        "topRightRadius": "portfolio-tokens:radius/lg"
+                      },
+                      "fills": [
+                        "#ffffff"
+                      ],
+                      "gap": 16,
+                      "h": 500,
+                      "lm": "VERTICAL",
+                      "mc": "Hero Card",
+                      "n": "Hero Card",
+                      "pad": [
+                        44,
+                        32,
+                        32,
+                        32
+                      ],
+                      "r": 24,
+                      "t": "INSTANCE",
+                      "w": 343
+                    }
                   ],
-                  "gap": 16,
-                  "h": 500,
                   "lm": "VERTICAL",
-                  "mc": "Hero Card",
-                  "n": "Hero Card",
+                  "n": "Hero Card Margin",
                   "pad": [
-                    44,
                     32,
-                    32,
-                    32
+                    0,
+                    24,
+                    0
                   ],
-                  "r": 24,
-                  "t": "INSTANCE",
+                  "t": "FRAME",
                   "w": 343
                 }
               ],
@@ -54342,7 +54521,7 @@
               "fills": [
                 "#caece6"
               ],
-              "h": 902,
+              "h": 659,
               "lm": "VERTICAL",
               "mc": "Industries & Domains",
               "n": "Industries & Domains",
@@ -54368,7 +54547,7 @@
               "fills": [
                 "#f1f5e9"
               ],
-              "h": 3366,
+              "h": 3446,
               "lm": "VERTICAL",
               "mc": "Projects",
               "n": "Projects",
@@ -54389,7 +54568,7 @@
         }
       ],
       "name": "Homepage",
-      "nodeCount": 425
+      "nodeCount": 427
     }
   ],
   "variables": [
@@ -54432,6 +54611,34 @@
           "type": "FLOAT",
           "values": {
             "Value": 6
+          }
+        },
+        {
+          "name": "border-width/3",
+          "type": "FLOAT",
+          "values": {
+            "Value": 3
+          }
+        },
+        {
+          "name": "color/alpha/black-13",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000020"
+          }
+        },
+        {
+          "name": "color/alpha/black-19",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000030"
+          }
+        },
+        {
+          "name": "color/alpha/black-2",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00000005"
           }
         },
         {
@@ -54575,6 +54782,20 @@
           }
         },
         {
+          "name": "color/green/checkmark",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4fc100"
+          }
+        },
+        {
+          "name": "color/green/forest",
+          "type": "COLOR",
+          "values": {
+            "Value": "#228b22"
+          }
+        },
+        {
           "name": "color/magenta/500",
           "type": "COLOR",
           "values": {
@@ -54614,6 +54835,13 @@
           "type": "COLOR",
           "values": {
             "Value": "#ffffff"
+          }
+        },
+        {
+          "name": "color/neutral/015",
+          "type": "COLOR",
+          "values": {
+            "Value": "#f9fbfd"
           }
         },
         {
@@ -54670,6 +54898,13 @@
           "type": "COLOR",
           "values": {
             "Value": "#f2f2f2"
+          }
+        },
+        {
+          "name": "color/neutral/530",
+          "type": "COLOR",
+          "values": {
+            "Value": "#777777"
           }
         },
         {
@@ -54733,6 +54968,13 @@
           "type": "COLOR",
           "values": {
             "Value": "#f2903a"
+          }
+        },
+        {
+          "name": "color/pink/pale-violet-red",
+          "type": "COLOR",
+          "values": {
+            "Value": "#db7093"
           }
         },
         {
@@ -54855,6 +55097,13 @@
           }
         },
         {
+          "name": "font-size/13-0",
+          "type": "FLOAT",
+          "values": {
+            "Value": 13
+          }
+        },
+        {
           "name": "font-size/14",
           "type": "FLOAT",
           "values": {
@@ -54873,6 +55122,20 @@
           "type": "FLOAT",
           "values": {
             "Value": 16
+          }
+        },
+        {
+          "name": "font-size/18",
+          "type": "FLOAT",
+          "values": {
+            "Value": 18
+          }
+        },
+        {
+          "name": "font-size/20",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20
           }
         },
         {
@@ -54988,6 +55251,13 @@
           }
         },
         {
+          "name": "line-height/14",
+          "type": "FLOAT",
+          "values": {
+            "Value": 14.3
+          }
+        },
+        {
           "name": "line-height/15",
           "type": "FLOAT",
           "values": {
@@ -54999,6 +55269,13 @@
           "type": "FLOAT",
           "values": {
             "Value": 16
+          }
+        },
+        {
+          "name": "line-height/17",
+          "type": "FLOAT",
+          "values": {
+            "Value": 16.9
           }
         },
         {
@@ -55139,6 +55416,13 @@
           "type": "FLOAT",
           "values": {
             "Value": 9999
+          }
+        },
+        {
+          "name": "size/18",
+          "type": "FLOAT",
+          "values": {
+            "Value": 18
           }
         },
         {
@@ -55317,6 +55601,13 @@
           }
         },
         {
+          "name": "space/56",
+          "type": "FLOAT",
+          "values": {
+            "Value": 56
+          }
+        },
+        {
           "name": "space/6",
           "type": "FLOAT",
           "values": {
@@ -55444,6 +55735,16 @@
       "name": "portfolio-tokens",
       "variables": [
         {
+          "name": "border-width/dashed-card",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "border-width/3",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "border-width/lg",
           "type": "FLOAT",
           "values": {
@@ -55504,6 +55805,16 @@
           }
         },
         {
+          "name": "color/border/card-outline",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-19",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "color/border/card-rim",
           "type": "COLOR",
           "values": {
@@ -55539,6 +55850,16 @@
           "values": {
             "Default": {
               "alias": "color/alpha/black-9",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/border/question-card",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-13",
               "collection": "portfolio-primitives"
             }
           }
@@ -55734,6 +56055,16 @@
           }
         },
         {
+          "name": "color/icon/checkmark",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/green/checkmark",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "color/icon/default",
           "type": "COLOR",
           "values": {
@@ -55759,6 +56090,26 @@
           "values": {
             "Default": {
               "alias": "color/neutral/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/icon/negative",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/pink/pale-violet-red",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/icon/positive",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/green/forest",
               "collection": "portfolio-primitives"
             }
           }
@@ -55854,6 +56205,16 @@
           }
         },
         {
+          "name": "color/surface/list-card",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/alpha/black-2",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "color/surface/nav",
           "type": "COLOR",
           "values": {
@@ -55919,6 +56280,16 @@
           "values": {
             "Default": {
               "alias": "color/neutral/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/surface/table-highlight",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/neutral/015",
               "collection": "portfolio-primitives"
             }
           }
@@ -56149,6 +56520,16 @@
           "values": {
             "Default": {
               "alias": "color/neutral/400",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/text/table-muted",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/neutral/530",
               "collection": "portfolio-primitives"
             }
           }
@@ -56454,6 +56835,16 @@
           }
         },
         {
+          "name": "size/icon/feature-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "size/18",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "size/logo/width",
           "type": "FLOAT",
           "values": {
@@ -56634,6 +57025,16 @@
           }
         },
         {
+          "name": "space/graph-axis-offset",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/56",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "space/hero-card/bottom",
           "type": "FLOAT",
           "values": {
@@ -56789,6 +57190,16 @@
           "values": {
             "Default": {
               "alias": "space/4",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/link-icon-inset",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/56",
               "collection": "portfolio-primitives"
             }
           }
@@ -57014,6 +57425,46 @@
           }
         },
         {
+          "name": "typography/component/comparison-table/cell/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/21",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/comparison-table/cell/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/14",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/comparison-table/head/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/36",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/comparison-table/head/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/11",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "typography/component/feature/client-line-height",
           "type": "FLOAT",
           "values": {
@@ -57024,11 +57475,31 @@
           }
         },
         {
+          "name": "typography/component/feature/client-line-height-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/14",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "typography/component/feature/client-size",
           "type": "FLOAT",
           "values": {
             "Default": {
               "alias": "font-size/12",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/client-size-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/11",
               "collection": "portfolio-primitives"
             }
           }
@@ -57049,6 +57520,76 @@
           "values": {
             "Default": {
               "alias": "line-height/21",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/label-line-height-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/17",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/label-size-mobile",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/13-0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/graph/axis/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/18",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/graph/point-mobile/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/28",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/graph/point-mobile/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/graph/point/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/graph/point/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/24",
               "collection": "portfolio-primitives"
             }
           }
@@ -57089,6 +57630,26 @@
           "values": {
             "Default": {
               "alias": "tracking/-0-26",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/question/title/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/20",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/question/title/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/20",
               "collection": "portfolio-primitives"
             }
           }
