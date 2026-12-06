@@ -1,4 +1,8 @@
-"use strict";window.addEventListener("load",function(){/* ================================================================
+"use strict";/* ================================================================
+   Esc on a case study goes back to the project cards on the homepage.
+   Registered before the nav's own handlers, so it sees an open menu,
+   drawer or lightbox first and leaves Esc to close that instead.
+   ================================================================ */window.addEventListener("load",function(){/* ================================================================
          NavBar + Section Nav — vanilla JS behaviour
          ================================================================ */(function(){function a(a){k.forEach(function(b){b===a||(b.setAttribute("aria-expanded","false"),document.getElementById(b.getAttribute("aria-controls")).hidden=!0)})}// ── Mobile drawer open/close ──────────────────────────────────
 function b(){i.setAttribute("aria-expanded","true"),i.setAttribute("aria-label","Close menu"),j.hidden=!1,j.style.animation="ds-drawer-in .22s ease",g()}function c(){i.setAttribute("aria-expanded","false"),i.setAttribute("aria-label","Open menu"),j.hidden=!0}// ── Active nav link (hash-based) ──────────────────────────────
@@ -27,4 +31,7 @@ var s=null;if(0<r.length){/* ── IntersectionObserver — active state ──
 // short last section can't scroll up to that line, so there the last section in
 // view wins.
 r.forEach(function(b,c){if(0<c){var a=document.createElement("div");a.className="ds-section-nav__divider",m.appendChild(a)}var d=document.createElement("a");d.href="#"+b.id,d.className="ds-section-nav__link",d.dataset.sectionId=b.id,d.innerHTML="<span class=\"ds-section-nav__dot\"></span>"+"<span class=\"ds-section-nav__label\">".concat(b.dataset.title,"</span>"),d.addEventListener("click",function(a){a.preventDefault(),f(b)}),m.appendChild(d)}),m.classList.add("is-visible","is-expanded");var v=function(){clearTimeout(w),window.removeEventListener("scroll",v),m.classList.remove("is-expanded")},w=setTimeout(v,1500);window.addEventListener("scroll",v,{passive:!0}),r.forEach(function(b){var d=document.createElement("a");d.href="#"+b.id,d.className="ds-nav__drawer-link",d.dataset.sectionId=b.id,d.textContent=b.dataset.title,d.addEventListener("click",function(a){// slight delay so drawer animation finishes before scroll
-a.preventDefault(),c(),setTimeout(function(){return f(b)},130)}),p.appendChild(d)}),q.addEventListener("click",function(){o.hidden=!0,n.hidden=!1});var y=!1;window.addEventListener("scroll",function(){y||(y=!0,requestAnimationFrame(u))},{passive:!0}),window.addEventListener("resize",u),u()}})()});
+a.preventDefault(),c(),setTimeout(function(){return f(b)},130)}),p.appendChild(d)}),q.addEventListener("click",function(){o.hidden=!0,n.hidden=!1});var y=!1;window.addEventListener("scroll",function(){y||(y=!0,requestAnimationFrame(u))},{passive:!0}),window.addEventListener("resize",u),u()}})()}),document.addEventListener("keydown",function(a){if(!("Escape"!==a.key||a.defaultPrevented||a.altKey||a.ctrlKey||a.metaKey||a.shiftKey)&&!/(^|\/)(index\.html)?$/.test(location.pathname)&&!document.querySelector("dialog[open], [aria-expanded=\"true\"]"))// already on the homepage
+{// lightbox, dropdown or drawer open
+var b=a.target;b&&(b.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(b.tagName))||(// typing in a field
+location.href="index.html#projects")}});

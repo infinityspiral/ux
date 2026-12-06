@@ -259,3 +259,17 @@ window.addEventListener('load', () => {
     }
   })()
 })
+
+/* ================================================================
+   Esc on a case study goes back to the project cards on the homepage.
+   Registered before the nav's own handlers, so it sees an open menu,
+   drawer or lightbox first and leaves Esc to close that instead.
+   ================================================================ */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+  if (/(^|\/)(index\.html)?$/.test(location.pathname)) return // already on the homepage
+  if (document.querySelector('dialog[open], [aria-expanded="true"]')) return // lightbox, dropdown or drawer open
+  const t = e.target
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return // typing in a field
+  location.href = 'index.html#projects'
+})
