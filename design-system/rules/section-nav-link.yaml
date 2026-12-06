@@ -5,16 +5,19 @@ component: Section Nav Link
 page: Components
 require:
   exists: true
-  variants: 2
+  variants: 4
   exhaustive: true
   tokens:
     fills: bound
     scope: all-variants
   geometry:
-    State=Active:
+    State=Active, Label=Shown:
       height: 36
       tolerance: 2
 axes:
+  Label:
+    - Hidden
+    - Shown
   State:
     - Active
     - Default

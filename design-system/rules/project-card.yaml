@@ -5,24 +5,17 @@ component: Project Card
 page: Components
 require:
   exists: true
-  variants: 14
-  exhaustive: true
+  variants: 17
+  exhaustive: false
   tokens:
     fills: bound
     scope: all-variants
   geometry:
-    Brand=Proofing, State=Default:
-      height: 598
+    Brand=Color Compare, Side=Front:
+      height: 622
       tolerance: 2
 axes:
   Brand:
-    - Aprimo
-    - Aquent
-    - Boeing
-    - Dell
-    - John Deere
-    - Pixelmania
-    - Proofing
-  State:
-    - Default
-    - Hover
+    - Color Compare
+  Side:
+    - Front

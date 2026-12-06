@@ -1,6 +1,6 @@
 {
   "meta": {
-    "extractedAt": "2026-12-05",
+    "extractedAt": "2026-12-06",
     "file": "UX Portfolio",
     "scope": {
       "pages": null,
@@ -10,6 +10,4552 @@
     }
   },
   "pages": [
+    {
+      "frames": [
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 23834,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 1374,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1294,
+                  "lm": "VERTICAL",
+                  "mc": "Overview",
+                  "n": "Overview",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Overview wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 693,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/inverse-2"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y"
+                  },
+                  "fills": [
+                    "#003d75"
+                  ],
+                  "h": 613,
+                  "lm": "VERTICAL",
+                  "mc": "Context · Dark-2",
+                  "n": "Context · Dark-2",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "t": "INSTANCE",
+                  "w": 1440
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Context wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 757,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 530,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1106,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 732,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 614,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1904,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 1195,
+              "lm": "VERTICAL",
+              "mc": "Quick Wins · Light-2",
+              "n": "Quick Wins · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 930,
+              "lm": "VERTICAL",
+              "mc": "Solutioning · Dark-3",
+              "n": "Solutioning · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 582,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 1590,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1510,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 1486,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1406,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 1045,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "h": 965,
+                  "lm": "VERTICAL",
+                  "mc": "Section · White",
+                  "n": "Section · White",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "t": "INSTANCE",
+                  "w": 1440
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 476,
+              "lm": "VERTICAL",
+              "mc": "Results · Light-1",
+              "n": "Results · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 784,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 2315,
+              "lm": "VERTICAL",
+              "mc": "Bonus: Managing Complexity · White",
+              "n": "Bonus: Managing Complexity · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 1942,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1140,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 923,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1657,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aprimo DAM / Desktop",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 20655,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 1025,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 985,
+                  "lm": "VERTICAL",
+                  "mc": "Overview",
+                  "n": "Overview",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Overview wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 642,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/inverse-2"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile"
+                  },
+                  "fills": [
+                    "#003d75"
+                  ],
+                  "h": 602,
+                  "lm": "VERTICAL",
+                  "mc": "Context · Dark-2",
+                  "n": "Context · Dark-2",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "t": "INSTANCE",
+                  "w": 375
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Context wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 963,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 506,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 787,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 820,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 597,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1836,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 947,
+              "lm": "VERTICAL",
+              "mc": "Quick Wins · Light-2",
+              "n": "Quick Wins · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 537,
+              "lm": "VERTICAL",
+              "mc": "Solutioning · Dark-3",
+              "n": "Solutioning · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 460,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 1160,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1120,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 1035,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 995,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 633,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "h": 593,
+                  "lm": "VERTICAL",
+                  "mc": "Section · White",
+                  "n": "Section · White",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "t": "INSTANCE",
+                  "w": 375
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 354,
+              "lm": "VERTICAL",
+              "mc": "Results · Light-1",
+              "n": "Results · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 911,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1828,
+              "lm": "VERTICAL",
+              "mc": "Bonus: Managing Complexity · White",
+              "n": "Bonus: Managing Complexity · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 3655,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 620,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 553,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 726,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aprimo DAM / Mobile",
+          "t": "FRAME",
+          "w": 375
+        }
+      ],
+      "name": "Aprimo DAM",
+      "nodeCount": 1336
+    },
+    {
+      "frames": [
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 10262,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1470,
+              "lm": "VERTICAL",
+              "mc": "Overview · White",
+              "n": "Overview · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 732,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 540,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1335,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 574,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 5053,
+              "lm": "VERTICAL",
+              "mc": "Solutions · White",
+              "n": "Solutions · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 498,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aquent / Desktop",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 10724,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1685,
+              "lm": "VERTICAL",
+              "mc": "Overview · White",
+              "n": "Overview · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 820,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 610,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1523,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 476,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 4885,
+              "lm": "VERTICAL",
+              "mc": "Solutions · White",
+              "n": "Solutions · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 664,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aquent / Mobile",
+          "t": "FRAME",
+          "w": 375
+        }
+      ],
+      "name": "Aquent",
+      "nodeCount": 430
+    },
+    {
+      "frames": [
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 23559,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 2226,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 2146,
+                  "lm": "VERTICAL",
+                  "mc": "Overview",
+                  "n": "Overview",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Overview wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 693,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/inverse-2"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y"
+                  },
+                  "fills": [
+                    "#003d75"
+                  ],
+                  "h": 613,
+                  "lm": "VERTICAL",
+                  "mc": "Thinking · Dark-2",
+                  "n": "Thinking · Dark-2",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "t": "INSTANCE",
+                  "w": 1440
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Thinking wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 748,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 528,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 764,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 614,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 404,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1457,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 424,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 1102,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-4"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#74b4d0"
+              ],
+              "h": 404,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-4",
+              "n": "Section · Light-4",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#003d75"
+              ],
+              "h": 829,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-2",
+              "n": "Section · Dark-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 582,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 1583,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1503,
+                  "lm": "VERTICAL",
+                  "mc": "Solutioning",
+                  "n": "Solutioning",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Solutioning wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 1487,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1407,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "h": 1134,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "h": 1054,
+                  "lm": "VERTICAL",
+                  "mc": "Prioritization · White",
+                  "n": "Prioritization · White",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "t": "INSTANCE",
+                  "w": 1440
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Prioritization wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 476,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 614,
+              "lm": "VERTICAL",
+              "mc": "Impact · Light-2",
+              "n": "Impact · Light-2",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 402,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 7028,
+              "lm": "VERTICAL",
+              "mc": "Bonus: Managing Complexity · White",
+              "n": "Bonus: Managing Complexity · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aprimo DAM / Desktop (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 17320,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 1823,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1783,
+                  "lm": "VERTICAL",
+                  "mc": "Overview",
+                  "n": "Overview",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Overview wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 642,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/inverse-2"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile"
+                  },
+                  "fills": [
+                    "#003d75"
+                  ],
+                  "h": 602,
+                  "lm": "VERTICAL",
+                  "mc": "Thinking · Dark-2",
+                  "n": "Thinking · Dark-2",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "t": "INSTANCE",
+                  "w": 375
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Thinking wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 946,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 502,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 876,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 597,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 339,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1142,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 420,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 791,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-2",
+              "n": "Section · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-4"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#74b4d0"
+              ],
+              "h": 258,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-4",
+              "n": "Section · Light-4",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#003d75"
+              ],
+              "h": 438,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-2",
+              "n": "Section · Dark-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#9dd9de"
+              ],
+              "h": 460,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-3",
+              "n": "Section · Light-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 1137,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 1097,
+                  "lm": "VERTICAL",
+                  "mc": "Solutioning",
+                  "n": "Solutioning",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Solutioning wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 1020,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 980,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "h": 687,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "h": 647,
+                  "lm": "VERTICAL",
+                  "mc": "Prioritization · White",
+                  "n": "Prioritization · White",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "t": "INSTANCE",
+                  "w": 375
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Prioritization wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 354,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-2"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#caece6"
+              ],
+              "h": 636,
+              "lm": "VERTICAL",
+              "mc": "Impact · Light-2",
+              "n": "Impact · Light-2",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 344,
+              "lm": "VERTICAL",
+              "mc": "Section · Light-1",
+              "n": "Section · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 3849,
+              "lm": "VERTICAL",
+              "mc": "Bonus: Managing Complexity · White",
+              "n": "Bonus: Managing Complexity · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aprimo DAM / Mobile (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 375
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 12692,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1764,
+              "lm": "VERTICAL",
+              "mc": "Overview · White",
+              "n": "Overview · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 764,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 540,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1334,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 574,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 7159,
+              "lm": "VERTICAL",
+              "mc": "Solutions · White",
+              "n": "Solutions · White",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y",
+                "paddingLeft": "portfolio-tokens:space/section/x",
+                "paddingRight": "portfolio-tokens:space/section/x",
+                "paddingTop": "portfolio-tokens:space/section/y"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 498,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                80,
+                112,
+                80,
+                112
+              ],
+              "t": "INSTANCE",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aquent / Desktop (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 10965,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1790,
+              "lm": "VERTICAL",
+              "mc": "Overview · White",
+              "n": "Overview · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 876,
+              "lm": "VERTICAL",
+              "mc": "Thinking · Light-1",
+              "n": "Thinking · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 610,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 1520,
+              "lm": "VERTICAL",
+              "mc": "Section · White",
+              "n": "Section · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/inverse-3"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#222222"
+              ],
+              "h": 476,
+              "lm": "VERTICAL",
+              "mc": "Section · Dark-3",
+              "n": "Section · Dark-3",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 4968,
+              "lm": "VERTICAL",
+              "mc": "Solutions · White",
+              "n": "Solutions · White",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/band-1"
+                ],
+                "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                "paddingTop": "portfolio-tokens:space/section/y-mobile"
+              },
+              "fills": [
+                "#f1f5e9"
+              ],
+              "h": 664,
+              "lm": "VERTICAL",
+              "mc": "Validation · Light-1",
+              "n": "Validation · Light-1",
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Aquent / Mobile (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 375
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 9092,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 9032,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 8952,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Boeing New Business Generator / Desktop (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 6620,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 6560,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 6520,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Boeing New Business Generator / Mobile (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 375
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 16243,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 16183,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 16103,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Client Proofing Gallery / Desktop (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 16164,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 16104,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 16064,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Client Proofing Gallery / Mobile (before site sync 2026-12-06)",
+          "t": "FRAME",
+          "w": 375
+        }
+      ],
+      "name": "Archive",
+      "nodeCount": 2866
+    },
+    {
+      "frames": [
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 8703,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 8643,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 8563,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Boeing New Business Generator / Desktop",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 6405,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 6345,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 6305,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Boeing New Business Generator / Mobile",
+          "t": "FRAME",
+          "w": 375
+        }
+      ],
+      "name": "Boeing New Business Generator",
+      "nodeCount": 344
+    },
+    {
+      "frames": [
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 15925,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav"
+                ],
+                "height": "portfolio-tokens:size/nav/height"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "t": "INSTANCE",
+              "w": 1440
+            },
+            {
+              "h": 15865,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y",
+                    "paddingLeft": "portfolio-tokens:space/section/x",
+                    "paddingRight": "portfolio-tokens:space/section/x",
+                    "paddingTop": "portfolio-tokens:space/section/y",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 15785,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    80,
+                    112,
+                    80,
+                    112
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 1200
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                80,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 1440
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Client Proofing Gallery / Desktop",
+          "t": "FRAME",
+          "w": 1440
+        },
+        {
+          "bv": {
+            "fills": [
+              "portfolio-tokens:color/surface/page"
+            ]
+          },
+          "fills": [
+            "#f1f5e9"
+          ],
+          "h": 15996,
+          "kids": [
+            {
+              "bv": {
+                "fills": [
+                  "portfolio-tokens:color/surface/nav-mobile"
+                ],
+                "height": "portfolio-tokens:size/nav/height",
+                "paddingLeft": "portfolio-tokens:space/nav/x-mobile",
+                "paddingRight": "portfolio-tokens:space/nav/x-mobile"
+              },
+              "fills": [
+                "#0d0d0d"
+              ],
+              "h": 60,
+              "lm": "HORIZONTAL",
+              "mc": "Nav",
+              "n": "Nav",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "t": "INSTANCE",
+              "w": 375
+            },
+            {
+              "h": 15936,
+              "kids": [
+                {
+                  "bv": {
+                    "bottomLeftRadius": "portfolio-tokens:radius/lg",
+                    "bottomRightRadius": "portfolio-tokens:radius/lg",
+                    "effects": [
+                      "portfolio-tokens:color/effect/shadow",
+                      "portfolio-tokens:elevation/level-4/y",
+                      "portfolio-tokens:elevation/level-4/blur"
+                    ],
+                    "fills": [
+                      "portfolio-tokens:color/surface/raised"
+                    ],
+                    "paddingBottom": "portfolio-tokens:space/section/y-mobile",
+                    "paddingLeft": "portfolio-tokens:space/section/x-mobile",
+                    "paddingRight": "portfolio-tokens:space/section/x-mobile",
+                    "paddingTop": "portfolio-tokens:space/section/y-mobile",
+                    "topLeftRadius": "portfolio-tokens:radius/lg",
+                    "topRightRadius": "portfolio-tokens:radius/lg"
+                  },
+                  "fills": [
+                    "#ffffff"
+                  ],
+                  "fx": [
+                    {
+                      "a": 0.2,
+                      "blur": 16,
+                      "color": "#000000",
+                      "spread": 0,
+                      "type": "DROP_SHADOW",
+                      "x": 0,
+                      "y": 8
+                    }
+                  ],
+                  "h": 15896,
+                  "lm": "VERTICAL",
+                  "mc": "Bubble",
+                  "n": "Bubble",
+                  "pad": [
+                    16,
+                    24,
+                    16,
+                    24
+                  ],
+                  "r": 24,
+                  "t": "INSTANCE",
+                  "w": 343
+                }
+              ],
+              "lm": "VERTICAL",
+              "n": "Bubble wrap",
+              "pad": [
+                40,
+                0,
+                0,
+                0
+              ],
+              "t": "FRAME",
+              "w": 375
+            }
+          ],
+          "lm": "VERTICAL",
+          "n": "Client Proofing Gallery / Mobile",
+          "t": "FRAME",
+          "w": 375
+        }
+      ],
+      "name": "Client Proofing Gallery",
+      "nodeCount": 786
+    },
     {
       "frames": [
         {
@@ -212,38 +4758,88 @@
             },
             {
               "bv": {
-                "fills": [
-                  "portfolio-tokens:color/text/default"
-                ],
-                "fontFamily": [
-                  "portfolio-tokens:typography/family/body"
-                ],
-                "fontSize": [
-                  "portfolio-tokens:typography/scale/body/size"
-                ],
-                "fontStyle": [
-                  "portfolio-tokens:typography/style/regular"
-                ],
-                "letterSpacing": [
-                  "portfolio-tokens:typography/scale/body/tracking"
-                ],
-                "lineHeight": [
-                  "portfolio-tokens:typography/scale/body/line-height"
-                ]
+                "itemSpacing": "portfolio-tokens:space/gap/2xs"
               },
-              "fills": [
-                "#000000"
+              "gap": 2,
+              "h": 39,
+              "kids": [
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/text/default"
+                    ],
+                    "fontFamily": [
+                      "portfolio-tokens:typography/family/body"
+                    ],
+                    "fontSize": [
+                      "portfolio-tokens:typography/scale/body/size"
+                    ],
+                    "fontStyle": [
+                      "portfolio-tokens:typography/style/regular"
+                    ],
+                    "letterSpacing": [
+                      "portfolio-tokens:typography/scale/body/tracking"
+                    ],
+                    "lineHeight": [
+                      "portfolio-tokens:typography/component/feature/label-line-height"
+                    ]
+                  },
+                  "fills": [
+                    "#000000"
+                  ],
+                  "h": 21,
+                  "n": "Label",
+                  "t": "TEXT",
+                  "txt": {
+                    "chars": "B2B",
+                    "font": "Source Sans 3",
+                    "lh": 20.8,
+                    "size": 16,
+                    "style": "Regular"
+                  },
+                  "w": 166
+                },
+                {
+                  "bv": {
+                    "fills": [
+                      "portfolio-tokens:color/text/feature-client"
+                    ],
+                    "fontFamily": [
+                      "portfolio-tokens:typography/family/body"
+                    ],
+                    "fontSize": [
+                      "portfolio-tokens:typography/component/feature/client-size"
+                    ],
+                    "fontStyle": [
+                      "portfolio-tokens:typography/style/regular"
+                    ],
+                    "letterSpacing": [
+                      "portfolio-tokens:typography/component/feature/client-tracking"
+                    ],
+                    "lineHeight": [
+                      "portfolio-tokens:typography/component/feature/client-line-height"
+                    ]
+                  },
+                  "fills": [
+                    "#3d5f73"
+                  ],
+                  "h": 16,
+                  "n": "Client",
+                  "t": "TEXT",
+                  "txt": {
+                    "chars": "Client",
+                    "font": "Source Sans 3",
+                    "lh": 16,
+                    "ls": 0.24,
+                    "size": 12,
+                    "style": "Regular"
+                  },
+                  "w": 166
+                }
               ],
-              "h": 24,
-              "n": "Label",
-              "t": "TEXT",
-              "txt": {
-                "chars": "B2B",
-                "font": "Source Sans 3",
-                "lh": 24,
-                "size": 16,
-                "style": "Regular"
-              },
+              "lm": "VERTICAL",
+              "n": "Text",
+              "t": "FRAME",
               "w": 166
             }
           ],
@@ -1043,14 +5639,14 @@
               "kids": [
                 {
                   "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/full",
-                    "bottomRightRadius": "portfolio-tokens:radius/full",
+                    "bottomLeftRadius": "portfolio-tokens:radius/none",
+                    "bottomRightRadius": "portfolio-tokens:radius/none",
                     "fills": [
                       "portfolio-tokens:color/text/default"
                     ],
                     "height": "portfolio-tokens:size/dot",
-                    "topLeftRadius": "portfolio-tokens:radius/full",
-                    "topRightRadius": "portfolio-tokens:radius/full",
+                    "topLeftRadius": "portfolio-tokens:radius/none",
+                    "topRightRadius": "portfolio-tokens:radius/none",
                     "width": "portfolio-tokens:size/dot"
                   },
                   "fills": [
@@ -1059,7 +5655,6 @@
                   "h": 6,
                   "lm": "VERTICAL",
                   "n": "Bullet",
-                  "r": 9999,
                   "t": "FRAME",
                   "w": 6
                 }
@@ -1308,14 +5903,14 @@
         },
         {
           "h": 549,
-          "kidCount": 14,
+          "kidCount": 17,
           "kids": [
             {
               "bv": {
                 "bottomLeftRadius": "portfolio-tokens:radius/lg",
                 "bottomRightRadius": "portfolio-tokens:radius/lg",
                 "fills": [
-                  "portfolio-tokens:color/card/proofing/bg"
+                  "portfolio-tokens:color/surface/card-colorcompare"
                 ],
                 "itemSpacing": "portfolio-tokens:space/gap/md",
                 "paddingBottom": "portfolio-tokens:space/card/bottom",
@@ -1333,38 +5928,31 @@
                 "topRightRadius": "portfolio-tokens:radius/lg"
               },
               "fills": [
-                "#232323"
+                "#141416"
               ],
               "gap": 16,
-              "h": 598,
+              "h": 622,
               "kids": [
                 {
                   "bv": {
                     "bottomLeftRadius": "portfolio-tokens:radius/sm",
                     "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "effects": [
-                      "portfolio-tokens:color/effect/shadow",
-                      "portfolio-tokens:elevation/inset/blur"
-                    ],
                     "height": "portfolio-tokens:size/card/preview-height",
                     "topLeftRadius": "portfolio-tokens:radius/sm",
                     "topRightRadius": "portfolio-tokens:radius/sm"
                   },
-                  "fills": [
-                    "IMAGE"
-                  ],
-                  "fx": [
+                  "h": 254,
+                  "kids": [
                     {
-                      "a": 0.2,
-                      "blur": 24,
-                      "color": "#000000",
-                      "spread": 0,
-                      "type": "INNER_SHADOW",
-                      "x": 0,
-                      "y": 0
+                      "fills": [
+                        "IMAGE"
+                      ],
+                      "h": 152,
+                      "n": "App Icon",
+                      "t": "FRAME",
+                      "w": 152
                     }
                   ],
-                  "h": 254,
                   "lm": "VERTICAL",
                   "n": "Preview",
                   "r": 8,
@@ -1407,7 +5995,7 @@
                       "n": "Company",
                       "t": "TEXT",
                       "txt": {
-                        "chars": "Infinityspiral",
+                        "chars": "InfinitySpiral",
                         "font": "Arimo",
                         "lh": 16,
                         "ls": 0.15,
@@ -1441,7 +6029,7 @@
                       "n": "Title",
                       "t": "TEXT",
                       "txt": {
-                        "chars": "Client Proofing Gallery",
+                        "chars": "Color Compare",
                         "font": "Arimo",
                         "lh": 36,
                         "size": 16,
@@ -1628,7 +6216,7 @@
                       ],
                       "lm": "HORIZONTAL",
                       "n": "Tags",
-                      "t": "SLOT",
+                      "t": "FRAME",
                       "w": 283
                     }
                   ],
@@ -1666,11 +6254,11 @@
                       "portfolio-tokens:color/card/on-dark/body"
                     ]
                   },
-                  "h": 120,
+                  "h": 144,
                   "n": "Impact",
                   "t": "TEXT",
                   "txt": {
-                    "chars": "Impact: Built a self-hosted photo proofing tool in 2 days that solved a comparis",
+                    "chars": "Impact: Built a live HSL color readout that floats on top of Capture One, so I c",
                     "lh": 24,
                     "size": 16
                   },
@@ -1678,7 +6266,7 @@
                 }
               ],
               "lm": "VERTICAL",
-              "n": "Brand=Proofing, State=Default",
+              "n": "Brand=Color Compare, Side=Front",
               "pad": [
                 24,
                 24,
@@ -1697,25 +6285,6 @@
           "n": "Project Card",
           "r": 5,
           "t": "COMPONENT_SET",
-          "vp": {
-            "Brand": {
-              "values": [
-                "Proofing",
-                "Aprimo",
-                "Aquent",
-                "Boeing",
-                "John Deere",
-                "Dell",
-                "Pixelmania"
-              ]
-            },
-            "State": {
-              "values": [
-                "Default",
-                "Hover"
-              ]
-            }
-          },
           "w": 5378
         },
         {
@@ -1723,7 +6292,7 @@
             "itemSpacing": "portfolio-tokens:space/gap/xl"
           },
           "gap": 40,
-          "h": 290,
+          "h": 198,
           "kids": [
             {
               "bv": {
@@ -2154,211 +6723,231 @@
           "w": 1440
         },
         {
-          "bv": {
-            "bottomLeftRadius": "portfolio-tokens:radius/md",
-            "bottomRightRadius": "portfolio-tokens:radius/md",
-            "effects": [
-              "portfolio-tokens:color/effect/shadow",
-              "portfolio-tokens:elevation/level-2/y",
-              "portfolio-tokens:elevation/level-2/blur"
-            ],
-            "fills": [
-              "portfolio-tokens:color/surface/raised"
-            ],
-            "paddingBottom": "portfolio-tokens:space/inset/sm",
-            "paddingLeft": "portfolio-tokens:space/inset/sm",
-            "paddingRight": "portfolio-tokens:space/inset/sm",
-            "paddingTop": "portfolio-tokens:space/inset/sm",
-            "strokeBottomWeight": "portfolio-tokens:border-width/sm",
-            "strokeLeftWeight": "portfolio-tokens:border-width/sm",
-            "strokeRightWeight": "portfolio-tokens:border-width/sm",
-            "strokeTopWeight": "portfolio-tokens:border-width/sm",
-            "strokes": [
-              "portfolio-tokens:color/border/nav"
-            ],
-            "topLeftRadius": "portfolio-tokens:radius/md",
-            "topRightRadius": "portfolio-tokens:radius/md"
-          },
-          "fills": [
-            "#ffffff"
-          ],
-          "fx": [
-            {
-              "a": 0.2,
-              "blur": 6,
-              "color": "#000000",
-              "spread": 0,
-              "type": "DROP_SHADOW",
-              "x": 0,
-              "y": 3
-            }
-          ],
+          "gap": 40,
           "h": 198,
+          "kidCount": 2,
           "kids": [
             {
-              "h": 180,
+              "bv": {
+                "bottomLeftRadius": "portfolio-tokens:radius/md",
+                "bottomRightRadius": "portfolio-tokens:radius/md",
+                "effects": [
+                  "portfolio-tokens:color/effect/shadow",
+                  "portfolio-tokens:elevation/level-2/y",
+                  "portfolio-tokens:elevation/level-2/blur"
+                ],
+                "fills": [
+                  "portfolio-tokens:color/surface/raised"
+                ],
+                "paddingBottom": "portfolio-tokens:space/inset/sm",
+                "paddingLeft": "portfolio-tokens:space/inset/sm",
+                "paddingRight": "portfolio-tokens:space/inset/sm",
+                "paddingTop": "portfolio-tokens:space/inset/sm",
+                "strokeBottomWeight": "portfolio-tokens:border-width/sm",
+                "strokeLeftWeight": "portfolio-tokens:border-width/sm",
+                "strokeRightWeight": "portfolio-tokens:border-width/sm",
+                "strokeTopWeight": "portfolio-tokens:border-width/sm",
+                "strokes": [
+                  "portfolio-tokens:color/border/nav"
+                ],
+                "topLeftRadius": "portfolio-tokens:radius/md",
+                "topRightRadius": "portfolio-tokens:radius/md"
+              },
+              "fills": [
+                "#ffffff"
+              ],
+              "fx": [
+                {
+                  "a": 0.2,
+                  "blur": 6,
+                  "color": "#000000",
+                  "spread": 0,
+                  "type": "DROP_SHADOW",
+                  "x": 0,
+                  "y": 3
+                }
+              ],
+              "h": 198,
               "kids": [
                 {
-                  "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/sm",
-                    "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "itemSpacing": "portfolio-tokens:space/gap/sm",
-                    "paddingBottom": "portfolio-tokens:space/inset/sm",
-                    "paddingLeft": "portfolio-tokens:space/inset/sm",
-                    "paddingRight": "portfolio-tokens:space/inset/sm",
-                    "paddingTop": "portfolio-tokens:space/inset/sm",
-                    "topLeftRadius": "portfolio-tokens:radius/sm",
-                    "topRightRadius": "portfolio-tokens:radius/sm"
-                  },
-                  "gap": 8,
-                  "h": 36,
-                  "lm": "HORIZONTAL",
-                  "mc": "Section Nav Link",
-                  "n": "Section Nav Link",
-                  "pad": [
-                    8,
-                    8,
-                    8,
-                    8
+                  "h": 180,
+                  "kids": [
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/sm",
+                        "bottomRightRadius": "portfolio-tokens:radius/sm",
+                        "itemSpacing": "portfolio-tokens:space/gap/sm",
+                        "paddingBottom": "portfolio-tokens:space/inset/sm",
+                        "paddingLeft": "portfolio-tokens:space/inset/sm",
+                        "paddingRight": "portfolio-tokens:space/inset/sm",
+                        "paddingTop": "portfolio-tokens:space/inset/sm",
+                        "topLeftRadius": "portfolio-tokens:radius/sm",
+                        "topRightRadius": "portfolio-tokens:radius/sm"
+                      },
+                      "gap": 8,
+                      "h": 36,
+                      "lm": "HORIZONTAL",
+                      "mc": "Section Nav Link",
+                      "n": "Section Nav Link",
+                      "pad": [
+                        8,
+                        8,
+                        8,
+                        8
+                      ],
+                      "r": 8,
+                      "t": "INSTANCE",
+                      "w": 231
+                    },
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/sm",
+                        "bottomRightRadius": "portfolio-tokens:radius/sm",
+                        "itemSpacing": "portfolio-tokens:space/gap/sm",
+                        "paddingBottom": "portfolio-tokens:space/inset/sm",
+                        "paddingLeft": "portfolio-tokens:space/inset/sm",
+                        "paddingRight": "portfolio-tokens:space/inset/sm",
+                        "paddingTop": "portfolio-tokens:space/inset/sm",
+                        "topLeftRadius": "portfolio-tokens:radius/sm",
+                        "topRightRadius": "portfolio-tokens:radius/sm"
+                      },
+                      "gap": 8,
+                      "h": 36,
+                      "lm": "HORIZONTAL",
+                      "mc": "Section Nav Link",
+                      "n": "Section Nav Link",
+                      "pad": [
+                        8,
+                        8,
+                        8,
+                        8
+                      ],
+                      "r": 8,
+                      "t": "INSTANCE",
+                      "w": 231
+                    },
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/sm",
+                        "bottomRightRadius": "portfolio-tokens:radius/sm",
+                        "itemSpacing": "portfolio-tokens:space/gap/sm",
+                        "paddingBottom": "portfolio-tokens:space/inset/sm",
+                        "paddingLeft": "portfolio-tokens:space/inset/sm",
+                        "paddingRight": "portfolio-tokens:space/inset/sm",
+                        "paddingTop": "portfolio-tokens:space/inset/sm",
+                        "topLeftRadius": "portfolio-tokens:radius/sm",
+                        "topRightRadius": "portfolio-tokens:radius/sm"
+                      },
+                      "gap": 8,
+                      "h": 36,
+                      "lm": "HORIZONTAL",
+                      "mc": "Section Nav Link",
+                      "n": "Section Nav Link",
+                      "pad": [
+                        8,
+                        8,
+                        8,
+                        8
+                      ],
+                      "r": 8,
+                      "t": "INSTANCE",
+                      "w": 231
+                    },
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/sm",
+                        "bottomRightRadius": "portfolio-tokens:radius/sm",
+                        "itemSpacing": "portfolio-tokens:space/gap/sm",
+                        "paddingBottom": "portfolio-tokens:space/inset/sm",
+                        "paddingLeft": "portfolio-tokens:space/inset/sm",
+                        "paddingRight": "portfolio-tokens:space/inset/sm",
+                        "paddingTop": "portfolio-tokens:space/inset/sm",
+                        "topLeftRadius": "portfolio-tokens:radius/sm",
+                        "topRightRadius": "portfolio-tokens:radius/sm"
+                      },
+                      "gap": 8,
+                      "h": 36,
+                      "lm": "HORIZONTAL",
+                      "mc": "Section Nav Link",
+                      "n": "Section Nav Link",
+                      "pad": [
+                        8,
+                        8,
+                        8,
+                        8
+                      ],
+                      "r": 8,
+                      "t": "INSTANCE",
+                      "w": 231
+                    },
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/sm",
+                        "bottomRightRadius": "portfolio-tokens:radius/sm",
+                        "itemSpacing": "portfolio-tokens:space/gap/sm",
+                        "paddingBottom": "portfolio-tokens:space/inset/sm",
+                        "paddingLeft": "portfolio-tokens:space/inset/sm",
+                        "paddingRight": "portfolio-tokens:space/inset/sm",
+                        "paddingTop": "portfolio-tokens:space/inset/sm",
+                        "topLeftRadius": "portfolio-tokens:radius/sm",
+                        "topRightRadius": "portfolio-tokens:radius/sm"
+                      },
+                      "gap": 8,
+                      "h": 36,
+                      "lm": "HORIZONTAL",
+                      "mc": "Section Nav Link",
+                      "n": "Section Nav Link",
+                      "pad": [
+                        8,
+                        8,
+                        8,
+                        8
+                      ],
+                      "r": 8,
+                      "t": "INSTANCE",
+                      "w": 231
+                    }
                   ],
-                  "r": 8,
-                  "t": "INSTANCE",
-                  "w": 231
-                },
-                {
-                  "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/sm",
-                    "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "itemSpacing": "portfolio-tokens:space/gap/sm",
-                    "paddingBottom": "portfolio-tokens:space/inset/sm",
-                    "paddingLeft": "portfolio-tokens:space/inset/sm",
-                    "paddingRight": "portfolio-tokens:space/inset/sm",
-                    "paddingTop": "portfolio-tokens:space/inset/sm",
-                    "topLeftRadius": "portfolio-tokens:radius/sm",
-                    "topRightRadius": "portfolio-tokens:radius/sm"
-                  },
-                  "gap": 8,
-                  "h": 36,
-                  "lm": "HORIZONTAL",
-                  "mc": "Section Nav Link",
-                  "n": "Section Nav Link",
-                  "pad": [
-                    8,
-                    8,
-                    8,
-                    8
-                  ],
-                  "r": 8,
-                  "t": "INSTANCE",
-                  "w": 231
-                },
-                {
-                  "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/sm",
-                    "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "itemSpacing": "portfolio-tokens:space/gap/sm",
-                    "paddingBottom": "portfolio-tokens:space/inset/sm",
-                    "paddingLeft": "portfolio-tokens:space/inset/sm",
-                    "paddingRight": "portfolio-tokens:space/inset/sm",
-                    "paddingTop": "portfolio-tokens:space/inset/sm",
-                    "topLeftRadius": "portfolio-tokens:radius/sm",
-                    "topRightRadius": "portfolio-tokens:radius/sm"
-                  },
-                  "gap": 8,
-                  "h": 36,
-                  "lm": "HORIZONTAL",
-                  "mc": "Section Nav Link",
-                  "n": "Section Nav Link",
-                  "pad": [
-                    8,
-                    8,
-                    8,
-                    8
-                  ],
-                  "r": 8,
-                  "t": "INSTANCE",
-                  "w": 231
-                },
-                {
-                  "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/sm",
-                    "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "itemSpacing": "portfolio-tokens:space/gap/sm",
-                    "paddingBottom": "portfolio-tokens:space/inset/sm",
-                    "paddingLeft": "portfolio-tokens:space/inset/sm",
-                    "paddingRight": "portfolio-tokens:space/inset/sm",
-                    "paddingTop": "portfolio-tokens:space/inset/sm",
-                    "topLeftRadius": "portfolio-tokens:radius/sm",
-                    "topRightRadius": "portfolio-tokens:radius/sm"
-                  },
-                  "gap": 8,
-                  "h": 36,
-                  "lm": "HORIZONTAL",
-                  "mc": "Section Nav Link",
-                  "n": "Section Nav Link",
-                  "pad": [
-                    8,
-                    8,
-                    8,
-                    8
-                  ],
-                  "r": 8,
-                  "t": "INSTANCE",
-                  "w": 231
-                },
-                {
-                  "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/sm",
-                    "bottomRightRadius": "portfolio-tokens:radius/sm",
-                    "itemSpacing": "portfolio-tokens:space/gap/sm",
-                    "paddingBottom": "portfolio-tokens:space/inset/sm",
-                    "paddingLeft": "portfolio-tokens:space/inset/sm",
-                    "paddingRight": "portfolio-tokens:space/inset/sm",
-                    "paddingTop": "portfolio-tokens:space/inset/sm",
-                    "topLeftRadius": "portfolio-tokens:radius/sm",
-                    "topRightRadius": "portfolio-tokens:radius/sm"
-                  },
-                  "gap": 8,
-                  "h": 36,
-                  "lm": "HORIZONTAL",
-                  "mc": "Section Nav Link",
-                  "n": "Section Nav Link",
-                  "pad": [
-                    8,
-                    8,
-                    8,
-                    8
-                  ],
-                  "r": 8,
-                  "t": "INSTANCE",
+                  "lm": "VERTICAL",
+                  "n": "Links",
+                  "t": "SLOT",
                   "w": 231
                 }
               ],
               "lm": "VERTICAL",
-              "n": "Links",
-              "t": "SLOT",
-              "w": 231
+              "n": "State=Expanded",
+              "pad": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "r": 16,
+              "strokes": [
+                "#000000@9"
+              ],
+              "sw": 1,
+              "t": "COMPONENT",
+              "w": 249
             }
           ],
-          "lm": "VERTICAL",
+          "lm": "HORIZONTAL",
           "n": "Section Nav",
-          "pad": [
-            8,
-            8,
-            8,
-            8
-          ],
-          "r": 16,
-          "strokes": [
-            "#000000@9"
-          ],
-          "sw": 1,
-          "t": "COMPONENT",
-          "w": 249
+          "r": 5,
+          "t": "COMPONENT_SET",
+          "vp": {
+            "State": {
+              "values": [
+                "Expanded",
+                "Collapsed"
+              ]
+            }
+          },
+          "w": 325
         },
         {
           "h": 106,
-          "kidCount": 2,
+          "kidCount": 4,
           "kids": [
             {
               "bv": {
@@ -2377,25 +6966,44 @@
               "kids": [
                 {
                   "bv": {
-                    "bottomLeftRadius": "portfolio-tokens:radius/full",
-                    "bottomRightRadius": "portfolio-tokens:radius/full",
-                    "fills": [
-                      "portfolio-tokens:color/accent/nav"
-                    ],
-                    "height": "portfolio-tokens:size/dot",
-                    "topLeftRadius": "portfolio-tokens:radius/full",
-                    "topRightRadius": "portfolio-tokens:radius/full",
-                    "width": "portfolio-tokens:size/dot"
+                    "paddingLeft": "portfolio-tokens:space/gap/2xs",
+                    "paddingRight": "portfolio-tokens:space/gap/2xs"
                   },
-                  "fills": [
-                    "#4d85ff"
-                  ],
                   "h": 6,
-                  "lm": "VERTICAL",
-                  "n": "Dot",
-                  "r": 9999,
+                  "kids": [
+                    {
+                      "bv": {
+                        "bottomLeftRadius": "portfolio-tokens:radius/full",
+                        "bottomRightRadius": "portfolio-tokens:radius/full",
+                        "fills": [
+                          "portfolio-tokens:color/accent/nav"
+                        ],
+                        "height": "portfolio-tokens:size/dot",
+                        "topLeftRadius": "portfolio-tokens:radius/full",
+                        "topRightRadius": "portfolio-tokens:radius/full",
+                        "width": "portfolio-tokens:size/dot"
+                      },
+                      "fills": [
+                        "#4d85ff"
+                      ],
+                      "h": 6,
+                      "lm": "VERTICAL",
+                      "n": "Dot",
+                      "r": 9999,
+                      "t": "FRAME",
+                      "w": 6
+                    }
+                  ],
+                  "lm": "HORIZONTAL",
+                  "n": "Dot Slot",
+                  "pad": [
+                    0,
+                    2,
+                    0,
+                    2
+                  ],
                   "t": "FRAME",
-                  "w": 6
+                  "w": 10
                 },
                 {
                   "bv": {
@@ -2428,11 +7036,11 @@
                     "size": 14,
                     "style": "Medium"
                   },
-                  "w": 202
+                  "w": 198
                 }
               ],
               "lm": "HORIZONTAL",
-              "n": "State=Active",
+              "n": "State=Active, Label=Shown",
               "pad": [
                 8,
                 8,
@@ -2448,6 +7056,12 @@
           "r": 5,
           "t": "COMPONENT_SET",
           "vp": {
+            "Label": {
+              "values": [
+                "Shown",
+                "Hidden"
+              ]
+            },
             "State": {
               "values": [
                 "Active",
@@ -2888,7 +7502,7 @@
         }
       ],
       "name": "Components",
-      "nodeCount": 398
+      "nodeCount": 484
     },
     {
       "frames": [
@@ -49356,7 +53970,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 3695,
+          "h": 3827,
           "kids": [
             {
               "bv": {
@@ -49510,7 +54124,7 @@
               "fills": [
                 "#caece6"
               ],
-              "h": 544,
+              "h": 676,
               "lm": "VERTICAL",
               "mc": "Industries & Domains",
               "n": "Industries & Domains",
@@ -49564,7 +54178,7 @@
           "fills": [
             "#f1f5e9"
           ],
-          "h": 4901,
+          "h": 5769,
           "kids": [
             {
               "bv": {
@@ -49623,7 +54237,7 @@
                     "#ffffff"
                   ],
                   "gap": 16,
-                  "h": 518,
+                  "h": 500,
                   "lm": "VERTICAL",
                   "mc": "Hero Card",
                   "n": "Hero Card",
@@ -49654,7 +54268,7 @@
                 "paddingBottom": "portfolio-tokens:space/mobile/section-y",
                 "paddingTop": "portfolio-tokens:space/section/y-mobile"
               },
-              "h": 870,
+              "h": 852,
               "kids": [
                 {
                   "bv": {
@@ -49689,7 +54303,7 @@
                       "y": 8
                     }
                   ],
-                  "h": 814,
+                  "h": 796,
                   "lm": "VERTICAL",
                   "mc": "Experience Bubble",
                   "n": "Experience Bubble",
@@ -49728,7 +54342,7 @@
               "fills": [
                 "#caece6"
               ],
-              "h": 686,
+              "h": 902,
               "lm": "VERTICAL",
               "mc": "Industries & Domains",
               "n": "Industries & Domains",
@@ -49754,7 +54368,7 @@
               "fills": [
                 "#f1f5e9"
               ],
-              "h": 2696,
+              "h": 3366,
               "lm": "VERTICAL",
               "mc": "Projects",
               "n": "Projects",
@@ -49775,7 +54389,7 @@
         }
       ],
       "name": "Homepage",
-      "nodeCount": 327
+      "nodeCount": 425
     }
   ],
   "variables": [
@@ -49968,6 +54582,13 @@
           }
         },
         {
+          "name": "color/navy/550",
+          "type": "COLOR",
+          "values": {
+            "Value": "#3d5f73"
+          }
+        },
+        {
           "name": "color/navy/600",
           "type": "COLOR",
           "values": {
@@ -50084,6 +54705,13 @@
           "type": "COLOR",
           "values": {
             "Value": "#202020"
+          }
+        },
+        {
+          "name": "color/neutral/930",
+          "type": "COLOR",
+          "values": {
+            "Value": "#141416"
           }
         },
         {
@@ -50248,10 +54876,24 @@
           }
         },
         {
+          "name": "font-size/23",
+          "type": "FLOAT",
+          "values": {
+            "Value": 23.04
+          }
+        },
+        {
           "name": "font-size/24",
           "type": "FLOAT",
           "values": {
             "Value": 24
+          }
+        },
+        {
+          "name": "font-size/28",
+          "type": "FLOAT",
+          "values": {
+            "Value": 27.65
           }
         },
         {
@@ -50367,10 +55009,31 @@
           }
         },
         {
+          "name": "line-height/21",
+          "type": "FLOAT",
+          "values": {
+            "Value": 20.8
+          }
+        },
+        {
           "name": "line-height/24",
           "type": "FLOAT",
           "values": {
             "Value": 24
+          }
+        },
+        {
+          "name": "line-height/28",
+          "type": "FLOAT",
+          "values": {
+            "Value": 27.65
+          }
+        },
+        {
+          "name": "line-height/33",
+          "type": "FLOAT",
+          "values": {
+            "Value": 33.18
           }
         },
         {
@@ -50434,6 +55097,13 @@
           "type": "FLOAT",
           "values": {
             "Value": 65
+          }
+        },
+        {
+          "name": "radius/0",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0
           }
         },
         {
@@ -50598,6 +55268,13 @@
           }
         },
         {
+          "name": "space/2",
+          "type": "FLOAT",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
           "name": "space/24",
           "type": "FLOAT",
           "values": {
@@ -50696,6 +55373,20 @@
           }
         },
         {
+          "name": "tracking/-0-66",
+          "type": "FLOAT",
+          "values": {
+            "Value": -0.66
+          }
+        },
+        {
+          "name": "tracking/-0-80",
+          "type": "FLOAT",
+          "values": {
+            "Value": -0.8
+          }
+        },
+        {
           "name": "tracking/-0-96",
           "type": "FLOAT",
           "values": {
@@ -50728,6 +55419,13 @@
           "type": "FLOAT",
           "values": {
             "Value": 0.15
+          }
+        },
+        {
+          "name": "tracking/0-24",
+          "type": "FLOAT",
+          "values": {
+            "Value": 0.24
           }
         },
         {
@@ -51106,6 +55804,16 @@
           }
         },
         {
+          "name": "color/surface/card-colorcompare",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/neutral/930",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "color/surface/card-hover",
           "type": "COLOR",
           "values": {
@@ -51351,6 +56059,16 @@
           "values": {
             "Default": {
               "alias": "color/neutral/1000",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "color/text/feature-client",
+          "type": "COLOR",
+          "values": {
+            "Default": {
+              "alias": "color/navy/550",
               "collection": "portfolio-primitives"
             }
           }
@@ -51606,6 +56324,16 @@
           }
         },
         {
+          "name": "radius/none",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "radius/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "radius/sm",
           "type": "FLOAT",
           "values": {
@@ -51831,6 +56559,26 @@
           "values": {
             "Default": {
               "alias": "space/80",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/gap/2xs",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/2",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "space/gap/column",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "space/32",
               "collection": "portfolio-primitives"
             }
           }
@@ -52266,6 +57014,46 @@
           }
         },
         {
+          "name": "typography/component/feature/client-line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/client-size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/12",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/client-tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/0-24",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/component/feature/label-line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/21",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "typography/component/nav/line-height",
           "type": "FLOAT",
           "values": {
@@ -52376,6 +57164,156 @@
           }
         },
         {
+          "name": "typography/scale-mobile/h1/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/57",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h1/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/48",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h1/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/-0-96",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h2/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/48",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h2/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h2/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/-0-80",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h3/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/40",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h3/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/33",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h3/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/-0-66",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h4/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/33",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h4/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/28",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h4/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h5/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/28",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h5/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/23",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale-mobile/h5/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
           "name": "typography/scale/body-small/line-height",
           "type": "FLOAT",
           "values": {
@@ -52421,6 +57359,26 @@
           "values": {
             "Default": {
               "alias": "tracking/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale/caption/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/16",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale/caption/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/13",
               "collection": "portfolio-primitives"
             }
           }
@@ -52567,6 +57525,36 @@
         },
         {
           "name": "typography/scale/h5/tracking",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "tracking/0",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale/h6/line-height",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "line-height/33",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale/h6/size",
+          "type": "FLOAT",
+          "values": {
+            "Default": {
+              "alias": "font-size/28",
+              "collection": "portfolio-primitives"
+            }
+          }
+        },
+        {
+          "name": "typography/scale/h6/tracking",
           "type": "FLOAT",
           "values": {
             "Default": {
