@@ -718,6 +718,22 @@ section.bg-dark-3 {
 			}
 		}
 	}
+	&.colorcompare {
+		background: #141416; // the app's dark panel
+
+		.preview {
+			background: url("../images/colorcompare/colorcompare-icon.png") no-repeat center center;
+			background-size: auto 60%; // a round icon at full height outweighs the wordmark logos
+		}
+		&.project--back {
+			background: darken(white, 5%);
+
+			.preview {
+				background: url("../images/colorcompare/04-stage3-eyedropper-markers.jpg") no-repeat left top;
+				background-size: cover;
+			}
+		}
+	}
 	&.aquent {
 
 		background: #e29b32;
@@ -1713,6 +1729,29 @@ blockquote {
 
 		.comp-cell:nth-child(2) { display: none; }
 	}
+}
+
+// Three columns (stage · reference · what I took). On mobile the stage spans the row as a label.
+.comp-table--refs {
+	.comp-head,
+	.comp-row {
+		grid-template-columns: 1fr 1.2fr 1.8fr;
+
+		@media (max-width: $breakForTablet) {
+			grid-template-columns: 1fr 1.4fr;
+
+			.comp-cell:nth-child(2) { display: block; }
+			.comp-cell:first-child {
+				grid-column: 1 / -1;
+				border-right: none;
+				border-bottom: 1px solid #eee;
+			}
+		}
+	}
+	@media (max-width: $breakForTablet) {
+		.comp-head .comp-cell:first-child { display: none; } // each stage labels its own row
+	}
+	.comp-row .comp-cell:first-child { color: $color-text-dark; font-weight: 500; }
 }
 
 .comp-head .comp-cell {
