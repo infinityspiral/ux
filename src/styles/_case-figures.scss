@@ -347,3 +347,72 @@
 	color: var(--ds-color-text-caption);
 	font-size: var(--ds-p-font-size-14);
 }
+
+// Persona card: title plus a 2×2 grid of Facts / Problems / Behaviors / Goals, stacked on
+// mobile. Replaces a screenshot of the same table (Boeing New Business Generator).
+.persona-card {
+	margin-block: var(--ds-space-prose-block-mobile);
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
+	background: var(--ds-color-surface-raised);
+	box-shadow: var(--ds-elevation-level-1);
+
+	@media (min-width: $breakForDesktop) {
+		margin-block: var(--ds-space-prose-block);
+	}
+	p,
+	ul {
+		max-width: none;
+	}
+	p {
+		margin: 0;
+	}
+}
+.content > :is(h5, h6) + .persona-card {
+	margin-top: var(--ds-space-prose-paragraph);
+}
+.content > .persona-card:has(+ small.caption) {
+	margin-bottom: var(--ds-space-prose-label);
+}
+.persona-card__title {
+	padding: var(--ds-space-card-top) var(--ds-space-card-x) var(--ds-space-prose-paragraph);
+	border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	font-weight: var(--ds-p-font-weight-700);
+}
+.persona-card__note {
+	color: var(--ds-color-text-caption);
+	font-weight: var(--ds-p-font-weight-400);
+}
+.persona-card__grid {
+	display: grid;
+
+	@media (min-width: $breakForDesktop) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.persona-card__cell {
+	padding: var(--ds-space-prose-paragraph) var(--ds-space-card-x) var(--ds-space-card-bottom);
+
+	& + & {
+		border-top: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	}
+	@media (min-width: $breakForDesktop) {
+		&:nth-child(2) {
+			border-top: 0;
+		}
+		&:nth-child(even) {
+			border-left: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+		}
+	}
+	ul {
+		margin: var(--ds-space-prose-label) 0 0;
+		padding: 0 0 0 1.1em;
+	}
+	li {
+		margin-bottom: var(--ds-space-prose-list-item);
+		padding-left: var(--ds-space-gap-xs);
+	}
+}
+.persona-card__label {
+	font-weight: var(--ds-p-font-weight-700);
+}
