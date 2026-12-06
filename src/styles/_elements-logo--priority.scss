@@ -915,10 +915,10 @@ section.bg-dark-3 {
 
 	@media screen and (min-width: $breakForTablet) {
 		margin-top: $padding-sm;
-		gap: $padding-xs;
+		gap: $padding-xs; // 16px between columns
+		row-gap: var(--ds-space-gap-lg); // 24px between rows
 	}
 	@media screen and (min-width: $breakForDesktop) {
-		gap: $padding-xs;
 		grid-template-columns: 1fr 1fr 1fr 1fr;
 	}
 }
@@ -926,7 +926,7 @@ section.bg-dark-3 {
 	font-size: 2rem;
 	margin: 0.96px 0 0 0;
 	display: flex;
-	align-items: center;
+	align-items: flex-start; // icon lines up with the category title, client names hang below
 
 	svg {
 		width: 18px; // smaller on mobile
@@ -939,12 +939,38 @@ section.bg-dark-3 {
 		}
 	}
 	span {
+		display: block; // label + client stack as one tight block beside the icon
+		line-height: 1.3;
 		padding-left: $gridUnit/2;
 		font-size: 1.3rem; // smaller on mobile
 
 		@media screen and (min-width: $breakForTablet) {
 			padding-left: $gridUnit;
 			font-size: 1.6rem; // restore at tablet+
+		}
+	}
+	// Optical alignment: each icon's artwork sits differently in its 24px
+	// box, so items set --icon-raise (mobile) / --icon-raise-lg (tablet+) to
+	// put the icon's optical top (between its first pixel and the top of its
+	// main body) ~1px above the title's cap height. Negative values lower it.
+	svg {
+		transform: translateY(calc(-1 * var(--icon-raise, 0px)));
+
+		@media screen and (min-width: $breakForTablet) {
+			transform: translateY(calc(-1 * var(--icon-raise-lg, 0px)));
+		}
+	}
+	// client name under the industry label, smaller and muted
+	.feature__client {
+		display: block;
+		margin: 2px 0 0; // the global small style adds a 16px bottom margin
+		font-size: 1.1rem;
+		line-height: 1.3;
+		letter-spacing: .02em;
+		color: #3d5f73;
+
+		@media screen and (min-width: $breakForTablet) {
+			font-size: 1.2rem;
 		}
 	}
 }

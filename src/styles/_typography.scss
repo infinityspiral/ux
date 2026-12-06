@@ -257,6 +257,17 @@ ol li {
   padding-top: 0;
   padding-bottom: 0;
 }
+// Small label above a section heading (design-system overline style).
+.section-overline {
+  @include ds-text-scale-label-overline;
+  font-weight: var(--ds-typography-style-bold);
+  color: #184563;
+  margin: 0 0 var(--ds-space-prose-label);
+}
+.section-overline + h1, .section-overline + h2, .section-overline + h3,
+.section-overline + h4, .section-overline + h5, .section-overline + h6 {
+  margin-top: 0;
+}
 // Images carry width/height attributes so the browser reserves their space while
 // they load (no layout shift). The CSS width still decides the size; height follows.
 img[width][height] {
