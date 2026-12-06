@@ -90,6 +90,7 @@ a {
 
 // Block-level links (cards, header menu, icon links) aren't inline text links: no underline
 a.project,
+a.project-flip,
 .ds-nav a,
 a.linkedin {
 	text-decoration: none;
@@ -542,7 +543,8 @@ section.bg-dark-3 {
 .bg-light-3 a.project,
 .bg-light-4 a.project,
 .bg-dark-2 a.project,
-.bg-dark-3 a.project {
+.bg-dark-3 a.project,
+.project-flip .project {
 	width: 100%;
 	padding: 24px 24px 16px 24px;
 	margin: 0;
@@ -588,7 +590,8 @@ section.bg-dark-3 {
 		border-radius: var(--ds-radius-sm);
 		margin-bottom: $gridUnit*2;
 		border: none;
-        box-shadow: var(--ds-elevation-inset);
+		// Front face: the logo sits flat on its brand colour. The back face adds the inset well.
+		box-shadow: none;
     }
 	.title {
 		margin-bottom: 0;
@@ -624,7 +627,7 @@ section.bg-dark-3 {
         padding-bottom:$gridUnit;
 	}
 
-	&:hover {
+	&.project--back {
 		border-color: #00000010;
 		opacity: 1;
 		background: darken(white, 5%);
@@ -651,7 +654,7 @@ section.bg-dark-3 {
 			background: url("../images/john-deere/johndeere-card-logo.png") no-repeat center center;
 			background-size: contain;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -669,7 +672,7 @@ section.bg-dark-3 {
 		.preview {
 			background: url("../images/dell/dell-white.png") no-repeat center center;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -688,7 +691,7 @@ section.bg-dark-3 {
 			background-size: contain;
 
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -706,7 +709,7 @@ section.bg-dark-3 {
 			background: url("../images/proofing-gallery/infinityspiral-white.png") no-repeat center top;
 			background-size: contain;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -728,7 +731,7 @@ section.bg-dark-3 {
 			background: url("../images/aquent/aquent-white.png") no-repeat center center;
 			background-size: contain;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -746,7 +749,7 @@ section.bg-dark-3 {
 			background: url("../images/boeing/boeing-white.png") no-repeat center center;
 			background-size: contain;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 
 			.preview {
@@ -759,7 +762,7 @@ section.bg-dark-3 {
 
 	}
 	&.boeing-social {
-		&:hover {
+		&.project--back {
 			.preview {
 				background: url("../images/boeing/insite/miro1.png") no-repeat center center;
 				background-size: cover;
@@ -767,7 +770,7 @@ section.bg-dark-3 {
 		}
 	}
 	&.boeing-nb {
-		&:hover {
+		&.project--back {
 			.preview {
 					background: url("../images/boeing/new-business-generator-task-flow.jpg") no-repeat center center;
 				background-size: cover;
@@ -782,7 +785,7 @@ section.bg-dark-3 {
 			background: url("../images/pixelmania/pixelmania-white.png") no-repeat center center;
 			background-size: contain;
 		}
-		&:hover {
+		&.project--back {
 			background: darken(white, 5%);
 			color: $color-text-dark		;
 
@@ -792,6 +795,69 @@ section.bg-dark-3 {
 			}
 		}
 
+	}
+}
+// Homepage project cards flip on hover: the front face is the brand-colour state, the back
+// face the screenshot state (the old instant :hover swap). Both faces sit in one grid cell,
+// so the card is as tall as its taller face and the grid keeps its row heights.
+.project-flip {
+	display: block;
+	perspective: 1600px;
+	border-radius: var(--ds-radius-lg);
+
+	.project-flip__inner {
+		display: grid;
+		height: 100%;
+		transform-style: preserve-3d;
+		// Flipping back (mouse-off) is quicker than flipping over, so the card settles fast.
+		transition: transform 0.3s cubic-bezier(0.4, 0.2, 0.2, 1);
+	}
+	.project {
+		grid-area: 1 / 1;
+		height: 100%;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+	.project--back {
+		transform: rotateY(180deg);
+	}
+	// Only real hover pointers flip on hover: on touch screens a tap would leave the card
+	// stuck flipped when you come back to the page.
+	@media (hover: hover) {
+		&:hover .project-flip__inner {
+			transform: rotateY(180deg);
+			transition-duration: 0.6s;
+		}
+	}
+	&:focus-visible .project-flip__inner {
+		transform: rotateY(180deg);
+		transition-duration: 0.6s;
+	}
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+	// No turning for people who ask for less motion: the faces cross-fade instead.
+	@media (prefers-reduced-motion: reduce) {
+		.project-flip__inner,
+		&:hover .project-flip__inner,
+		&:focus-visible .project-flip__inner {
+			transform: none;
+			transition: none;
+		}
+		.project.project--back {
+			transform: none;
+			opacity: 0;
+			transition: opacity 0.2s ease;
+		}
+		&:focus-visible .project.project--back {
+			opacity: 1;
+		}
+		@media (hover: hover) {
+			&:hover .project.project--back {
+				opacity: 1;
+			}
+		}
 	}
 }
 .features {

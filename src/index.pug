@@ -1,4 +1,14 @@
 include _header.pug
+//- Project card that flips on hover: the front is the brand-colour state, the back
+//- the screenshot state. The back repeats the content for sighted users only.
+mixin flipCard(href, variant)
+    a.project-flip(href=href)
+        .project-flip__inner
+            .project.project--front(class=variant)
+                block
+            .project.project--back(class=variant aria-hidden='true')
+                block
+
 body
 
     .wrapper.bg-light-1
@@ -137,7 +147,7 @@ body
                     //    p I previously developed this site from scratch using HTML5, CSS3, and JS using Node.js to run a local preview server which compiles and minifies Sass on the fly with Autoprefixer, CSS Lint and ES Lint. Version control is run through Github pages. I have a wide range of skills enabling me to bridge the communication gap between business stakeholders, designers and engineering teams.
 
                     .projects
-                        a.project(href='proofing-gallery.html').proofing-gallery
+                        +flipCard('proofing-gallery.html', 'proofing-gallery')
                             .preview
                             .title <span class="company">Infinityspiral</span> Client Proofing Gallery
                             .tags
@@ -146,7 +156,7 @@ body
                                 .tag.fd Dev
                                 .tag.ai AI
                             p.impact <strong>Impact: </strong> Built a self-hosted photo proofing tool in 2 days that solved a comparison problem no SaaS platform had bothered to fix — validated by unsolicited purchase interest from other photographers.
-                        a.project(href='aprimo-dam.html').aprimo
+                        +flipCard('aprimo-dam.html', 'aprimo')
                             .preview
                             .title <span class="company">Aprimo</span> DAM
                             .tags
@@ -156,7 +166,7 @@ body
                             //small.description <strong>Context: </strong> Creating a more intuitive experience across multiple enterprise-level applications, legacy products, and external interactions like Adobe plugins and Chrome extensions.
                             p.impact <strong>Impact: </strong> Used Pendo analytics to find the exact friction blocking legacy migration — then eliminated it without losing a single customer. Cut tech debt by half and established reusable IA patterns across the platform.
 
-                        a.project(href='aquent.html').aquent
+                        +flipCard('aquent.html', 'aquent')
                             .preview
                             .title <span class="company">Aquent</span> Employee Recruiting Portal
                             .tags
@@ -166,7 +176,7 @@ body
                                 .tag.vis Visual
                             //small.description <strong>Context: </strong> Giving design direction to projects that have stalled for years to finally move business goals forward. Includes AIDA strategy, content strategy, persona/journey definition, art direction/graphic design and front-end development HTML/CSS/JS
                             p.impact <strong>Impact: </strong> Cut the recruiting pipeline from 7 stages to 4, redesigned the candidate site from zero, and built a feedback loop that kept the design running untouched for five years.
-                        a.project(href='boeing-new-business-generator.html').boeing.boeing-nb
+                        +flipCard('boeing-new-business-generator.html', 'boeing boeing-nb')
                             .preview
                             .title <span class="company">Boeing</span> New Business Generator
                             .tags

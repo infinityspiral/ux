@@ -1114,6 +1114,7 @@ a:hover {
 }
 
 a.project,
+a.project-flip,
 .ds-nav a,
 a.linkedin {
   text-decoration: none;
@@ -1552,7 +1553,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project,
 .bg-light-4 a.project,
 .bg-dark-2 a.project,
-.bg-dark-3 a.project {
+.bg-dark-3 a.project,
+.project-flip .project {
   width: 100%;
   padding: 24px 24px 16px 24px;
   margin: 0;
@@ -1573,7 +1575,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .description,
 .bg-light-4 a.project .description,
 .bg-dark-2 a.project .description,
-.bg-dark-3 a.project .description {
+.bg-dark-3 a.project .description,
+.project-flip .project .description {
   display: none;
 }
 .project strong, .project p, .project small, .project .title,
@@ -1604,7 +1607,11 @@ section.bg-dark-3::before {
 .bg-dark-3 a.project strong,
 .bg-dark-3 a.project p,
 .bg-dark-3 a.project small,
-.bg-dark-3 a.project .title {
+.bg-dark-3 a.project .title,
+.project-flip .project strong,
+.project-flip .project p,
+.project-flip .project small,
+.project-flip .project .title {
   color: #fff;
 }
 .project .impact,
@@ -1614,7 +1621,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .impact,
 .bg-light-4 a.project .impact,
 .bg-dark-2 a.project .impact,
-.bg-dark-3 a.project .impact {
+.bg-dark-3 a.project .impact,
+.project-flip .project .impact {
   color: rgba(255, 255, 255, 0.62);
 }
 .project img,
@@ -1624,7 +1632,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project img,
 .bg-light-4 a.project img,
 .bg-dark-2 a.project img,
-.bg-dark-3 a.project img {
+.bg-dark-3 a.project img,
+.project-flip .project img {
   display: block;
   border-radius: var(--ds-radius-sm);
   max-width: 96px;
@@ -1641,7 +1650,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .preview,
 .bg-light-4 a.project .preview,
 .bg-dark-2 a.project .preview,
-.bg-dark-3 a.project .preview {
+.bg-dark-3 a.project .preview,
+.project-flip .project .preview {
   position: relative;
   left: 0;
   width: 100%;
@@ -1653,7 +1663,7 @@ section.bg-dark-3::before {
   border-radius: var(--ds-radius-sm);
   margin-bottom: 16px;
   border: none;
-  box-shadow: var(--ds-elevation-inset);
+  box-shadow: none;
 }
 .project .title,
 .bg-neutral a.project .title,
@@ -1662,7 +1672,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .title,
 .bg-light-4 a.project .title,
 .bg-dark-2 a.project .title,
-.bg-dark-3 a.project .title {
+.bg-dark-3 a.project .title,
+.project-flip .project .title {
   margin-bottom: 0;
   display: flex;
   flex-flow: column;
@@ -1679,7 +1690,8 @@ section.bg-dark-3::before {
   .bg-light-3 a.project .title,
   .bg-light-4 a.project .title,
   .bg-dark-2 a.project .title,
-  .bg-dark-3 a.project .title {
+  .bg-dark-3 a.project .title,
+  .project-flip .project .title {
     font-size: 1.6rem;
   }
 }
@@ -1690,7 +1702,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .title .company,
 .bg-light-4 a.project .title .company,
 .bg-dark-2 a.project .title .company,
-.bg-dark-3 a.project .title .company {
+.bg-dark-3 a.project .title .company,
+.project-flip .project .title .company {
   font-weight: 400;
   opacity: 0.65;
   font-size: 1.6rem;
@@ -1706,7 +1719,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .title small,
 .bg-light-4 a.project .title small,
 .bg-dark-2 a.project .title small,
-.bg-dark-3 a.project .title small {
+.bg-dark-3 a.project .title small,
+.project-flip .project .title small {
   font-weight: normal;
 }
 .project .tags,
@@ -1716,7 +1730,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .tags,
 .bg-light-4 a.project .tags,
 .bg-dark-2 a.project .tags,
-.bg-dark-3 a.project .tags {
+.bg-dark-3 a.project .tags,
+.project-flip .project .tags {
   padding-top: 0;
   margin-bottom: 40px;
 }
@@ -1727,73 +1742,81 @@ section.bg-dark-3::before {
 .bg-light-3 a.project .impact,
 .bg-light-4 a.project .impact,
 .bg-dark-2 a.project .impact,
-.bg-dark-3 a.project .impact {
+.bg-dark-3 a.project .impact,
+.project-flip .project .impact {
   font-size: 1.6rem;
   line-height: 1.5;
   padding-bottom: 8px;
 }
-.project:hover,
-.bg-neutral a.project:hover,
-.bg-light-1 a.project:hover,
-.bg-light-2 a.project:hover,
-.bg-light-3 a.project:hover,
-.bg-light-4 a.project:hover,
-.bg-dark-2 a.project:hover,
-.bg-dark-3 a.project:hover {
+.project.project--back,
+.bg-neutral a.project.project--back,
+.bg-light-1 a.project.project--back,
+.bg-light-2 a.project.project--back,
+.bg-light-3 a.project.project--back,
+.bg-light-4 a.project.project--back,
+.bg-dark-2 a.project.project--back,
+.bg-dark-3 a.project.project--back,
+.project-flip .project.project--back {
   border-color: rgba(0, 0, 0, 0.062745098);
   opacity: 1;
   background: rgb(95%, 95%, 95%);
   color: #6c6c6c;
 }
-.project:hover strong, .project:hover p, .project:hover small, .project:hover .title,
-.bg-neutral a.project:hover strong,
-.bg-neutral a.project:hover p,
-.bg-neutral a.project:hover small,
-.bg-neutral a.project:hover .title,
-.bg-light-1 a.project:hover strong,
-.bg-light-1 a.project:hover p,
-.bg-light-1 a.project:hover small,
-.bg-light-1 a.project:hover .title,
-.bg-light-2 a.project:hover strong,
-.bg-light-2 a.project:hover p,
-.bg-light-2 a.project:hover small,
-.bg-light-2 a.project:hover .title,
-.bg-light-3 a.project:hover strong,
-.bg-light-3 a.project:hover p,
-.bg-light-3 a.project:hover small,
-.bg-light-3 a.project:hover .title,
-.bg-light-4 a.project:hover strong,
-.bg-light-4 a.project:hover p,
-.bg-light-4 a.project:hover small,
-.bg-light-4 a.project:hover .title,
-.bg-dark-2 a.project:hover strong,
-.bg-dark-2 a.project:hover p,
-.bg-dark-2 a.project:hover small,
-.bg-dark-2 a.project:hover .title,
-.bg-dark-3 a.project:hover strong,
-.bg-dark-3 a.project:hover p,
-.bg-dark-3 a.project:hover small,
-.bg-dark-3 a.project:hover .title {
+.project.project--back strong, .project.project--back p, .project.project--back small, .project.project--back .title,
+.bg-neutral a.project.project--back strong,
+.bg-neutral a.project.project--back p,
+.bg-neutral a.project.project--back small,
+.bg-neutral a.project.project--back .title,
+.bg-light-1 a.project.project--back strong,
+.bg-light-1 a.project.project--back p,
+.bg-light-1 a.project.project--back small,
+.bg-light-1 a.project.project--back .title,
+.bg-light-2 a.project.project--back strong,
+.bg-light-2 a.project.project--back p,
+.bg-light-2 a.project.project--back small,
+.bg-light-2 a.project.project--back .title,
+.bg-light-3 a.project.project--back strong,
+.bg-light-3 a.project.project--back p,
+.bg-light-3 a.project.project--back small,
+.bg-light-3 a.project.project--back .title,
+.bg-light-4 a.project.project--back strong,
+.bg-light-4 a.project.project--back p,
+.bg-light-4 a.project.project--back small,
+.bg-light-4 a.project.project--back .title,
+.bg-dark-2 a.project.project--back strong,
+.bg-dark-2 a.project.project--back p,
+.bg-dark-2 a.project.project--back small,
+.bg-dark-2 a.project.project--back .title,
+.bg-dark-3 a.project.project--back strong,
+.bg-dark-3 a.project.project--back p,
+.bg-dark-3 a.project.project--back small,
+.bg-dark-3 a.project.project--back .title,
+.project-flip .project.project--back strong,
+.project-flip .project.project--back p,
+.project-flip .project.project--back small,
+.project-flip .project.project--back .title {
   color: #333;
 }
-.project:hover .preview,
-.bg-neutral a.project:hover .preview,
-.bg-light-1 a.project:hover .preview,
-.bg-light-2 a.project:hover .preview,
-.bg-light-3 a.project:hover .preview,
-.bg-light-4 a.project:hover .preview,
-.bg-dark-2 a.project:hover .preview,
-.bg-dark-3 a.project:hover .preview {
+.project.project--back .preview,
+.bg-neutral a.project.project--back .preview,
+.bg-light-1 a.project.project--back .preview,
+.bg-light-2 a.project.project--back .preview,
+.bg-light-3 a.project.project--back .preview,
+.bg-light-4 a.project.project--back .preview,
+.bg-dark-2 a.project.project--back .preview,
+.bg-dark-3 a.project.project--back .preview,
+.project-flip .project.project--back .preview {
   box-shadow: var(--ds-elevation-inset);
 }
-.project:hover .tag,
-.bg-neutral a.project:hover .tag,
-.bg-light-1 a.project:hover .tag,
-.bg-light-2 a.project:hover .tag,
-.bg-light-3 a.project:hover .tag,
-.bg-light-4 a.project:hover .tag,
-.bg-dark-2 a.project:hover .tag,
-.bg-dark-3 a.project:hover .tag {
+.project.project--back .tag,
+.bg-neutral a.project.project--back .tag,
+.bg-light-1 a.project.project--back .tag,
+.bg-light-2 a.project.project--back .tag,
+.bg-light-3 a.project.project--back .tag,
+.bg-light-4 a.project.project--back .tag,
+.bg-dark-2 a.project.project--back .tag,
+.bg-dark-3 a.project.project--back .tag,
+.project-flip .project.project--back .tag {
   opacity: 0.6;
 }
 .project.johndeere,
@@ -1803,7 +1826,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.johndeere,
 .bg-light-4 a.project.johndeere,
 .bg-dark-2 a.project.johndeere,
-.bg-dark-3 a.project.johndeere {
+.bg-dark-3 a.project.johndeere,
+.project-flip .project.johndeere {
   background: #21361e;
 }
 .project.johndeere .preview,
@@ -1813,28 +1837,31 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.johndeere .preview,
 .bg-light-4 a.project.johndeere .preview,
 .bg-dark-2 a.project.johndeere .preview,
-.bg-dark-3 a.project.johndeere .preview {
+.bg-dark-3 a.project.johndeere .preview,
+.project-flip .project.johndeere .preview {
   background: url("../images/john-deere/johndeere-card-logo.png") no-repeat center center;
   background-size: contain;
 }
-.project.johndeere:hover,
-.bg-neutral a.project.johndeere:hover,
-.bg-light-1 a.project.johndeere:hover,
-.bg-light-2 a.project.johndeere:hover,
-.bg-light-3 a.project.johndeere:hover,
-.bg-light-4 a.project.johndeere:hover,
-.bg-dark-2 a.project.johndeere:hover,
-.bg-dark-3 a.project.johndeere:hover {
+.project.johndeere.project--back,
+.bg-neutral a.project.johndeere.project--back,
+.bg-light-1 a.project.johndeere.project--back,
+.bg-light-2 a.project.johndeere.project--back,
+.bg-light-3 a.project.johndeere.project--back,
+.bg-light-4 a.project.johndeere.project--back,
+.bg-dark-2 a.project.johndeere.project--back,
+.bg-dark-3 a.project.johndeere.project--back,
+.project-flip .project.johndeere.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.johndeere:hover .preview,
-.bg-neutral a.project.johndeere:hover .preview,
-.bg-light-1 a.project.johndeere:hover .preview,
-.bg-light-2 a.project.johndeere:hover .preview,
-.bg-light-3 a.project.johndeere:hover .preview,
-.bg-light-4 a.project.johndeere:hover .preview,
-.bg-dark-2 a.project.johndeere:hover .preview,
-.bg-dark-3 a.project.johndeere:hover .preview {
+.project.johndeere.project--back .preview,
+.bg-neutral a.project.johndeere.project--back .preview,
+.bg-light-1 a.project.johndeere.project--back .preview,
+.bg-light-2 a.project.johndeere.project--back .preview,
+.bg-light-3 a.project.johndeere.project--back .preview,
+.bg-light-4 a.project.johndeere.project--back .preview,
+.bg-dark-2 a.project.johndeere.project--back .preview,
+.bg-dark-3 a.project.johndeere.project--back .preview,
+.project-flip .project.johndeere.project--back .preview {
   background: url("../images/john-deere/svap/svap-header.jpg") no-repeat top left;
   background-size: 860px;
 }
@@ -1845,7 +1872,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.dell,
 .bg-light-4 a.project.dell,
 .bg-dark-2 a.project.dell,
-.bg-dark-3 a.project.dell {
+.bg-dark-3 a.project.dell,
+.project-flip .project.dell {
   background: #202020;
 }
 .project.dell .preview,
@@ -1855,27 +1883,30 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.dell .preview,
 .bg-light-4 a.project.dell .preview,
 .bg-dark-2 a.project.dell .preview,
-.bg-dark-3 a.project.dell .preview {
+.bg-dark-3 a.project.dell .preview,
+.project-flip .project.dell .preview {
   background: url("../images/dell/dell-white.png") no-repeat center center;
 }
-.project.dell:hover,
-.bg-neutral a.project.dell:hover,
-.bg-light-1 a.project.dell:hover,
-.bg-light-2 a.project.dell:hover,
-.bg-light-3 a.project.dell:hover,
-.bg-light-4 a.project.dell:hover,
-.bg-dark-2 a.project.dell:hover,
-.bg-dark-3 a.project.dell:hover {
+.project.dell.project--back,
+.bg-neutral a.project.dell.project--back,
+.bg-light-1 a.project.dell.project--back,
+.bg-light-2 a.project.dell.project--back,
+.bg-light-3 a.project.dell.project--back,
+.bg-light-4 a.project.dell.project--back,
+.bg-dark-2 a.project.dell.project--back,
+.bg-dark-3 a.project.dell.project--back,
+.project-flip .project.dell.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.dell:hover .preview,
-.bg-neutral a.project.dell:hover .preview,
-.bg-light-1 a.project.dell:hover .preview,
-.bg-light-2 a.project.dell:hover .preview,
-.bg-light-3 a.project.dell:hover .preview,
-.bg-light-4 a.project.dell:hover .preview,
-.bg-dark-2 a.project.dell:hover .preview,
-.bg-dark-3 a.project.dell:hover .preview {
+.project.dell.project--back .preview,
+.bg-neutral a.project.dell.project--back .preview,
+.bg-light-1 a.project.dell.project--back .preview,
+.bg-light-2 a.project.dell.project--back .preview,
+.bg-light-3 a.project.dell.project--back .preview,
+.bg-light-4 a.project.dell.project--back .preview,
+.bg-dark-2 a.project.dell.project--back .preview,
+.bg-dark-3 a.project.dell.project--back .preview,
+.project-flip .project.dell.project--back .preview {
   background: url("../images/dell/DELL-infographic-preview.png") no-repeat top center;
   background-size: cover;
 }
@@ -1886,7 +1917,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.aprimo,
 .bg-light-4 a.project.aprimo,
 .bg-dark-2 a.project.aprimo,
-.bg-dark-3 a.project.aprimo {
+.bg-dark-3 a.project.aprimo,
+.project-flip .project.aprimo {
   background: #335d7c;
 }
 .project.aprimo .preview,
@@ -1896,28 +1928,31 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.aprimo .preview,
 .bg-light-4 a.project.aprimo .preview,
 .bg-dark-2 a.project.aprimo .preview,
-.bg-dark-3 a.project.aprimo .preview {
+.bg-dark-3 a.project.aprimo .preview,
+.project-flip .project.aprimo .preview {
   background: url("../images/aprimo/aprimo-white.png") no-repeat center center;
   background-size: contain;
 }
-.project.aprimo:hover,
-.bg-neutral a.project.aprimo:hover,
-.bg-light-1 a.project.aprimo:hover,
-.bg-light-2 a.project.aprimo:hover,
-.bg-light-3 a.project.aprimo:hover,
-.bg-light-4 a.project.aprimo:hover,
-.bg-dark-2 a.project.aprimo:hover,
-.bg-dark-3 a.project.aprimo:hover {
+.project.aprimo.project--back,
+.bg-neutral a.project.aprimo.project--back,
+.bg-light-1 a.project.aprimo.project--back,
+.bg-light-2 a.project.aprimo.project--back,
+.bg-light-3 a.project.aprimo.project--back,
+.bg-light-4 a.project.aprimo.project--back,
+.bg-dark-2 a.project.aprimo.project--back,
+.bg-dark-3 a.project.aprimo.project--back,
+.project-flip .project.aprimo.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.aprimo:hover .preview,
-.bg-neutral a.project.aprimo:hover .preview,
-.bg-light-1 a.project.aprimo:hover .preview,
-.bg-light-2 a.project.aprimo:hover .preview,
-.bg-light-3 a.project.aprimo:hover .preview,
-.bg-light-4 a.project.aprimo:hover .preview,
-.bg-dark-2 a.project.aprimo:hover .preview,
-.bg-dark-3 a.project.aprimo:hover .preview {
+.project.aprimo.project--back .preview,
+.bg-neutral a.project.aprimo.project--back .preview,
+.bg-light-1 a.project.aprimo.project--back .preview,
+.bg-light-2 a.project.aprimo.project--back .preview,
+.bg-light-3 a.project.aprimo.project--back .preview,
+.bg-light-4 a.project.aprimo.project--back .preview,
+.bg-dark-2 a.project.aprimo.project--back .preview,
+.bg-dark-3 a.project.aprimo.project--back .preview,
+.project-flip .project.aprimo.project--back .preview {
   background: url("../images/aprimo/qc-figma2.jpg") no-repeat top center;
   background-size: cover;
 }
@@ -1928,7 +1963,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.proofing-gallery,
 .bg-light-4 a.project.proofing-gallery,
 .bg-dark-2 a.project.proofing-gallery,
-.bg-dark-3 a.project.proofing-gallery {
+.bg-dark-3 a.project.proofing-gallery,
+.project-flip .project.proofing-gallery {
   background: #232323;
 }
 .project.proofing-gallery .preview,
@@ -1938,28 +1974,31 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.proofing-gallery .preview,
 .bg-light-4 a.project.proofing-gallery .preview,
 .bg-dark-2 a.project.proofing-gallery .preview,
-.bg-dark-3 a.project.proofing-gallery .preview {
+.bg-dark-3 a.project.proofing-gallery .preview,
+.project-flip .project.proofing-gallery .preview {
   background: url("../images/proofing-gallery/infinityspiral-white.png") no-repeat center top;
   background-size: contain;
 }
-.project.proofing-gallery:hover,
-.bg-neutral a.project.proofing-gallery:hover,
-.bg-light-1 a.project.proofing-gallery:hover,
-.bg-light-2 a.project.proofing-gallery:hover,
-.bg-light-3 a.project.proofing-gallery:hover,
-.bg-light-4 a.project.proofing-gallery:hover,
-.bg-dark-2 a.project.proofing-gallery:hover,
-.bg-dark-3 a.project.proofing-gallery:hover {
+.project.proofing-gallery.project--back,
+.bg-neutral a.project.proofing-gallery.project--back,
+.bg-light-1 a.project.proofing-gallery.project--back,
+.bg-light-2 a.project.proofing-gallery.project--back,
+.bg-light-3 a.project.proofing-gallery.project--back,
+.bg-light-4 a.project.proofing-gallery.project--back,
+.bg-dark-2 a.project.proofing-gallery.project--back,
+.bg-dark-3 a.project.proofing-gallery.project--back,
+.project-flip .project.proofing-gallery.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.proofing-gallery:hover .preview,
-.bg-neutral a.project.proofing-gallery:hover .preview,
-.bg-light-1 a.project.proofing-gallery:hover .preview,
-.bg-light-2 a.project.proofing-gallery:hover .preview,
-.bg-light-3 a.project.proofing-gallery:hover .preview,
-.bg-light-4 a.project.proofing-gallery:hover .preview,
-.bg-dark-2 a.project.proofing-gallery:hover .preview,
-.bg-dark-3 a.project.proofing-gallery:hover .preview {
+.project.proofing-gallery.project--back .preview,
+.bg-neutral a.project.proofing-gallery.project--back .preview,
+.bg-light-1 a.project.proofing-gallery.project--back .preview,
+.bg-light-2 a.project.proofing-gallery.project--back .preview,
+.bg-light-3 a.project.proofing-gallery.project--back .preview,
+.bg-light-4 a.project.proofing-gallery.project--back .preview,
+.bg-dark-2 a.project.proofing-gallery.project--back .preview,
+.bg-dark-3 a.project.proofing-gallery.project--back .preview,
+.project-flip .project.proofing-gallery.project--back .preview {
   background: url("../images/proofing-gallery/gallery-selections.jpg") no-repeat center top;
   background-size: cover;
 }
@@ -1970,7 +2009,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.aquent,
 .bg-light-4 a.project.aquent,
 .bg-dark-2 a.project.aquent,
-.bg-dark-3 a.project.aquent {
+.bg-dark-3 a.project.aquent,
+.project-flip .project.aquent {
   background: #e29b32;
   color: #000;
 }
@@ -2002,7 +2042,11 @@ section.bg-dark-3::before {
 .bg-dark-3 a.project.aquent strong,
 .bg-dark-3 a.project.aquent p,
 .bg-dark-3 a.project.aquent small,
-.bg-dark-3 a.project.aquent .title {
+.bg-dark-3 a.project.aquent .title,
+.project-flip .project.aquent strong,
+.project-flip .project.aquent p,
+.project-flip .project.aquent small,
+.project-flip .project.aquent .title {
   color: #000;
 }
 .project.aquent .preview,
@@ -2012,28 +2056,31 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.aquent .preview,
 .bg-light-4 a.project.aquent .preview,
 .bg-dark-2 a.project.aquent .preview,
-.bg-dark-3 a.project.aquent .preview {
+.bg-dark-3 a.project.aquent .preview,
+.project-flip .project.aquent .preview {
   background: url("../images/aquent/aquent-white.png") no-repeat center center;
   background-size: contain;
 }
-.project.aquent:hover,
-.bg-neutral a.project.aquent:hover,
-.bg-light-1 a.project.aquent:hover,
-.bg-light-2 a.project.aquent:hover,
-.bg-light-3 a.project.aquent:hover,
-.bg-light-4 a.project.aquent:hover,
-.bg-dark-2 a.project.aquent:hover,
-.bg-dark-3 a.project.aquent:hover {
+.project.aquent.project--back,
+.bg-neutral a.project.aquent.project--back,
+.bg-light-1 a.project.aquent.project--back,
+.bg-light-2 a.project.aquent.project--back,
+.bg-light-3 a.project.aquent.project--back,
+.bg-light-4 a.project.aquent.project--back,
+.bg-dark-2 a.project.aquent.project--back,
+.bg-dark-3 a.project.aquent.project--back,
+.project-flip .project.aquent.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.aquent:hover .preview,
-.bg-neutral a.project.aquent:hover .preview,
-.bg-light-1 a.project.aquent:hover .preview,
-.bg-light-2 a.project.aquent:hover .preview,
-.bg-light-3 a.project.aquent:hover .preview,
-.bg-light-4 a.project.aquent:hover .preview,
-.bg-dark-2 a.project.aquent:hover .preview,
-.bg-dark-3 a.project.aquent:hover .preview {
+.project.aquent.project--back .preview,
+.bg-neutral a.project.aquent.project--back .preview,
+.bg-light-1 a.project.aquent.project--back .preview,
+.bg-light-2 a.project.aquent.project--back .preview,
+.bg-light-3 a.project.aquent.project--back .preview,
+.bg-light-4 a.project.aquent.project--back .preview,
+.bg-dark-2 a.project.aquent.project--back .preview,
+.bg-dark-3 a.project.aquent.project--back .preview,
+.project-flip .project.aquent.project--back .preview {
   background: url("../images/aquent/aquent-header.jpg") no-repeat center center;
   background-size: cover;
 }
@@ -2044,7 +2091,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.boeing,
 .bg-light-4 a.project.boeing,
 .bg-dark-2 a.project.boeing,
-.bg-dark-3 a.project.boeing {
+.bg-dark-3 a.project.boeing,
+.project-flip .project.boeing {
   background: #1a369d;
 }
 .project.boeing .preview,
@@ -2054,50 +2102,55 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.boeing .preview,
 .bg-light-4 a.project.boeing .preview,
 .bg-dark-2 a.project.boeing .preview,
-.bg-dark-3 a.project.boeing .preview {
+.bg-dark-3 a.project.boeing .preview,
+.project-flip .project.boeing .preview {
   background: url("../images/boeing/boeing-white.png") no-repeat center center;
   background-size: contain;
 }
-.project.boeing:hover,
-.bg-neutral a.project.boeing:hover,
-.bg-light-1 a.project.boeing:hover,
-.bg-light-2 a.project.boeing:hover,
-.bg-light-3 a.project.boeing:hover,
-.bg-light-4 a.project.boeing:hover,
-.bg-dark-2 a.project.boeing:hover,
-.bg-dark-3 a.project.boeing:hover {
+.project.boeing.project--back,
+.bg-neutral a.project.boeing.project--back,
+.bg-light-1 a.project.boeing.project--back,
+.bg-light-2 a.project.boeing.project--back,
+.bg-light-3 a.project.boeing.project--back,
+.bg-light-4 a.project.boeing.project--back,
+.bg-dark-2 a.project.boeing.project--back,
+.bg-dark-3 a.project.boeing.project--back,
+.project-flip .project.boeing.project--back {
   background: rgb(95%, 95%, 95%);
 }
-.project.boeing:hover .preview,
-.bg-neutral a.project.boeing:hover .preview,
-.bg-light-1 a.project.boeing:hover .preview,
-.bg-light-2 a.project.boeing:hover .preview,
-.bg-light-3 a.project.boeing:hover .preview,
-.bg-light-4 a.project.boeing:hover .preview,
-.bg-dark-2 a.project.boeing:hover .preview,
-.bg-dark-3 a.project.boeing:hover .preview {
+.project.boeing.project--back .preview,
+.bg-neutral a.project.boeing.project--back .preview,
+.bg-light-1 a.project.boeing.project--back .preview,
+.bg-light-2 a.project.boeing.project--back .preview,
+.bg-light-3 a.project.boeing.project--back .preview,
+.bg-light-4 a.project.boeing.project--back .preview,
+.bg-dark-2 a.project.boeing.project--back .preview,
+.bg-dark-3 a.project.boeing.project--back .preview,
+.project-flip .project.boeing.project--back .preview {
   background: #1a369d;
   background-size: cover;
 }
-.project.boeing-social:hover .preview,
-.bg-neutral a.project.boeing-social:hover .preview,
-.bg-light-1 a.project.boeing-social:hover .preview,
-.bg-light-2 a.project.boeing-social:hover .preview,
-.bg-light-3 a.project.boeing-social:hover .preview,
-.bg-light-4 a.project.boeing-social:hover .preview,
-.bg-dark-2 a.project.boeing-social:hover .preview,
-.bg-dark-3 a.project.boeing-social:hover .preview {
+.project.boeing-social.project--back .preview,
+.bg-neutral a.project.boeing-social.project--back .preview,
+.bg-light-1 a.project.boeing-social.project--back .preview,
+.bg-light-2 a.project.boeing-social.project--back .preview,
+.bg-light-3 a.project.boeing-social.project--back .preview,
+.bg-light-4 a.project.boeing-social.project--back .preview,
+.bg-dark-2 a.project.boeing-social.project--back .preview,
+.bg-dark-3 a.project.boeing-social.project--back .preview,
+.project-flip .project.boeing-social.project--back .preview {
   background: url("../images/boeing/insite/miro1.png") no-repeat center center;
   background-size: cover;
 }
-.project.boeing-nb:hover .preview,
-.bg-neutral a.project.boeing-nb:hover .preview,
-.bg-light-1 a.project.boeing-nb:hover .preview,
-.bg-light-2 a.project.boeing-nb:hover .preview,
-.bg-light-3 a.project.boeing-nb:hover .preview,
-.bg-light-4 a.project.boeing-nb:hover .preview,
-.bg-dark-2 a.project.boeing-nb:hover .preview,
-.bg-dark-3 a.project.boeing-nb:hover .preview {
+.project.boeing-nb.project--back .preview,
+.bg-neutral a.project.boeing-nb.project--back .preview,
+.bg-light-1 a.project.boeing-nb.project--back .preview,
+.bg-light-2 a.project.boeing-nb.project--back .preview,
+.bg-light-3 a.project.boeing-nb.project--back .preview,
+.bg-light-4 a.project.boeing-nb.project--back .preview,
+.bg-dark-2 a.project.boeing-nb.project--back .preview,
+.bg-dark-3 a.project.boeing-nb.project--back .preview,
+.project-flip .project.boeing-nb.project--back .preview {
   background: url("../images/boeing/new-business-generator-task-flow.jpg") no-repeat center center;
   background-size: cover;
 }
@@ -2108,7 +2161,8 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.pixelmania,
 .bg-light-4 a.project.pixelmania,
 .bg-dark-2 a.project.pixelmania,
-.bg-dark-3 a.project.pixelmania {
+.bg-dark-3 a.project.pixelmania,
+.project-flip .project.pixelmania {
   background: #2a4f90;
 }
 .project.pixelmania .preview,
@@ -2118,31 +2172,88 @@ section.bg-dark-3::before {
 .bg-light-3 a.project.pixelmania .preview,
 .bg-light-4 a.project.pixelmania .preview,
 .bg-dark-2 a.project.pixelmania .preview,
-.bg-dark-3 a.project.pixelmania .preview {
+.bg-dark-3 a.project.pixelmania .preview,
+.project-flip .project.pixelmania .preview {
   background: url("../images/pixelmania/pixelmania-white.png") no-repeat center center;
   background-size: contain;
 }
-.project.pixelmania:hover,
-.bg-neutral a.project.pixelmania:hover,
-.bg-light-1 a.project.pixelmania:hover,
-.bg-light-2 a.project.pixelmania:hover,
-.bg-light-3 a.project.pixelmania:hover,
-.bg-light-4 a.project.pixelmania:hover,
-.bg-dark-2 a.project.pixelmania:hover,
-.bg-dark-3 a.project.pixelmania:hover {
+.project.pixelmania.project--back,
+.bg-neutral a.project.pixelmania.project--back,
+.bg-light-1 a.project.pixelmania.project--back,
+.bg-light-2 a.project.pixelmania.project--back,
+.bg-light-3 a.project.pixelmania.project--back,
+.bg-light-4 a.project.pixelmania.project--back,
+.bg-dark-2 a.project.pixelmania.project--back,
+.bg-dark-3 a.project.pixelmania.project--back,
+.project-flip .project.pixelmania.project--back {
   background: rgb(95%, 95%, 95%);
   color: #000;
 }
-.project.pixelmania:hover .preview,
-.bg-neutral a.project.pixelmania:hover .preview,
-.bg-light-1 a.project.pixelmania:hover .preview,
-.bg-light-2 a.project.pixelmania:hover .preview,
-.bg-light-3 a.project.pixelmania:hover .preview,
-.bg-light-4 a.project.pixelmania:hover .preview,
-.bg-dark-2 a.project.pixelmania:hover .preview,
-.bg-dark-3 a.project.pixelmania:hover .preview {
+.project.pixelmania.project--back .preview,
+.bg-neutral a.project.pixelmania.project--back .preview,
+.bg-light-1 a.project.pixelmania.project--back .preview,
+.bg-light-2 a.project.pixelmania.project--back .preview,
+.bg-light-3 a.project.pixelmania.project--back .preview,
+.bg-light-4 a.project.pixelmania.project--back .preview,
+.bg-dark-2 a.project.pixelmania.project--back .preview,
+.bg-dark-3 a.project.pixelmania.project--back .preview,
+.project-flip .project.pixelmania.project--back .preview {
   background: url("../images/pixelmania/infinityspiral-chris-norton-fui-vector.jpg") no-repeat center center;
   background-size: cover;
+}
+
+.project-flip {
+  display: block;
+  perspective: 1600px;
+  border-radius: var(--ds-radius-lg);
+}
+.project-flip .project-flip__inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.project-flip .project {
+  grid-area: 1/1;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.project-flip .project--back {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .project-flip:hover .project-flip__inner {
+    transform: rotateY(180deg);
+    transition-duration: 0.6s;
+  }
+}
+.project-flip:focus-visible .project-flip__inner {
+  transform: rotateY(180deg);
+  transition-duration: 0.6s;
+}
+.project-flip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-flip .project-flip__inner, .project-flip:hover .project-flip__inner, .project-flip:focus-visible .project-flip__inner {
+    transform: none;
+    transition: none;
+  }
+  .project-flip .project.project--back {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .project-flip:focus-visible .project.project--back {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .project-flip:hover .project.project--back {
+    opacity: 1;
+  }
 }
 
 .features {
