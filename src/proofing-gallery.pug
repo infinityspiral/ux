@@ -59,8 +59,8 @@ body
                     .pg-mockup
                         .pg-mock-body
                             p.full-img(style='margin:0')
-                                img(src='images/proofing-gallery/stage2_desktop-1.jpg' style='width:100%; border-radius:3px;')
-                                small First iteration for initial testing.
+                                img.ui-shot(src='images/proofing-gallery/stage2_desktop-1.jpg' width='960' height='720' style='width: 100%;')
+                            small.caption First iteration for initial testing.
                     h6 The core design failure
                     p User interviews during the initial validation round with select customers surfaced hidden friction during the selection process that had nothing to do with using a star rating system. Clients were struggling with the inability to compare subtle differences found in full size previews. Currently only thumbnails existed in the same view for existing products but no compare tools existed for online galleries.
 
@@ -87,20 +87,20 @@ body
                     p Responsive thumbnail grid with 1–5 star ratings on thumbnails and in lightbox. Filter controls to isolate top picks. A bookmark button to save progress via URL, and a "files to edit" export button to hand selections back to the photographer. Mobile-friendly, sans-serif, white background.
 
                     p.full-img
-                        img(src='images/proofing-gallery/stage1_desktop-0.jpg' style='width:100%')
-                        small Starting to outline functionality with Claude.ai
+                        img.ui-shot(src='images/proofing-gallery/stage1_desktop-0.jpg' width='685' height='308' style='width: 100%;')
+                    small.caption Starting to outline functionality with Claude.ai
 
                     p.full-img
-                        img(src='images/proofing-gallery/stage1_desktop-1.jpg' style='width:100%')
-                        small Thumbnail gallery view
+                        img.ui-shot(src='images/proofing-gallery/stage1_desktop-1.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Thumbnail gallery view
 
                     p.full-img
-                        img(src='images/proofing-gallery/stage1_desktop-2.jpg' style='width:100%')
-                        small Export selections dialog
+                        img.ui-shot(src='images/proofing-gallery/stage1_desktop-2.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Export selections dialog
 
                     p.full-img
-                        img(src='images/proofing-gallery/stage2_desktop-3.jpg' style='width:100%')
-                        small Lightbox dialog
+                        img.ui-shot(src='images/proofing-gallery/stage2_desktop-3.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Lightbox dialog
 
                     h6 Problems
                     p The initial output was okay but had some problems right away:
@@ -112,8 +112,8 @@ body
                         li Rating state was limited to gallery only with the lightbox disconnected so more prompting was required to fix the bug.
 
                     p.full-img
-                        img(src='images/proofing-gallery/stage2_desktop-1.jpg' style='width:100%')
-                        small Restyled thumbnail gallery view
+                        img.ui-shot(src='images/proofing-gallery/stage2_desktop-1.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Restyled thumbnail gallery view
 
                     h6 Validation
                     p User interviews during the initial validation round with select customers surfaced hidden friction during the selection process that had nothing to do with using a star rating system. Clients were struggling with the inability to compare subtle differences found in full size previews. Currently only thumbnails existed in the same view for existing products but no compare tools existed for online galleries.
@@ -158,13 +158,13 @@ body
                     h6 Multi-select
                     p Before being able to show shots side-by-side I first needed to find a way to even make that selection set. I based the multi-select loosely on Google Drive's multi-select and action bar with Compare as the primary action.
                     p.full-img
-                        img(src='images/proofing-gallery/gallery-selections.jpg' style='width:100%')
-                        small Multi-select
+                        img.ui-shot(src='images/proofing-gallery/gallery-selections.jpg' width='2024' height='1279' style='width: 100%;')
+                    small.caption Multi-select
 
                     h6 Compare lightbox
                     p.full-img
-                        img(src='images/proofing-gallery/stage3_desktop-3.jpg' style='width:100%')
-                        small Existing Lightbox single view
+                        img.ui-shot(src='images/proofing-gallery/stage3_desktop-3.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Existing Lightbox single view
                     p I kept the existing lightbox view as a base for single images and reskinned it to add a comparison view for up to 5 images. The new white container creates better separation for the row as a group and used the grid layout with gaps to reinforces through proximity the relationships between each individual images and its controls.
                     h6 Problems
                     p I had to be more descriptive prompting in this area and went through several iterations of bug fixing for:
@@ -173,8 +173,8 @@ body
                         li Zoom controls not responding
                         li Star ratings being forgotten when exiting the single and comparison lightbox views.
                     p.full-img
-                        img(src='images/proofing-gallery/stage4_desktop-10-early.jpg' style='width:100%')
-                        small New Lightbox Compare view
+                        img.ui-shot(src='images/proofing-gallery/stage4_desktop-10-early.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption New Lightbox Compare view
 
                     h6 Validation
                     p Additional user interviews surfaced friction around the export button which was still based around exporting image that had been rated. This dialog didn't offer much instruction either and ultimately didn't match any user's mental model so it made sense that users were getting lost.
@@ -188,8 +188,8 @@ body
 
                     h6 Confusing Export Dialog Flow
                     p.full-img
-                        img(src='images/proofing-gallery/stage3_desktop-2-2.jpg' style='width:100%; border-radius:3px;')
-                        small Export dialog is a mismatch in the user's mental model focused on completing a purchase.
+                        img.ui-shot(src='images/proofing-gallery/stage3_desktop-2-2.jpg' width='960' height='720' style='width: 100%;')
+                    small.caption Export dialog is a mismatch in the user's mental model focused on completing a purchase.
                     h6 Shopping Cart Benefits
                     ul
                         li Matches the client user's mental model for completing a purchase
@@ -201,8 +201,8 @@ body
                         li Integrated payment area allows clients to purchase more products without pre-approval
 
                     p.full-img
-                        img(src='images/proofing-gallery/retouching-cart.jpg' style='width:100%; border-radius:3px;')
-                        small Retouching cart showing selected images, included count, and payment options.
+                        img.ui-shot(src='images/proofing-gallery/retouching-cart.jpg' width='2024' height='1279' style='width: 100%;')
+                    small.caption Retouching cart showing selected images, included count, and payment options.
 
                     h6 Validation
                     ul
@@ -216,7 +216,7 @@ body
 
                     h3(data-title="Process: Ai-Assisted") Process — AI-Assisted Prototyping &amp; Build
                     p.full-img
-                        img(src='images/proofing-gallery/stage1_desktop-0.jpg' style='width:100%; border-radius:3px;')
+                        img.ui-shot(src='images/proofing-gallery/stage1_desktop-0.jpg' width='685' height='308' style='width: 100%;')
                     h6 Why I prototyped in the browser instead of Figma
                     p The application has three interconnected views sharing nonlinear live state which require many duplicate flows inside of Figma. Rather than designing static flows and writing specs for a developer to interpret, I used <strong>Claude AI to prototype directly in the browser</strong> describing design intent in plain language and iterating on working code in real time with the ability to play and explore. Complex state problems got caught during design this way and not in QA. The result was a 3-day path from concept to shipped production tool.
 

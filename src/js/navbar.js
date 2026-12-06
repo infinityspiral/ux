@@ -112,10 +112,33 @@ window.addEventListener('load', () => {
     sections.forEach((sec, i) => { if (!sec.id) sec.id = 'ds-sec-' + i })
 
     // Smooth-scroll helper (works around sticky header height)
+    // Images above the target can still be loading while the smooth scroll runs,
+    // which pushes the section down after its position was measured. So once the
+    // scroll comes to rest, re-measure and re-aim until it lands (or the user
+    // takes over by scrolling themselves).
+    let settleTimer = null
     function scrollToSection (sec) {
       const offset = nav.offsetHeight + 12
-      const top = sec.getBoundingClientRect().top + window.scrollY - offset
-      window.scrollTo({ top, behavior: 'smooth' })
+      const aim = () => window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' })
+      clearInterval(settleTimer)
+      aim()
+
+      let lastY = -1
+      let polls = 0
+      const stop = () => {
+        clearInterval(settleTimer)
+        ;['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop))
+      }
+      ;['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true }))
+      settleTimer = setInterval(() => {
+        if (++polls > 40) return stop() // ~8s cap
+        if (window.scrollY !== lastY) { lastY = window.scrollY; return } // still moving
+        const drift = sec.getBoundingClientRect().top - offset
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1
+        if (Math.abs(drift) <= 2 || (drift > 0 && atBottom)) return stop()
+        aim()
+        lastY = -1
+      }, 200)
     }
 
     // Which drawer panel to show: section panel if any section is visible
@@ -187,21 +210,28 @@ window.addEventListener('load', () => {
         })
       }
 
-      // Seed with first section
-      if (sections[0]) updateActive(sections[0].id)
-
-      const observer = new IntersectionObserver(entries => {
-        // pick the entry nearest the top of the viewport
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length) updateActive(visible[0].target.id)
-      }, {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0
-      })
-
-      sections.forEach(sec => observer.observe(sec))
+      // Active section = the last one whose top has reached the line just under the
+      // sticky nav (where a quick-jump click puts it). A band-based observer picked the
+      // wrong item when two titled headings sit close together. At the very bottom a
+      // short last section can't scroll up to that line, so there the last section in
+      // view wins.
+      let spyQueued = false
+      function spy () {
+        spyQueued = false
+        const line = nav.offsetHeight + 24
+        let current = sections[0]
+        sections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) current = sec })
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+        if (atBottom) {
+          sections.forEach(sec => { if (sec.getBoundingClientRect().top < window.innerHeight) current = sec })
+        }
+        updateActive(current.id)
+      }
+      window.addEventListener('scroll', () => {
+        if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy) }
+      }, { passive: true })
+      window.addEventListener('resize', spy)
+      spy()
     }
 
     /* ==============================================================

@@ -1019,6 +1019,137 @@ blockquote {
 	}
 }
 
+// Chart with its legend beside it (stacked on mobile). Markers are positioned
+// against .graph-chart, so legend text never shifts them.
+.graph-priority--side {
+	.graph-chart {
+		position: relative;
+		width: 100%;
+		max-width: 560px;
+	}
+	.graph-key {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ds-space-prose-label);
+		margin-top: var(--ds-space-prose-paragraph);
+		// not the boxed, centered figcaption used elsewhere
+		border: 0;
+		padding: 0;
+		text-align: center; // stacked under the chart on mobile
+		align-items: center;
+
+		h6 {
+			@include ds-text-scale-label-overline;
+			font-weight: 700;
+			margin: 0;
+		}
+		small {
+			margin: 0;
+		}
+	}
+	// On a phone the chart is ~310px wide, so 40px markers close together
+	// (Round 1 A/B are 9% apart) overlap. Smaller markers below desktop.
+	@media (max-width: $breakForDesktop - 1) {
+		.point {
+			width: 28px;
+			height: 28px;
+			font-size: 16px;
+			line-height: 28px;
+
+			i {
+				width: 16px;
+				height: 16px;
+				top: -12px;
+				left: -16px;
+				font-size: 14px;
+			}
+		}
+	}
+	@media (min-width: $breakForDesktop) {
+		display: flex;
+		align-items: flex-end;
+		gap: var(--ds-space-prose-block);
+
+		.graph-chart {
+			flex: none;
+			width: 560px;
+		}
+		.graph-key {
+			margin-top: 0;
+			text-align: left;
+			align-items: flex-start;
+			padding-bottom: 56px; // level with the bottom of the chart box, above the Effort axis
+		}
+	}
+}
+
+// One object in several component views (Aprimo OOUX): labeled, framed screenshots.
+// Card + grid share a row on desktop (columns in proportion to the images, so both
+// render at the same scale); everything stacks on mobile.
+.fidelity-views {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-prose-block-mobile);
+	margin-block: var(--ds-space-prose-block-mobile);
+
+	h6 {
+		margin: 0 0 var(--ds-space-prose-paragraph);
+	}
+	img {
+		display: block;
+		width: 100%;
+	}
+	// A caption under one image in the set sits 8px below it, like small.caption under a lone image.
+	small.caption {
+		margin-top: var(--ds-space-prose-label);
+	}
+	.fidelity-views__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ds-space-prose-block-mobile);
+
+		> :first-child img {
+			max-width: 440px;
+		}
+	}
+
+	@media (min-width: $breakForDesktop) {
+		gap: var(--ds-space-prose-block);
+		margin-block: var(--ds-space-prose-block);
+
+		.fidelity-views__row {
+			display: grid;
+			grid-template-columns: 440fr 1037fr; // card and grid image widths
+			gap: var(--ds-space-prose-block);
+			align-items: start;
+		}
+		.fidelity-views__row--architecture {
+			grid-template-columns: 348fr 658fr; // attribute list and card mapping image widths
+		}
+		.fidelity-views__row--thirds {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		// Two stacked landscape pieces beside one portrait piece; ratio makes both columns end level.
+		.fidelity-views__row--print {
+			grid-template-columns: 537fr 327fr;
+
+			> :first-child img {
+				max-width: none;
+			}
+		}
+	}
+	// A column holding several images stacks them with the row's own gap.
+	.fidelity-views__stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ds-space-prose-block-mobile);
+
+		@media (min-width: $breakForDesktop) {
+			gap: var(--ds-space-prose-block);
+		}
+	}
+}
+
 .full-img {
 	display: flex;
 	flex-flow: column nowrap;
@@ -1081,6 +1212,19 @@ blockquote {
 		}
 	}
 }
+// Case-study videos fill the column like the framed screenshots around them.
+.content > .video-container {
+	padding: 0;
+
+	img, video {
+		width: 100%;
+		height: auto;
+	}
+	video {
+		border-radius: var(--ds-radius-sm);
+		box-shadow: var(--ds-elevation-level-1);
+	}
+}
 
 
 .checkmark-list {
@@ -1134,7 +1278,7 @@ blockquote {
 
 		h6 {
 			margin: 0;
-			padding: 0 0 8px 2px;
+			padding: 0 0 8px 0;
 			font-size: 2rem;
 			line-height: 1;
 			color: $color-text-dark-neg1;
@@ -1145,13 +1289,24 @@ blockquote {
 			display: block;
 		}
 		li {
-			//display: block;
-			margin: 4px 0 0 24px;
-			padding: 0;
+			// Marker flush with the card heading; wrapped lines hang under the text.
+			list-style: none;
+			position: relative;
+			margin: 4px 0 0 0;
+			padding: 0 0 0 14px; // 6px marker + 8px gap
 			font-size: 1.4rem;
 			line-height: 1.5;
 			color: $color-text-dark-neg1;
 
+			&::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: calc(0.75em - 3px);
+				width: 6px;
+				height: 6px;
+				background: currentColor;
+			}
 		}
 	}
 
@@ -1190,6 +1345,9 @@ blockquote {
 		margin: 0;
 		padding: var(--ds-space-inset-md);
 		list-style: none;
+		// Cards in a row share a height; text sits in the vertical middle of each.
+		display: flex;
+		align-items: center;
 		background: #00000005;
 		border: 3px dashed #00000030;
 		border-radius: var(--ds-radius-md);

@@ -61,23 +61,34 @@ $mobileTypeRatio:1.1;
 }
 
 
+// Headings are mobile-first: below $breakForDesktop each level sits two
+// steps lower on the same scale (Figma: Scale/Heading Mobile/H1–H5).
+$mobileHeadingStepDown: 2;
+
+@mixin headingScale($step) {
+	@include typeScale($typeRatio, $step - $mobileHeadingStepDown);
+	@media (min-width: $breakForDesktop) {
+		@include typeScale($typeRatio, $step);
+	}
+}
+
 h1 {
-	@include typeScale($typeRatio,8)
+	@include headingScale(8);
 }
 
 h2 {
-	@include typeScale($typeRatio,7)
+	@include headingScale(7);
 }
 h3 {
-	@include typeScale($typeRatio,6)
+	@include headingScale(6);
 }
 
 h4 {
-	@include typeScale($typeRatio,5)
+	@include headingScale(5);
 }
 
 h5 {
-	@include typeScale($typeRatio,4)
+	@include headingScale(4);
 }
 
 h6 {
@@ -98,11 +109,11 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
     max-width: none;
 }
 
-// Case-study text runs in one centered column; figures, mockups and tables stay full width.
-// Without this the capped text hugs the left edge and leaves a wide gap on the right.
+// Case-study content spans the full section width and reads from one left edge:
+// text, lists, figures and mockups all start where the section's headings start.
 .content > :is(h2, h3, h4, h5, h6, p, ul, ol, small, .tags, .page-nav, .info-box) {
-    max-width: $measure;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
 }
 // :is(..., .full-img) lifts specificity above the column rule above (whose :is() counts as a class)
 .content > p:is(:has(> img, > video, > picture, > iframe, > a > img), .full-img) {
@@ -122,6 +133,19 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
 // A label (h5/h6) directly above a media block belongs to it, so it sits close: 16px, like a label above its list.
 .content > :is(h5, h6) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
     margin-top: var(--ds-space-prose-paragraph);
+}
+// A caption (small.caption) directly under a media block belongs to it: 8px gap, and the
+// caption carries the block spacing to whatever follows.
+.content > :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, img, .video-container, .fidelity-views):has(+ small.caption) {
+    margin-bottom: var(--ds-space-prose-label);
+}
+.content > small.caption {
+    display: block;
+    margin-bottom: var(--ds-space-prose-block-mobile);
+
+    @media (min-width: $breakForDesktop) {
+        margin-bottom: var(--ds-space-prose-block);
+    }
 }
 // A label inside an image block (div.full-img > h6 + img) gets the same 16px as a label above a standalone image.
 .full-img > :is(h5, h6) {
@@ -143,6 +167,40 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
 
     > li:last-child { margin-bottom: 0; }
 }
+// Body list markers line up with the headings above them: no list indent,
+// the marker sits at the left edge and wrapped lines hang under the text.
+.content > :is(ul, ol):not(.bubble-list, .user-list) {
+    padding-inline-start: 0;
+}
+.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li,
+.content > ol > li {
+    list-style: none;
+    position: relative;
+}
+.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li {
+    padding-left: 14px; // 6px marker + 8px gap, like the List Item component
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: calc(0.75em - 3px);
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+    }
+}
+.content > ul.checkmark-list > li {
+    padding-left: 24px;
+    &::before { left: 0; }
+}
+.content > ol > li {
+    padding-left: 24px;
+    &::before {
+        content: counter(inst) '.';
+        position: absolute;
+        left: 0;
+    }
+}
 .content > h3:not(:first-child) {
     margin-top: var(--ds-space-prose-block-mobile);
 
@@ -151,15 +209,15 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
     }
 }
 
-// Graphs sit in the same centered column as the text, so the chart and its legend line up with the copy above.
+// Graphs keep their own size and sit at the content's left edge.
 .content > .graph-priority {
     display: block;
     max-width: $measure;
-    margin-inline: auto;
+    margin-inline: 0;
 }
-// Fixed-width blocks (prototype links, color chips) start at the text column's left edge instead of the container's.
-.content > :is(.figma-prototype, .color-chip) {
-    margin-left: max(0px, calc((100% - #{$measure}) / 2));
+.content > .graph-priority--side {
+    max-width: none;
+    @media (min-width: $breakForDesktop) { display: flex; }
 }
 
 small {
@@ -198,4 +256,20 @@ ol li {
   margin-bottom: 0;
   padding-top: 0;
   padding-bottom: 0;
+}
+// Images carry width/height attributes so the browser reserves their space while
+// they load (no layout shift). The CSS width still decides the size; height follows.
+img[width][height] {
+	height: auto;
+	max-width: 100%;
+}
+// UI screenshots: give white app UI an edge against the light page.
+img.ui-shot {
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
+	box-shadow: var(--ds-elevation-level-1);
+}
+// A framed screenshot's prototype link sits below it, not against its edge.
+img.ui-shot + .figma-prototype {
+	margin-top: var(--ds-space-prose-paragraph);
 }

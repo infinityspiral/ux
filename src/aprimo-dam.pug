@@ -19,7 +19,8 @@ body
                         .tag.ui UI
                         .tag.uxr UXR
                     p(style="text-align: center;")
-                        img(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' style='width: 100%;')
+                        //- cropped above the partial third card row (1010 of 1050px)
+                        img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' style='width: 100%; aspect-ratio: 1680 / 1010; object-fit: cover; object-position: top;')
 
 
                     h3 Impact Summary
@@ -28,19 +29,8 @@ body
                         li Halved tech debt and significantly reduced support ticket volume by introducing reusable information architecture across the platform.
                         li Reduced the steps to find and download content, cutting bounce-back to the legacy app within 90 days of launch.
                         li Brought development teams into design conversations earlier using OOUX object mapping, reducing rework and surfacing edge cases before they became expensive problems.
-                    h6 First month at Aprimo
-                    p In my first month I was meeting with stakeholders and roadmapping features in stages for completely new products.
-                    p(style="text-align: center;")
-                        img(src='images/aprimo/qc-feedback.jpg' style='width: 100%;')
 
-                    h6 First 3 months - UX Chapter
-                    ul
-                        li Within my first 3 months I took over running the company-wide UX chapter for our team of designers and ran the meeting for leadership in USA, UK, Germany, Netherlands and Belgium
-                        li Updated teams on future suggestions, design patterns and documentation
-                        li Recorded and managed issues affecting multiple dev teams
-                        li Sent out emails to attendees recording decisions made and to do items
-
-            section.bg-dark-2(data-title="Thinking")
+            section.bg-dark-2(data-title="Context")
                 .content
                     h3 Digital Asset Management (DAM) & Marketing Ops Applications
                     p During my time at Aprimo I designed and built prototypes for many features and zero to one projects. To give you a sense of scale and complexity, the full video training alone for DAM and Marketing Ops took close to 6 weeks to complete so this in no way covers the full extent of any single application.
@@ -76,7 +66,23 @@ body
                         li Plot out release dates and checkpoints
                         li Audit and govern content releases
 
-            section
+
+            section.bg-white
+                .content
+                    h3 My Role
+                    h6 First month at Aprimo
+                    p In my first month I was meeting with stakeholders and roadmapping features in stages for completely new products.
+                    p(style="text-align: center;")
+                        img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' width='970' height='488' style='width: 100%;')
+
+                    h6 First 3 months - UX Chapter
+                    ul
+                        li Within my first 3 months I took over running the company-wide UX chapter for our team of designers and ran the meeting for leadership in USA, UK, Germany, Netherlands and Belgium
+                        li Updated teams on future suggestions, design patterns and documentation
+                        li Recorded and managed issues affecting multiple dev teams
+                        li Sent out emails to attendees recording decisions made and to do items
+
+            section.bg-light-1(data-title="Thinking")
                 .content
                     .design-roadmap
                         .overview
@@ -103,8 +109,7 @@ body
                                 ul
                                     li How can we measure impact and growth to validate the solution?
 
-
-            section.bg-light-3
+            section.bg-dark-3
                 .content
                     h3 Why
                     h6 Content Item Preview (Legacy Conversion)
@@ -118,17 +123,16 @@ body
                         li Reduce load and training for customer support by supporting fewer products
                         li Get a threshold number of users off the legacy app.
 
-            section.bg-light-1
+            section.bg-white
                 .content
                     h3 Who, Where, When
                     h6 Framing Goals into Solvable Problems
                     p Before I could design a better experience I really needed to know the who, where, when and why users weren’t switching over to a more modern-looking app that supposedly had feature parity. So what gives? What got missed?
-            section.bg-white
-                .content
                     h4 Problem 1: Why aren’t users switching over?
                     p Tracing paths using Pendo I found 3 segments still spending time in the legacy application.
                     p
-                        img(src='images/aprimo/content-item-pendo01.jpg' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' width='1840' height='1200' style='width: 100%;')
+                    small.caption Pendo paths into the legacy Assets | Record | Edit page (8,787 views)
 
                     h6 System - Form Redirects
                     p Forms were pointing users to legacy pages after submitting.
@@ -143,47 +147,46 @@ body
                         li Content creators
                         li Librarians
                         li Admin
-            section.bg-light-1
-                .content
                     h4 Problem 2: What are users doing with the content item
                     p I found which users were hitting the old system but we stalled here for a bit because actions on the content item don’t necessarily go to individual trackable pages and we’d need to push missing tracking hooks to get a better look at what users were actually doing with the content item in the old system vs the new system. We could solve part of the problem now though with a few suggested solutions.
-            section.bg-light-2
+            section.bg-light-2(data-title="Quick Wins")
                 .content
-                    h4 Solution Prioritization
+                    h3 What – Round 1
+                    h6 Solution Prioritization
                     p Two of the three problems were fixable immediately without any new design work at all — they were system misconfigurations. Rather than design around them, I flagged them as high-impact / low-effort fixes: redirect the forms, reach out to the high-volume API clients directly. We could ship both while the tracking hooks were being implemented, buying time to properly diagnose the real user behavior problem.
 
-                    figure.graph-priority
-                        img(src='images/impact-effort.svg')
-                        h6 Round 1 Prioritization
-                        small A. Fix Form Redirects
-                        small B. Fix API Configurations
-                        .point(class='approved', style='top: 15%; left: 18%;')
-                            i.fa-solid.fa-thumbs-up
-                            | A
-                            //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
-                        .point(class='rejected', style='top: 10%; left: 27%;')
-                            i.fa-solid.fa-thumbs-up
-                            | B
-                            //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                    figure.graph-priority.graph-priority--side
+                        .graph-chart
+                            img(src='images/impact-effort-sans.svg' width='609' height='606')
+                            .point(class='approved', style='top: 17.83%; left: 18%;')
+                                i.fa-solid.fa-thumbs-up
+                                | A
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                            .point(class='rejected', style='top: 11.89%; left: 27%;')
+                                i.fa-solid.fa-thumbs-up
+                                | B
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                        figcaption.graph-key
+                            h6 Round 1 Prioritization
+                            small A. Fix Form Redirects
+                            small B. Fix API Configurations
 
-            section.bg-light-4
-                .content
-                    h3 How
                     h6 Validation
                     p We’d know these worked when the old API stopped receiving requests. Visits to legacy pages targeted by forms should also be going down.
 
-
-            section.bg-dark-2
+            section.bg-dark-3(data-title="Solutioning")
                 .content
+                    h3 Why – Round 2
                     p
-                        img(src='images/aprimo/content-item-pendo02.jpg')
+                        img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' width='3686' height='1764' style='width: 100%;')
+                    small.caption Pendo feature clicks, last 180 days: opening the preview dialog led every other action (63,984)
 
-                    h4 Back to Problem 1
+                    h6 Back to Problem 1
                     p With feature tracking hooks installed in Pendo I found that user actions were focused around searching for and downloading DAM content and were bouncing back to the legacy system to browse content catalogs with larger previews.
 
-            section.bg-light-3
+            section.bg-light-1
                 .content
-                    h3 What
+                    h3 What – Round 2
                     h6 Prototyping
                     p The new system changed the flow to get to a larger preview.
                     h6 Old system flow:
@@ -192,12 +195,13 @@ body
                         li Results page
                         li Click on a result to go to the result detail page with large preview
                         li Click back to the results page and on another result to view other large previews
-            section.bubble(data-title="Solutioning")
+            section.bubble
                 .content
                     h3 Prototype A - Intermediate preview with full screen
                     .full-img
                         a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=244%3A449294&node-id=244-454527&p=f&viewport=-2501%2C1412%2C0.13&t=2a4RKsuINpcVgrlB-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=244%3A454527&show-proto-sidebar=1', target='_blank')
-                            img(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg')
+                            //- results grid + side panel only (the hero shows the full screen)
+                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel-grid.jpg' width='1344' height='860' style='width: 100%;')
                             .figma-prototype View Figma Prototype
                     h6 New Flow
                     ol
@@ -229,7 +233,8 @@ body
                     h3 Prototype B - show sibling items fullscreen after clicking on the card
                     .full-img
                         a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=105%3A16135&node-id=109-17192&p=f&viewport=605%2C472%2C0.28&t=6BgkgFwUCpNRBLcw-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=109%3A16147', target='_blank')
-                            img(src='images/aprimo/intermediate-preview/content-item-fullscreen.png')
+                            //- screen only: the PNG's built-in padding and drop shadow trimmed
+                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-fullscreen-trim.jpg' width='1680' height='1050' style='width: 100%;')
                             .figma-prototype View Figma Prototype
                     h6 New Flow
                     ol
@@ -248,25 +253,27 @@ body
                         i.fa-solid.fa-thumbs-down
                         |  Loses context of cards appearing before the selection
 
-            section.bg-white(data-title="Prioritization")
+            section.bg-white
                 .content
                     h4 Solution Prioritization
 
                     p B was found to be confusing for a lot of stakeholders and required more support to finish the journey vs A which users understood intuitively and required no help.
-                    figure.graph-priority
-                        img(src='images/impact-effort.svg')
-                        h6 Round 2 Prioritization
-                        small A. Intermediate Preview
-                        small B. Sibling Preview Window
-                        .point(class='approved', style='top: 10%; left: 80%;')
-                            i.fa-solid.fa-thumbs-up
-                            | A
-                            //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
-                        .point(style='top: 60%; left: 25%;')
-                            i.fa-solid.fa-thumbs-down
-                            |  B
+                    figure.graph-priority.graph-priority--side
+                        .graph-chart
+                            img(src='images/impact-effort-sans.svg' width='609' height='606')
+                            .point(class='approved', style='top: 11.89%; left: 80%;')
+                                i.fa-solid.fa-thumbs-up
+                                | A
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                            .point(style='top: 71.32%; left: 25%;')
+                                i.fa-solid.fa-thumbs-down
+                                |  B
+                        figcaption.graph-key
+                            h6 Round 2 Prioritization
+                            small A. Intermediate Preview
+                            small B. Sibling Preview Window
 
-            section.bg-light-1(data-title="Validation")
+            section.bg-light-1(data-title="Results")
                 .content
                     h3 How
                     h6 Validation
@@ -276,7 +283,8 @@ body
                         li Reduced time to find and download content item
                         li Feature clicks to expand content items to fullscreen
 
-            section.bg-light-2(data-title="Impact")
+
+            section.bg-light-2
                 .content
                     h3 Impact
                     h6 User
@@ -291,9 +299,7 @@ body
                         li Reduced support ticket volume for content browsing issues
                         li Established reusable IA patterns across the platform that reduced design and dev time on future features
 
-            section.bg-light-1
-                .content
-                    h3 Achieved Business Goals
+                    h6 Achieved Business Goals
                     ul.checkmark-list
                         li Speed up design decisions and prototyping
                         li Allow development teams to work on new competitive features vs supporting decades old flows
@@ -301,12 +307,23 @@ body
 
             section.bg-white(data-title="Bonus: Managing Complexity")
                 .content
-                    p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/navigation.png' style='width: 100%;')
                     h3 More on Managing complex design decisions with OOUX
-                    p Content items are used throughout all of Aprimo's enterprise level applications so even the smallest change has the potential to break consistency and functionality across the entire platform of apps. Additionally content items are represented across different levels of fidelity inside different features.
                     p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/fidelity.jpg' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/ooux/navigation.png' width='1200' height='598' style='width: 100%;')
+                    small.caption Object map: how content items connect in PM vs DAM. Dashed lines represent broken functionality of the same object in PM vs DAM.
+                    p Content items are used throughout all of Aprimo's enterprise level applications so even the smallest change has the potential to break consistency and functionality across the entire platform of apps. Additionally content items are represented across different levels of fidelity inside different features.
+                    //- one asset in three component views, cut from images/aprimo/ooux/fidelity.jpg
+                    .fidelity-views
+                        .fidelity-views__row
+                            div
+                                h6 Card view
+                                img.ui-shot(src='images/aprimo/ooux/fidelity-card.jpg' width='440' height='480' alt='Asset card with its parts labeled: selections and actions, preview, type, title, metadata, child object shortcuts, status messaging')
+                            div
+                                h6 Grid view
+                                img.ui-shot(src='images/aprimo/ooux/fidelity-grid.jpg' width='1037' height='368' alt='The same asset as rows in a grid view')
+                        div
+                            h6 Page view
+                            img.ui-shot(src='images/aprimo/ooux/fidelity-page.jpg' width='1406' height='710' alt='A collection page in Aprimo showing assets as cards')
 
                     h6 Affected Applications
                     ul
@@ -322,31 +339,58 @@ body
                         li NEW - Intermediate Preview
                         li Full Detail Page
 
-                    p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/ci-board.jpg' style='width: 100%;')
-                    h3 Building consistency across fidelity.
-                    p The trick to getting any object to feel similar across various levels of fidelity is to keep the order of properies and provide similar styling callbacks. To compare all the instances of content items I audited the visibility and order of attributes using Object Maps.
-                    p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/ci-comp.jpg' style='width: 100%;')
 
+            section.bg-light-1
+                .content
+                    h3 Building consistency across fidelity.
+                    //- OOUX architecture view, cut from images/aprimo/ooux/ci-board.jpg
+                    .fidelity-views
+                        .fidelity-views__row.fidelity-views__row--architecture
+                            div
+                                h6 Attributes
+                                img.ui-shot(src='images/aprimo/ooux/ci-attributes.jpg' width='348' height='827' alt='Content item attributes in order: thumbnail, content type, title, state, general meta, type specific meta, custom meta, status/warning')
+                            div
+                                h6 Card mapping
+                                img.ui-shot(src='images/aprimo/ooux/ci-card-map.jpg' width='658' height='423' alt='Asset card with each region labeled: preview/type/title, metadata, actions, status actions, selection/status/state')
+                                small.caption Orange is OOUX core content: unique values like a name, ID or image. Pink is OOUX metadata: values you can sort and filter, like dates.
+                    p The trick to getting any object to feel similar across various levels of fidelity is to keep the order of properies and provide similar styling callbacks. To compare all the instances of content items I audited the visibility and order of attributes using Object Maps.
+                    //- attribute comparison, cut from images/aprimo/ooux/ci-comp.jpg
+                    .fidelity-views
+                        .fidelity-views__row.fidelity-views__row--thirds
+                            div
+                                h6 PM card view
+                                img.ui-shot(src='images/aprimo/ooux/ci-comp-pm-card.jpg' width='348' height='834' alt='Attributes shown on the PM card: thumbnail, content type, title, general meta')
+                            div
+                                h6 DAM card view
+                                img.ui-shot(src='images/aprimo/ooux/ci-comp-dam-card.jpg' width='352' height='834' alt='Attributes shown on the DAM card: thumbnail, content type, title, general meta, type specific meta, custom meta')
+                            div
+                                h6 Detail page view
+                                img.ui-shot(src='images/aprimo/ooux/ci-comp-detail-page.jpg' width='350' height='834' alt='Attributes shown on the detail page: thumbnail, content type, title, general meta, type specific meta')
+
+            section.bg-white
+                .content
                     h3 Object Maps
                     p Mapping out the information architecture for core objects with OOUX inside AirTable allowed me to track variations of how a content item appears across the platform and between features. It's a methodical way to uncover decades of inconsistency and flag missing expected functionality that is critical to making things feel intuitive. Mapping objects this way also provides a chance to consolidate code and point out opportunities for reusable components.
 
                     p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/qc-attributes.jpg' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/ooux/qc-attributes-grid.jpg' width='2204' height='1667' style='width: 100%;')
+            section.bg-light-1
+                .content
                     h3 Preventing Future Chaos
                     p By tracking parents or children of ojects in OOUX I also knew which related objects would also need consideration if any functionality changed. For example what should happen to a user-created content item in the system if the user who created it is removed? Should it get removed as well or just display a missing token where the source link is normally?
                     p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/object-map.png' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/ooux/object-map.png' width='2560' height='1393' style='width: 100%;')
 
+            section.bg-white
+                .content
                     h3 Tracking Complex Decisions
                     p Tracking objects in AirTable allowed me to tag object properties with release data so I could dynamically filter on what's really necessary. I also attached questions that needed to be sent to various groups or flagged for validation.
 
                     p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/open-questions.jpg' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/ooux/open-questions.jpg' width='1415' height='994' style='width: 100%;')
 
                     p(style="text-align: center;")
-                        img(src='images/aprimo/ooux/questions.jpg' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/ooux/questions.jpg' width='1600' height='1005' style='width: 100%;')
 
                     .page-nav.bottom
                         a(href='index.html#projects').back
