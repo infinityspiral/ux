@@ -1321,12 +1321,26 @@ blockquote {
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-start;
+		gap: $gridUnit*4; // 32px between columns, as the old 16px side margins gave
 		& > * {
-			margin: $gridUnit*2;
+			margin: $gridUnit*2 0; // no side margin: outer columns stay flush with the text
 		}
         p+p {
           padding-top: 0;
         }
+	}
+	// stacked on mobile: a heading below an image gets the same gap Aprimo's views use
+	@media (max-width:$breakForDesktop - 1) {
+		& > * + * > h6:first-child {
+			margin-top: var(--ds-space-prose-block-mobile);
+		}
+	}
+	// image headings (Old Design / New Design) match the view headings on Aprimo (.fidelity-views h6)
+	h6 {
+		margin: 0 0 var(--ds-space-prose-paragraph);
+	}
+	h6 + img {
+		display: block;
 	}
 
 }
