@@ -1,4 +1,18 @@
 include _header.pug
+//- A row of 10 squares: the first `kept` are solid, the rest ghosted (retired).
+mixin statDots(kept, label)
+    .impact-stat__dots(role="img" aria-label=label)
+        - for (var i = 0; i < 10; i++)
+            span.impact-stat__dot(class=(i < kept ? 'is-kept' : 'is-retired'))
+mixin stat(title, after, label)
+    .impact-stat
+        h4.impact-stat__title= title
+        p.impact-stat__numbers
+            span.impact-stat__pct #{(10 - after) * 10}%
+            span.impact-stat__fewer Reduction
+        .impact-stat__row
+            +statDots(after, after + ' of 10 still in use, ' + (10 - after) + ' retired')
+            span.impact-stat__tag= label
 body
     .wrapper.bg-light-1
         .page
@@ -11,22 +25,31 @@ body
                     .tags
                         .tag.ux UX
                         .tag.ui UI
+                    h3(data-title="Impact") Impact
+                    .impact-stats
+                        +stat('Information architecture', 1, '1 shared IA replaced 10 individual IAs')
+                        +stat('Components', 4, '4 shared components replaced the other 6')
+                    ul
+                        li
+                            strong Fewer stakeholder meetings.
+                            |  Turned recurring, high-cost meetings with senior stakeholders into reusable design guidelines teams apply on their own.
+                        li
+                            strong Less dev effort.
+                            |  Consolidated 10 content item implementations, each with its own IA, into one shared IA and 4 layout-shifting components across three Aprimo apps.
+
+                    h3 Problem
+                    p
+                        strong This problem had teams spinning their wheels for years before my arrival.
+                    p Content items are used throughout all of Aprimo's enterprise level applications so even the smallest change has the potential to break consistency and functionality across the entire platform of apps. Additionally content items are represented across different levels of fidelity inside different features.
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/ooux/navigation.png' width='1200' height='598' style='width: 100%;')
                     small.caption Object map: how content items connect in PM vs DAM. Dashed lines represent broken functionality of the same object in PM vs DAM.
 
-                    h3 Overview
-                    p Content items are used throughout all of Aprimo's enterprise level applications so even the smallest change has the potential to break consistency and functionality across the entire platform of apps. Additionally content items are represented across different levels of fidelity inside different features.
-
-                    h3(data-title="Impact") Impact
-                    ul
-                        li Halved tech debt and significantly reduced support ticket volume by introducing reusable information architecture across the platform.
-                        li Brought development teams into design conversations earlier using OOUX object mapping, reducing rework and surfacing edge cases before they became expensive problems.
 
             section.bg-dark-2(data-title="Context")
                 .content
                     h3 One object, many apps
-                    p Aprimo is a platform of enterprise applications, not a single product. The same asset object is created, edited, previewed and downloaded in all of them.
+                    p Aprimo is a platform of enterprise applications, not a single product. The same asset object is created, edited, reviewed and downloaded in all of them.
                     h6 Aprimo Ecosystem
                     ul
                         li Multiple enterprise-level web and mobile applications
