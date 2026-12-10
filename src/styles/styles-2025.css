@@ -1737,15 +1737,23 @@ section.bg-dark-3::before {
 .project-flip .project .title {
   color: #fff;
 }
-.project .impact,
+.project .impact, .project .overview,
 .bg-neutral a.project .impact,
+.bg-neutral a.project .overview,
 .bg-light-1 a.project .impact,
+.bg-light-1 a.project .overview,
 .bg-light-2 a.project .impact,
+.bg-light-2 a.project .overview,
 .bg-light-3 a.project .impact,
+.bg-light-3 a.project .overview,
 .bg-light-4 a.project .impact,
+.bg-light-4 a.project .overview,
 .bg-dark-2 a.project .impact,
+.bg-dark-2 a.project .overview,
 .bg-dark-3 a.project .impact,
-.project-flip .project .impact {
+.bg-dark-3 a.project .overview,
+.project-flip .project .impact,
+.project-flip .project .overview {
   color: rgba(255, 255, 255, 0.62);
 }
 .project img,
@@ -1875,15 +1883,23 @@ section.bg-dark-3::before {
   padding-top: 0;
   margin-bottom: 40px;
 }
-.project .impact,
+.project .impact, .project .overview,
 .bg-neutral a.project .impact,
+.bg-neutral a.project .overview,
 .bg-light-1 a.project .impact,
+.bg-light-1 a.project .overview,
 .bg-light-2 a.project .impact,
+.bg-light-2 a.project .overview,
 .bg-light-3 a.project .impact,
+.bg-light-3 a.project .overview,
 .bg-light-4 a.project .impact,
+.bg-light-4 a.project .overview,
 .bg-dark-2 a.project .impact,
+.bg-dark-2 a.project .overview,
 .bg-dark-3 a.project .impact,
-.project-flip .project .impact {
+.bg-dark-3 a.project .overview,
+.project-flip .project .impact,
+.project-flip .project .overview {
   font-size: 1.6rem;
   line-height: 1.5;
   padding-bottom: 8px;
@@ -2419,6 +2435,10 @@ section.bg-dark-3::before {
 }
 .project-flip .project--back {
   transform: rotateY(180deg);
+}
+.project-flip .project--front .overview,
+.project-flip .project--back .impact {
+  display: none;
 }
 @media (hover: hover) {
   .project-flip:hover .project-flip__inner {
@@ -5170,3 +5190,5 @@ html.page-enter body {
   animation: avatarAnimation ease-out 550ms forwards;
   animation-delay: 350ms;
 }
+
+/*# sourceMappingURL=styles-2025.css.map */

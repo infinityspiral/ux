@@ -577,7 +577,7 @@ section.bg-dark-3 {
 	strong, p, small, .title {
 		color: $color-text-light;
 	}
-	.impact {
+	.impact, .overview {
 		color: $color-text-light-neg1;
 	}
 
@@ -642,7 +642,7 @@ section.bg-dark-3 {
 		padding-top: 0;
 		margin-bottom:$padding-sm;
 	}
-	.impact {
+	.impact, .overview {
 		font-size: 1.6rem;
 		line-height: 1.5;
         padding-bottom:$gridUnit;
@@ -862,6 +862,11 @@ section.bg-dark-3 {
 	}
 	.project--back {
 		transform: rotateY(180deg);
+	}
+	// Front face sells the result, back face says what the project was.
+	.project--front .overview,
+	.project--back .impact {
+		display: none;
 	}
 	// Only real hover pointers flip on hover: on touch screens a tap would leave the card
 	// stuck flipped when you come back to the page.
