@@ -49,7 +49,7 @@ body
                     h6 Why am I building this? What problems am I trying to solve?
                     p As a working photographer I ran into the same friction after every shoot. Clients needed to review images and choose which ones they wanted retouched, but SaaS collaboration and proofing platforms on the market are expensive, have storage caps, and gallery expiration dates. Originally this effort started out as a way for me as a photographer to provide a free alternative to myself that allowed users to export a finalized list of approved purchase options to complete the transaction.
 
-                    h6 Initial Assumption
+                    h6 Initial assumption
                     p Users needed a way to rate images to narrow down selections to into an exportable list to complete their purchase.
 
                     .pg-mockup
@@ -64,19 +64,19 @@ body
                     h6 Insight
                     p When a client is choosing between subtle lighting variations or similar poses, they need to see those images <em>together, and big</em> — not flip between them trying to hold one in memory while viewing another.
 
-                    h3 Who, Where, When
-                    h6 Primary User - Photographer's clients
+                    h3 Who, where, when
+                    h6 Primary user – photographer's clients
                     p People who have hired a photographer for portraits, events, or commercial work and need to select which images they want retouched. They have no photography background and varying technical comfort. The tool must work fluently for the least technical person in the room, on whatever device they pick up. No tutorial. No account. Just a link that works.
-                    h6 Secondary User - Photographers
+                    h6 Secondary user – photographers
                     p Every minute a client spends sending back-and-forth emails is time spent managing communication instead of editing. The tool needs to get clients to a confident, exportable selection without hand-holding.
-                    h6 Where &amp; When
+                    h6 Where &amp; when
                     p Hosted on the photographer's own website. Clients receive a link via email after a photoshoot. Clients can review their photos on desktop or mobile.
 
-                    h3(data-title="Solutioning") What Am I Building
-                    h5 Feature Prioritization
+                    h3(data-title="Solutioning") What am I building
+                    h5 Feature prioritization
                     p Features were prioritized by what would most reduce client hesitation and back-and-forth communication.
 
-                    h5(data-title="Stage 1: Rating System") Stage 1 · Initial Validation Build
+                    h5(data-title="Stage 1: Rating System") Stage 1 · Initial validation build
                     p To get a starting base in front of users I used Claude.ai to flesh out some nonlinear functionality based on some assumptions. I could have used Figma Make but the plan was to eventually implement the code myself and Claude makes it easier to ask questions about those code options.
                     p <strong>Assumption</strong>: Users needed a way to rate images to narrow down selections to into an exportable list to complete their purchase.
                     p <strong>Prototype Features</strong>: Thumbnail Grid + Star Rating + Bookmark + Export
@@ -117,10 +117,10 @@ body
                     h6 Insight
                     p When a client is choosing between subtle lighting variations or similar poses, they need to see those images <em>together, and big</em> — not flip between them trying to hold one in memory while viewing another.
 
-                    h3(data-title="Stage 2: Multi-select & Compare") Stage 2 - Compare View
+                    h3(data-title="Stage 2: Multi-select & Compare") Stage 2 · Compare view
                     p With multi-select enabled I could start adjusting the lightbox to fit multiple images side-by-side.
 
-                    h6 Exploration and Existing Solutions
+                    h6 Exploration and existing solutions
                     p I reviewed Adobe Lightroom's Survey Mode and Capture One's online collaboration gallery as reference points. Both had relevant pieces but neither solved the client-facing problem: Survey Mode is desktop-only and client-inaccessible; Capture One is limited to ratings filtering only.
                     .comp-table
                         .comp-head
@@ -178,15 +178,15 @@ body
                     h6 Insight
                     p Export is a mismatch in the user's mental model. Clients are in the headspace of completing a purchase.
 
-                    h3(data-title="Stage 3: Shopping Cart") Stage 3 - Shopping Cart
+                    h3(data-title="Stage 3: Shopping Cart") Stage 3 · Shopping cart
 
                     p To align better with the clients mental model for wanting to complete a purchase I restructured the application to follow a shopping cart pattern.
 
-                    h6 Confusing Export Dialog Flow
+                    h6 Confusing export dialog flow
                     p.full-img
                         img.ui-shot(src='images/proofing-gallery/stage3_desktop-2-2.jpg' width='960' height='720' style='width: 100%;')
                     small.caption Export dialog is a mismatch in the user's mental model focused on completing a purchase.
-                    h6 Shopping Cart Benefits
+                    h6 Shopping cart benefits
                     ul
                         li Matches the client user's mental model for completing a purchase
                         li intuitive to add and remove items from the active list
@@ -210,7 +210,7 @@ body
 
 
 
-                    h3(data-title="Process: Ai-Assisted") Process — AI-Assisted Prototyping &amp; Build
+                    h3(data-title="Process: Ai-Assisted") Process – AI-assisted prototyping &amp; build
                     p.full-img
                         img.ui-shot(src='images/proofing-gallery/stage1_desktop-0.jpg' width='685' height='308' style='width: 100%;')
                     h6 Why I prototyped in the browser instead of Figma
@@ -230,7 +230,7 @@ body
                         li <strong>Zoom &amp; pan state per-image in compare mode</strong><br>
                            Each of up to 5 compare panels needed its own independent zoom and pan state — zooming one panel couldn't affect the others. This isolation requirement only became clear once tested live in the browser.
 
-                    h6 Traditional Figma → Handoff
+                    h6 Traditional Figma → handoff
                     ol
                         li Design happy-path flows in Figma
                         li Write interaction specs for stateful edge cases
@@ -240,7 +240,7 @@ body
                         li Revise specs, schedule fixes
                         li Multi-week cycle to shipped product
 
-                    h6 Vibe Coding with Claude AI
+                    h6 Vibe coding with Claude AI
                     ol
                         li Describe design intent in plain language
                         li.hl Claude generates working browser prototype
