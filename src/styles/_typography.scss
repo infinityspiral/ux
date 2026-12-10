@@ -19,6 +19,7 @@ $measure: 56rem;
 h1, h2, h3, h4, h5, h6 {
     font-family: $fontHeading;
     font-weight: 700;
+    color: var(--ds-color-text-emphasis-high);
     margin: 0;
     text-rendering: optimizelegibility;
     text-wrap: balance;
@@ -34,15 +35,15 @@ h4, h5, h6 {
 }
 
 // Design rules, Typography 6: tighten large display headings
-h1, h2, h3 {
-    letter-spacing: -0.02em;
-}
+h1 { letter-spacing: var(--ds-typography-scale-h1-tracking); }
+h2 { letter-spacing: var(--ds-typography-scale-h2-tracking); }
+h3 { letter-spacing: var(--ds-typography-scale-h3-tracking); }
 p+h1, p+h2, p+h3, p+h4, p+h5, p+h6,
 ul+h1, ul+h2, ul+h3, ul+h4, ul+h5, ul+h6, ul+p, ul+small {
-  margin-top: $padding-xs;
+  margin-top: var(--ds-space-md);
 
   @media (min-width:$breakForDesktop) {
-     margin-top: $padding-sm;
+     margin-top: var(--ds-space-2xl);
   }
 
 }
@@ -57,7 +58,7 @@ $mobileTypeRatio:1.1;
 	$multiplier: math.pow($ratio,$step);
 	font-size: ($typeBase*$multiplier);
     line-height: ($typeBase*$multiplier*$ratio);
-    margin-bottom: $padding-xs;
+    margin-bottom: var(--ds-space-md);
 }
 
 
@@ -93,7 +94,7 @@ h5 {
 
 h6 {
 	@include typeScale($typeRatio,3);
-	margin-bottom: $gridUnit; // 8px — was $padding-xs (16px) from mixin; tighter below overline labels
+	margin-bottom: var(--ds-space-xs); // 8px — was $padding-xs (16px) from mixin; tighter below overline labels
 }
 
 p {
@@ -153,10 +154,10 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
 }
 // Ordered lists get the same heading spacing as unordered ones (ul + h* already has it).
 ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
-    margin-top: $padding-xs;
+    margin-top: var(--ds-space-md);
 
     @media (min-width: $breakForDesktop) {
-        margin-top: $padding-sm;
+        margin-top: var(--ds-space-2xl);
     }
 }
 // Body lists space like a paragraph: no extra padding above/below, 16 after
@@ -178,23 +179,23 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
     position: relative;
 }
 .content > ul:not(.bubble-list, .user-list, .checkmark-list) > li {
-    padding-left: 14px; // 6px marker + 8px gap, like the List Item component
+    padding-left: var(--ds-space-md); // 6px marker + 8px gap, like the List Item component
     &::before {
         content: '';
         position: absolute;
         left: 0;
         top: calc(0.75em - 3px);
-        width: 6px;
-        height: 6px;
+        width: var(--ds-size-dot);
+        height: var(--ds-size-dot);
         background: currentColor;
     }
 }
 .content > ul.checkmark-list > li {
-    padding-left: 24px;
+    padding-left: var(--ds-space-lg);
     &::before { left: 0; }
 }
 .content > ol > li {
-    padding-left: 24px;
+    padding-left: var(--ds-space-lg);
     &::before {
         content: counter(inst) '.';
         position: absolute;
@@ -227,15 +228,15 @@ small {
 
 ul ,ol{
 	margin: 0;
-	padding: $padding-xs 0 $padding-xs 0;
+	padding: var(--ds-space-md) 0 var(--ds-space-md) 0;
 	@include typeScale($typeRatio,0);
 	line-height: 1.5;
 	max-width: $measure;
 	margin-block-start: 0em;
 	margin-block-end: 0em;
-	margin-inline-start: 0px;
-	margin-inline-end: 0px;
-	padding-inline-start: 24px;
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: var(--ds-space-lg);
 	counter-reset: inst;
 
 }
@@ -243,7 +244,7 @@ ul ,ol{
 li {
 	margin-bottom: var(--ds-space-prose-list-item);
 	counter-increment: inst;
-	padding-left: $gridUnit*2;
+	padding-left: var(--ds-space-md);
 }
 ul li {
 	list-style-type: square;
@@ -260,15 +261,15 @@ ol li {
 // Third heading line on a case study (e.g. "Enterprise Applications"): reads as a subtitle under the project name.
 .overline--subtitle {
   @include ds-text-scale-body-small;
-  color: var(--ds-color-text-caption);
+  color: var(--ds-color-text-emphasis-low);
   margin-top: 0; // the two lines' own leading gives the gap to the project line
-  margin-bottom: var(--ds-space-gap-sm); // room before the tags
+  margin-bottom: var(--ds-space-xs); // room before the tags
 }
 // Small label above a section heading (design-system overline style).
 .section-overline {
   @include ds-text-scale-label-overline;
   font-weight: var(--ds-typography-style-bold);
-  color: #184563;
+  color: var(--ds-color-text-section-overline);
   margin: 0 0 var(--ds-space-prose-label);
 }
 .section-overline + h1, .section-overline + h2, .section-overline + h3,
@@ -291,3 +292,7 @@ img.ui-shot {
 img.ui-shot + .figma-prototype {
 	margin-top: var(--ds-space-prose-paragraph);
 }
+
+// Words that name a color (e.g. "red car", "blue car" on the homepage)
+.text-red { color: var(--ds-color-text-red); }
+.text-blue { color: var(--ds-color-text-blue); }

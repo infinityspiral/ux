@@ -32,15 +32,17 @@
 :root {
   --nav-font:        'DM Sans', sans-serif;
   --nav-mono:        'Geist', 'DM Sans', sans-serif;
-  --nav-height:      60px;
+  --nav-height:      var(--ds-size-nav-height);
 
-  --nav-bg:          #ffffff;
-  --nav-border:      rgba(0,0,0,.09);
-  --nav-text:        #111111;
-  --nav-muted:       #555555;
-  --nav-accent: #4d85ff;
-  --nav-on-accent:   #0b1530; /* text on accent fills: ~5.2:1 (white was ~3.4:1) */
-  --nav-dropdown-bg: #ffffff;
+  --nav-bg:          var(--ds-color-surface-nav);
+  --nav-border:      var(--ds-color-border-nav);
+  --nav-hover:       var(--ds-color-surface-hover);
+  --nav-tint:        var(--ds-color-surface-tint);
+  --nav-text:        var(--ds-color-text-emphasis-high);
+  --nav-muted:       var(--ds-color-text-emphasis-low);
+  --nav-accent: var(--ds-color-accent);
+  --nav-on-accent:   var(--ds-color-text-on-accent); /* text on accent fills: ~5.2:1 (white was ~3.4:1) */
+  --nav-dropdown-bg: var(--ds-color-surface-raised);
 }
 
 /* ── Root element ────────────────────────────────────────────── */
@@ -49,29 +51,32 @@
   z-index: 1000;
   transition: box-shadow .25s, background .3s, border-color .3s;
   background: var(--nav-bg);
+  color: var(--nav-text);
 }
 .ds-nav[data-sticky="true"] { position: sticky; top: 0; }
-.ds-nav.is-scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.08); }
+.ds-nav.is-scrolled { box-shadow: 0 2px 24px var(--ds-color-effect-shadow-soft); }
 
 /* ── Variant: dark ───────────────────────────────────────────── */
 .ds-nav[data-variant="dark"] {
-  --nav-bg:          #0d0d0d;
-  --nav-border:      rgba(255,255,255,.08);
-  --nav-text:        #f0f0f0;
-  --nav-muted:       #999999;
-  --nav-accent:      #4d8aff;
-  --nav-dropdown-bg: #1a1a1a;
+  --nav-bg:          var(--ds-color-surface-nav-inverse);
+  --nav-border:      var(--ds-color-border-on-inverse);
+  --nav-hover:       var(--ds-color-surface-hover-on-inverse);
+  --nav-tint:        var(--ds-color-surface-hover-on-inverse);
+  --nav-text:        var(--ds-color-text-on-inverse-emphasis-high);
+  --nav-muted:       var(--ds-color-text-on-inverse-emphasis-low);
+  --nav-accent:      var(--ds-color-accent);
+  --nav-dropdown-bg: var(--ds-color-surface-dropdown-inverse);
 }
 
 /* ── Variant: glass ──────────────────────────────────────────── */
 .ds-nav[data-variant="glass"] {
-  --nav-bg:          rgba(255,255,255,.65);
-  --nav-border:      rgba(255,255,255,.35);
-  --nav-text:        #111111;
-  --nav-muted:       #444444;
-  --nav-accent:      #0052ff;
-  --nav-on-accent:   #ffffff; /* ~5.7:1 on #0052ff */
-  --nav-dropdown-bg: rgba(255,255,255,.88);
+  --nav-bg:          var(--ds-color-surface-nav-glass);
+  --nav-border:      var(--ds-color-border-on-glass);
+  --nav-text:        var(--ds-color-text-emphasis-high);
+  --nav-muted:       var(--ds-color-text-emphasis-low);
+  --nav-accent:      var(--ds-color-accent-strong);
+  --nav-on-accent:   var(--ds-color-text-on-inverse-emphasis-high); /* ~5.7:1 on accent-strong */
+  --nav-dropdown-bg: var(--ds-color-surface-dropdown-glass);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
@@ -84,36 +89,36 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  padding: 0 24px;
-  gap: 8px;
+  padding: 0 var(--ds-space-lg);
+  gap: var(--ds-space-xs);
 }
 
 /* ── Logo ────────────────────────────────────────────────────── */
 .ds-nav__logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ds-space-xs);
   text-decoration: none;
   color: var(--nav-text);
   font-weight: 600;
   font-size: 1.05rem;
-  letter-spacing: -.025em;
   flex-shrink: 0;
-  margin-right: 16px;
+  margin-right: var(--ds-space-md);
 }
 .ds-nav__logo svg { flex-shrink: 0; }
 .ds-nav__logo-wordmark {
   font-size: 2.4rem;
   font-weight: 700;
   line-height: 2rem;
-
+  letter-spacing: var(--ds-typography-component-nav-wordmark-tracking);
+  color: var(--nav-text); // the link around it takes the section link color
 }
 
 /* ── Primary links ───────────────────────────────────────────── */
 .ds-nav__links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--ds-space-2xs);
   list-style: none;
   flex: 1;
 }
@@ -131,8 +136,8 @@
   line-height: 2rem;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 16px;
+  gap: var(--ds-space-2xs);
+  padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 8px;
   text-decoration: none;
   background: none;
@@ -145,7 +150,7 @@
 .ds-nav__link:hover,
 .ds-nav__link[aria-expanded="true"] {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 .ds-nav__link.is-active { color: var(--nav-accent); }
 
@@ -167,9 +172,9 @@
   background: var(--nav-dropdown-bg);
   border: 1px solid var(--nav-border);
   border-radius: 12px;
-  padding: 8px;
+  padding: var(--ds-space-xs);
   list-style: none;
-  box-shadow: 0 8px 32px rgba(0,0,0,.12);
+  box-shadow: 0 8px 32px var(--ds-color-effect-shadow-medium);
   z-index: 200;
   animation: ds-pop-in .18s ease;
   transform-origin: top left;
@@ -185,7 +190,7 @@
 .ds-nav__dropdown[hidden] { display: none; }
 .ds-nav__dropdown li a {
   display: block;
-  padding: 8px 16px;
+  padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 7px;
   color: var(--nav-muted);
   text-decoration: none;
@@ -193,14 +198,14 @@
 }
 .ds-nav__dropdown li a:hover {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 
 /* ── Actions ─────────────────────────────────────────────────── */
 .ds-nav__actions {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: var(--ds-space-nav-gap);
   margin-left: auto;
   flex-shrink: 0;
   font-size: 1.6rem;
@@ -214,7 +219,9 @@
   flex-direction: column;
   justify-content: space-between;
   width: 38px; height: 38px;
-  padding: 10px 8px;
+  // Icon geometry, not layout spacing: 10px top/bottom leaves 18px for the
+  // three 2px lines, so they sit 8px apart, matching translateY(8px) below.
+  padding: 10px var(--ds-space-burger-x);
   background: none;
   border: none;
   border-radius: 8px;
@@ -223,7 +230,7 @@
   flex-shrink: 0;
   transition: background .15s;
 }
-.ds-nav__burger:hover { background: rgba(128,128,128,.1); }
+.ds-nav__burger:hover { background: var(--nav-hover); }
 .ds-nav__burger span {
   display: block;
   width: 100%;
@@ -242,10 +249,10 @@
 /* ── Mobile drawer ───────────────────────────────────────────── */
 .ds-nav__drawer {
   //border-top: 1px solid var(--nav-border);
-  padding: 8px 16px 24px;
+  padding: var(--ds-space-xs) var(--ds-space-md) var(--ds-space-lg);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ds-space-2xs);
   background: none;
 }
 @keyframes ds-drawer-in {
@@ -262,24 +269,24 @@
 .ds-nav__drawer-back {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 8px;
   font-family: var(--nav-font);
   font-size: 1.4rem; // was .85rem — too small vs the 1.6rem drawer links, felt like fine print
   font-weight: 600; // was 500 — needs to read as a clear navigation action
   color: var(--nav-text); // was nav-muted — muted color made it easy to overlook
-  background: rgba(128,128,128,.06); // subtle tint to signal it's a separate nav control
+  background: var(--nav-tint); // subtle tint to signal it's a separate nav control
   border: none;
   cursor: pointer;
-  margin-bottom: 8px; // was 2px — a little more separation before the section list
+  margin-bottom: var(--ds-space-xs); // was 2px — a little more separation before the section list
   transition: color .12s, background .12s;
   width: 100%;
   text-align: left;
 }
 .ds-nav__drawer-back:hover {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 .ds-nav__drawer-back svg { width: 15px; height: 15px; flex-shrink: 0; }
 
@@ -288,10 +295,10 @@
   font-family: var(--nav-mono);
   font-size: 1.2rem; // was .75rem = 7.5px with the 10px root, too small to read
   font-weight: 600;
-  letter-spacing: .08em;
+  letter-spacing: var(--ds-typography-scale-overline-tracking);
   text-transform: uppercase;
   color: var(--nav-muted); // full opacity: #999 on #0d0d0d is ~6.9:1 (WCAG AA needs 4.5:1)
-  padding: 16px 16px 4px;
+  padding: var(--ds-space-md) var(--ds-space-md) var(--ds-space-2xs);
 }
 
 /* ── Drawer: shared link + toggle ────────────────────────────── */
@@ -300,7 +307,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 16px;
+  padding: var(--ds-space-md) var(--ds-space-md);
   border-radius: 8px;
   font-size: 1.6rem;
   font-weight: 700;
@@ -316,25 +323,25 @@
 .ds-nav__drawer-link:hover,
 .ds-nav__drawer-toggle:hover {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 .ds-nav__drawer-link.is-active {
   color: var(--nav-accent);
-  background: rgba(0,82,255,.05);
+  background: color-mix(in srgb, var(--nav-accent) 5%, transparent);
 }
 .ds-nav__drawer-toggle .ds-nav__caret { color: inherit; }
 .ds-nav__drawer-toggle[aria-expanded="true"] .ds-nav__caret { transform: rotate(180deg); }
 
 .ds-nav__drawer-sub {
-  padding: 4px 0 4px 16px;
+  padding: var(--ds-space-2xs) 0 var(--ds-space-2xs) var(--ds-space-md);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ds-space-2xs);
 }
 .ds-nav__drawer-sub[hidden] { display: none; }
 .ds-nav__drawer-sub a {
   display: block;
-  padding: 8px 16px;
+  padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 7px;
   font-size: .85rem;
   color: var(--nav-muted);
@@ -343,16 +350,16 @@
 }
 .ds-nav__drawer-sub a:hover {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 
 .ds-nav__drawer-actions {
-  margin-top: 8px;
-  padding-top: 16px;
+  margin-top: var(--ds-space-xs);
+  padding-top: var(--ds-space-md);
   border-top: 1px solid var(--nav-border);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ds-space-xs);
 }
 .ds-nav__drawer-actions .ds-btn-primary,
 .ds-nav__drawer-actions .ds-btn-ghost { width: 100%; justify-content: center; }
@@ -360,9 +367,9 @@
 /* ── Button tokens ───────────────────────────────────────────── */
 .ds-btn-primary {
   display: inline-flex; align-items: center;
-  padding: 8px 16px; border-radius: 8px;
+  padding: var(--ds-space-xs) var(--ds-space-md); border-radius: 8px;
   font-family: var(--nav-font); font-size: .875rem; font-weight: 600;
-  background: var(--nav-accent); color: var(--nav-on-accent, #0b1530); border: none; cursor: pointer;
+  background: var(--nav-accent); color: var(--nav-on-accent); border: none; cursor: pointer;
   white-space: nowrap; text-decoration: none;
   transition: opacity .15s, transform .12s;
 }
@@ -371,14 +378,14 @@
 
 .ds-btn-ghost {
   display: inline-flex; align-items: center;
-  padding: 8px 16px; border-radius: 8px;
+  padding: var(--ds-space-xs) var(--ds-space-md); border-radius: 8px;
   font-family: var(--nav-font); font-size: .875rem; font-weight: 500;
   background: transparent; color: var(--nav-text);
   border: 1px solid var(--nav-border); cursor: pointer;
   white-space: nowrap; text-decoration: none;
   transition: background .15s, transform .12s;
 }
-.ds-btn-ghost:hover { background: rgba(128,128,128,.09); transform: translateY(-1px); }
+.ds-btn-ghost:hover { background: var(--nav-hover); transform: translateY(-1px); }
 .ds-btn-ghost:active { transform: none; }
 
 /* ── Breakpoints ─────────────────────────────────────────────── */
@@ -396,6 +403,7 @@
    ================================================================ */
 
 .ds-section-nav {
+  color: var(--nav-text);
   position: fixed;
   left: 24px;
   top: 50%;
@@ -404,7 +412,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: 8px;
+  padding: var(--ds-space-xs);
   background: var(--nav-bg);
   border: 1px solid var(--nav-border);
   border-radius: var(--ds-radius-md);
@@ -421,19 +429,21 @@
 
 /* variant colours — mirror the header tokens */
 .ds-section-nav[data-variant="dark"] {
-  --nav-bg:     #0d0d0d;
-  --nav-border: rgba(255,255,255,.08);
-  --nav-text:   #f0f0f0;
-  --nav-muted:  #999;
-  --nav-accent: #4d8aff;
+  --nav-bg:     var(--ds-color-surface-nav-inverse);
+  --nav-border: var(--ds-color-border-on-inverse);
+  --nav-hover:  var(--ds-color-surface-hover-on-inverse);
+  --nav-tint:   var(--ds-color-surface-hover-on-inverse);
+  --nav-text:   var(--ds-color-text-on-inverse-emphasis-high);
+  --nav-muted:  var(--ds-color-text-on-inverse-emphasis-low);
+  --nav-accent: var(--ds-color-accent);
 }
 .ds-section-nav[data-variant="glass"] {
-  --nav-bg:     rgba(255,255,255,.72);
-  --nav-border: rgba(255,255,255,.35);
-  --nav-text:   #111;
-  --nav-muted:  #444;
-  --nav-accent: #0052ff;
-  --nav-on-accent: #ffffff;
+  --nav-bg:     var(--ds-color-surface-nav-glass);
+  --nav-border: var(--ds-color-border-on-glass);
+  --nav-text:   var(--ds-color-text-emphasis-high);
+  --nav-muted:  var(--ds-color-text-emphasis-low);
+  --nav-accent: var(--ds-color-accent-strong);
+  --nav-on-accent: var(--ds-color-text-on-inverse-emphasis-high);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
 }
@@ -442,8 +452,8 @@
 .ds-section-nav__link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs);
   border-radius: 8px;
   font-family: var(--nav-font);
   font-size: .78rem;
@@ -458,16 +468,16 @@
 }
 .ds-section-nav__link:hover {
   color: var(--nav-text);
-  background: rgba(128,128,128,.09);
+  background: var(--nav-hover);
 }
 .ds-section-nav__link.is-active { color: var(--nav-accent); }
 
 /* dot indicator */
 .ds-section-nav__dot {
-  width: 6px; height: 6px;
+  width: var(--ds-size-dot); height: var(--ds-size-dot);
   // 10px slot per dot: the active dot scales to 9.6px (transform doesn't
   // affect layout), so this keeps it clear of its label like the others
-  margin-inline: 2px;
+  margin-inline: var(--ds-space-2xs);
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
@@ -493,12 +503,12 @@
    width and padding shrink, so text never slides into the dots.
    Expanding: space opens first, then the labels fade in. */
 .ds-section-nav {
-  padding: 4px;
+  padding: var(--ds-space-2xs);
   transition: opacity .3s ease, background .3s, border-color .3s, padding .25s ease .15s;
 }
 .ds-section-nav__link {
   gap: 0;
-  padding: 8px;
+  padding: var(--ds-space-xs);
   transition: color .15s, background .15s, gap .25s ease .15s;
 }
 .ds-section-nav__label {
@@ -506,7 +516,7 @@
   overflow: hidden;
   // line-height is 10px under 14px text, so the clip box needs room for
   // descenders (y, g, p); the negative margin keeps the row height unchanged
-  padding-block: 4px;
+  padding-block: var(--ds-space-2xs);
   margin-block: -4px;
   opacity: 0;
   transition: opacity .15s ease, max-width .35s ease .15s;
@@ -516,13 +526,13 @@
 .ds-section-nav.is-expanded,
 .ds-section-nav:hover,
 .ds-section-nav:has(:focus-visible) {
-  padding: 8px;
+  padding: var(--ds-space-xs);
   transition: opacity .3s ease, background .3s, border-color .3s, padding .2s ease;
 }
 .ds-section-nav.is-expanded .ds-section-nav__link,
 .ds-section-nav:hover .ds-section-nav__link,
 .ds-section-nav:has(:focus-visible) .ds-section-nav__link {
-  gap: 8px;
+  gap: var(--ds-space-xs);
   transition: color .15s, background .15s, gap .2s ease;
 }
 .ds-section-nav.is-expanded .ds-section-nav__label,
@@ -545,7 +555,7 @@
 .ds-section-nav__divider {
   height: 1px;
   background: var(--nav-border);
-  margin: 4px 8px;
+  margin: var(--ds-space-2xs) var(--ds-space-xs);
 }
 
 /* hidden on mobile — drawer handles it */
@@ -555,24 +565,26 @@
   // force dark mode on mobile. Switch the tokens too, so drawer parts that
   // read them (eyebrow, Main menu button, borders) get light-on-dark colours.
   .ds-nav {
-    --nav-bg:          #0d0d0d;
-    --nav-border:      rgba(255,255,255,.08);
-    --nav-text:        #f0f0f0;
-    --nav-muted:       #999999;
-    --nav-accent:      #4d8aff;
-    --nav-dropdown-bg: #1a1a1a;
+    --nav-bg:          var(--ds-color-surface-nav-inverse);
+    --nav-border:      var(--ds-color-border-on-inverse);
+    --nav-hover:       var(--ds-color-surface-hover-on-inverse);
+    --nav-tint:        var(--ds-color-surface-hover-on-inverse);
+    --nav-text:        var(--ds-color-text-on-inverse-emphasis-high);
+    --nav-muted:       var(--ds-color-text-on-inverse-emphasis-low);
+    --nav-accent:      var(--ds-color-accent);
+    --nav-dropdown-bg: var(--ds-color-surface-dropdown-inverse);
   }
   .ds-nav__logo-wordmark, .ds-nav__drawer-link,.ds-nav,.ds-nav__drawer-panel .ds-nav__drawer-link{
-    background: #0d0d0d; color: #f0f0f0;
+    background: var(--nav-bg); color: var(--ds-color-text-on-inverse-emphasis-high);
   }
   .ds-nav__burger span {
-    background: #f0f0f0;
+    background: var(--nav-text);
   }
   // the force-dark rule above flattens every link, so restore the current
   // section: accent text (~6:1 on #0d0d0d) plus a tinted row and a bar
   .ds-nav__drawer-panel .ds-nav__drawer-link.is-active {
     color: var(--nav-accent);
-    background: rgba(77,138,255,.14);
+    background: color-mix(in srgb, var(--nav-accent) 14%, transparent);
     box-shadow: inset 3px 0 0 var(--nav-accent);
   }
 

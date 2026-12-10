@@ -24,8 +24,8 @@ html.is-lightbox-open {
 	margin: 0;
 	padding: 0;
 	border: 0;
-	background: rgb(12 12 14 / .94);
-	color: #e6e6e6;
+	background: var(--ds-color-surface-overlay);
+	color: var(--ds-color-text-on-inverse-emphasis-normal);
 	overflow: hidden;
 
 	&::backdrop {
@@ -51,7 +51,7 @@ html.is-lightbox-open {
 	inset: 0;
 	display: grid;
 	place-items: center;
-	padding: 56px 64px 72px;
+	padding: var(--ds-space-4xl) var(--ds-space-4xl) var(--ds-space-5xl);
 	overflow: auto;
 }
 
@@ -62,7 +62,7 @@ html.is-lightbox-open {
 	width: auto;
 	height: auto;
 	border-radius: var(--ds-radius-sm);
-	box-shadow: 0 8px 40px rgb(0 0 0 / .5);
+	box-shadow: 0 8px 40px var(--ds-color-effect-shadow-strong);
 	cursor: zoom-in;
 	user-select: none;
 }
@@ -98,8 +98,8 @@ html.is-lightbox-open {
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
-	background: rgb(255 255 255 / .1);
-	color: #fff;
+	background: var(--ds-color-surface-overlay-control);
+	color: var(--ds-color-text-on-inverse-emphasis-high);
 	cursor: pointer;
 	transition: background .15s ease;
 
@@ -108,10 +108,10 @@ html.is-lightbox-open {
 		height: 22px;
 	}
 	&:hover {
-		background: rgb(255 255 255 / .2);
+		background: var(--ds-color-surface-overlay-control-hover);
 	}
 	&:focus-visible {
-		outline: 3px solid #fff;
+		outline: 3px solid var(--ds-color-text-on-inverse-emphasis-high);
 		outline-offset: 2px;
 	}
 }
@@ -124,10 +124,10 @@ html.is-lightbox-open {
 	transform: translateX(-50%);
 	max-width: min(80ch, calc(100vw - 128px));
 	margin: 0;
-	padding: 6px 14px;
+	padding: var(--ds-space-xs) var(--ds-space-md);
 	border-radius: var(--ds-radius-sm);
-	background: rgb(0 0 0 / .55);
-	color: #e6e6e6;
+	background: var(--ds-color-surface-overlay-caption);
+	color: var(--ds-color-text-on-inverse-emphasis-normal);
 	font-size: 1.4rem;
 	line-height: 1.4;
 	text-align: center;

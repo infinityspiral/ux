@@ -48,7 +48,7 @@
 	flex: 0 0 310px;
 	flex-flow: row wrap;
 	justify-content: flex-start;
-	margin: 64px 0 16px 0;
+	margin: var(--ds-space-4xl) 0 var(--ds-space-md) 0;
 }
 
 .flag {
@@ -60,7 +60,7 @@
 	:first-child {
 		background-repeat: no-repeat;
 		background-size: 30px 20px;
-		border: 1px solid #808080;
+		border: 1px solid var(--ds-color-border-medium);
 		display: block;
 		height: 20px;
 		margin: 0 auto;
