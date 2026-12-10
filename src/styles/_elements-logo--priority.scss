@@ -329,6 +329,19 @@ section {
 	}
 }
 
+// A section that continues the one above on the same background: drop the
+// stacked section padding between them so the break reads like one gap.
+section:has(+ section.section--continued) {
+	padding-bottom: 0;
+}
+section.section--continued {
+	padding-top: 0;
+
+	& > .content:first-child {
+		padding-top: 0;
+	}
+}
+
 .hero {
 	margin: 0 auto 0 auto;
 	padding: 0;
@@ -1678,11 +1691,11 @@ blockquote {
 	border: 1.5px dashed var(--impact-stat-retired);
 }
 .impact-trio__box--did {
-	border: 1.5px solid var(--ds-color-text-caption);
+	border: 1.5px solid #bbbb86;
 	background: var(--ds-color-surface-sunken, #f3f3ee);
 }
 .impact-trio__box--after {
-	border: 1.5px solid var(--impact-stat-kept);
+	border: 3px solid var(--impact-stat-kept);
 	background: color-mix(in srgb, var(--impact-stat-kept) 10%, white);
 }
 .impact-trio__tag {

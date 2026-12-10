@@ -42,7 +42,7 @@ body
                         .impact-trio__row
                             .impact-trio__box.impact-trio__box--before
                                 small.impact-trio__tag Before
-                                h4.impact-trio__headline Shapeshifting objects
+                                h4.impact-trio__headline Shapeshifting and broken objects
                                 p Multiple one-off objects looked and behaved differently in each app affecting training, documentation and CS tickets.
                             span.impact-trio__arrow(aria-hidden="true") →
                             .impact-trio__box.impact-trio__box--did
@@ -91,7 +91,8 @@ body
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' width='970' height='488' style='width: 100%;' alt='Chat message from a colleague praising the work untangling the browser extension and content selector')
 
-
+            section.bg-light-1
+                .content
                     h3(data-title="Problem") Problem space
 
                     //- One card, one continuous list; the audience sits in a left column, validation in a third.
@@ -127,7 +128,12 @@ body
                                         p 5 dev teams each used their own information architecture and components to represent the same content item across 3 enterprise applications.
                                     .problem-table__validation
                                         small.problem-table__validation-label Validated by
-                                        p Inventory of every place a content item appeared across the 3 enterprise applications – DAM (Legacy), Aprimo DAM and Marketing Ops – and 2 extensions (Chrome and Adobe Creative Cloud).
+                                        div(style="display: grid; grid-template-columns: auto 1fr; column-gap: 1.6rem; row-gap: 0.4rem;")
+                                            p(style="grid-column: 1 / -1; margin: 0;"): strong Content item audit:
+                                            strong 3 applications
+                                            span DAM (Legacy), Aprimo DAM, Marketing Ops
+                                            strong 2 extensions
+                                            span Chrome, Adobe Creative Cloud
                                 li
                                     .problem-table__problem
                                         strong.problem-group__lead Duplicated dev effort.
@@ -143,14 +149,15 @@ body
                                         small.problem-table__validation-label Validated by
                                         p Jira tickets<br>Kickoff Meeting Agendas
 
-                    h6 Special consideration – feature friction
+                    h6 Special consideration – team dynamics/politics
+                    //p Content items are used throughout all of Aprimo's enterprise-level applications so even the smallest change has the potential to break consistency and functionality across the entire enterprise platform. Additionally, content items are represented across different levels of fidelity inside different features.
+                    p Content items are used throughout all of Aprimo's enterprise-level applications and were owned across multiple teams. Everyone already had their own idea of how things should work in their domain. Even the smallest change had the potential to break some edge case so I had to coordinate with product managers and owners as well as engineering to get an idea of future vision and current implementation. It's always easier for things to stay the same so I had to navigate trade-offs and get buy-in from each group on how this global change would consolidate and clear current and future KPIs.
                     p <strong>This problem had teams spinning their wheels for years before my arrival.</strong>
-                    p Content items are used throughout all of Aprimo's enterprise-level applications so even the smallest change has the potential to break consistency and functionality across the entire enterprise platform. Additionally, content items are represented across different levels of fidelity inside different features.
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/ooux/navigation.png' width='1200' height='598' style='width: 100%;')
-                    small.caption <strong>Round 1 Object Map:</strong> how content items connect in Marketing Ops vs DAM. Dashed lines represent broken functionality of the same object in Marketing Ops vs DAM. <br><strong>Not shown:</strong> the Chrome and Adobe Creative Cloud extensions.
+                    small.caption <strong>Broken CTAs:</strong> Feature teams working in silos. Dashed lines show the disconnect of the same object between features and applications in the ecosystem.<br><strong>Not shown:</strong> Chrome and Adobe Creative Cloud extensions.
 
-            section.bg-light-1
+            section.bg-light-1.section--continued
                 .content
                     h3(data-title="Solutioning") Solutioning
                     h6 What problem was I trying to solve?

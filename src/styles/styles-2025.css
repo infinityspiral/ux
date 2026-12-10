@@ -1466,6 +1466,17 @@ section > * { /* keep children especially images above the texture */
   }
 }
 
+section:has(+ section.section--continued) {
+  padding-bottom: 0;
+}
+
+section.section--continued {
+  padding-top: 0;
+}
+section.section--continued > .content:first-child {
+  padding-top: 0;
+}
+
 .hero {
   margin: 0 auto 0 auto;
   padding: 0;
@@ -3167,12 +3178,12 @@ blockquote {
 }
 
 .impact-trio__box--did {
-  border: 1.5px solid var(--ds-color-text-caption);
+  border: 1.5px solid #bbbb86;
   background: var(--ds-color-surface-sunken, #f3f3ee);
 }
 
 .impact-trio__box--after {
-  border: 1.5px solid var(--impact-stat-kept);
+  border: 3px solid var(--impact-stat-kept);
   background: color-mix(in srgb, var(--impact-stat-kept) 10%, white);
 }
 
@@ -5159,5 +5170,3 @@ html.page-enter body {
   animation: avatarAnimation ease-out 550ms forwards;
   animation-delay: 350ms;
 }
-
-/*# sourceMappingURL=styles-2025.css.map */
