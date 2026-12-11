@@ -4664,7 +4664,6 @@ blockquote {
   .ds-nav__drawer-panel .ds-nav__drawer-link.is-active {
     color: var(--nav-accent);
     background: color-mix(in srgb, var(--nav-accent) 14%, transparent);
-    box-shadow: inset 3px 0 0 var(--nav-accent);
   }
 }
 img.is-zoomable {

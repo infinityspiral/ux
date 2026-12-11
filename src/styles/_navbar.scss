@@ -599,11 +599,11 @@
     background: var(--nav-text);
   }
   // the force-dark rule above flattens every link, so restore the current
-  // section: accent text (~6:1 on #0d0d0d) plus a tinted row and a bar
+  // section: accent text (~6:1 on #0d0d0d) plus a tinted row, like the light menu
+  // (no side bar: a stripe down one edge of a box reads as decoration)
   .ds-nav__drawer-panel .ds-nav__drawer-link.is-active {
     color: var(--nav-accent);
     background: color-mix(in srgb, var(--nav-accent) 14%, transparent);
-    box-shadow: inset 3px 0 0 var(--nav-accent);
   }
 
 }
