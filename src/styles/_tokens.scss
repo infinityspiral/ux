@@ -104,6 +104,7 @@
   --ds-p-font-style-regular: 400;
   --ds-p-font-style-semibold: 600;
   --ds-p-font-weight-400: 400;
+  --ds-p-font-weight-500: 500;
   --ds-p-font-weight-600: 600;
   --ds-p-font-weight-700: 700;
   --ds-p-line-height-12: 12px;
@@ -319,14 +320,14 @@
   --ds-space-5xl: var(--ds-p-space-80);
   --ds-space-burger-gap: var(--ds-p-space-8);
   --ds-space-burger-x: var(--ds-p-space-8);
-  --ds-space-burger-y: var(--ds-p-space-8);
+  --ds-space-burger-y: 10px; // icon geometry, off-grid on purpose: leaves room for three 2px lines 8px apart
   --ds-space-card-bottom: var(--ds-p-space-24);
   --ds-space-card-header-bottom: var(--ds-p-space-24);
   --ds-space-card-top: var(--ds-p-space-24);
   --ds-space-card-x: var(--ds-p-space-24);
   --ds-space-cell-x: var(--ds-p-space-12);
   --ds-space-graph-axis-offset: var(--ds-p-space-56);
-  --ds-space-hero-card-bottom: var(--ds-p-space-80);
+  --ds-space-hero-card-bottom: var(--ds-p-space-48);
   --ds-space-hero-card-bottom-mobile: var(--ds-p-space-32);
   --ds-space-hero-card-top: var(--ds-p-space-64);
   --ds-space-hero-card-top-mobile: var(--ds-p-space-48);
@@ -339,7 +340,7 @@
   --ds-space-link-icon-inset: var(--ds-p-space-56);
   --ds-space-section-y-lg-mobile: var(--ds-p-space-40);
   --ds-space-nav-gap: var(--ds-p-space-32);
-  --ds-space-nav-x: var(--ds-p-space-32);
+  --ds-space-nav-x: var(--ds-p-space-24);
   --ds-space-nav-x-mobile: var(--ds-p-space-24);
   --ds-space-prose-block: var(--ds-p-space-40);
   --ds-space-prose-block-mobile: var(--ds-p-space-24);
@@ -357,7 +358,7 @@
   --ds-typography-component-card-size: var(--ds-p-font-size-md);
   --ds-typography-component-card-size-desktop: var(--ds-p-font-size-lg);
   --ds-typography-component-card-title-line-height: var(--ds-p-line-height-24);
-  --ds-typography-component-comparison-table-cell-line-height: var(--ds-p-line-height-21);
+  --ds-typography-component-comparison-table-cell-line-height: var(--ds-p-line-height-20);
   --ds-typography-component-comparison-table-cell-size: var(--ds-p-font-size-sm);
   --ds-typography-component-comparison-table-head-line-height: var(--ds-p-line-height-36);
   --ds-typography-component-comparison-table-head-size: var(--ds-p-font-size-xs);
@@ -382,6 +383,10 @@
   --ds-typography-component-question-title-size: var(--ds-p-font-size-lg);
   --ds-typography-component-stat-line-height: var(--ds-p-line-height-24);
   --ds-typography-component-stat-size: var(--ds-p-font-size-xl);
+  --ds-typography-component-flag-label-line-height: var(--ds-p-line-height-14);
+  --ds-typography-component-flag-label-size: var(--ds-p-font-size-xs);
+  --ds-typography-component-flow-number-line-height: var(--ds-p-line-height-48);
+  --ds-typography-component-flow-number-size: var(--ds-p-font-size-display-md);
   --ds-typography-component-tag-line-height: var(--ds-p-line-height-12);
   --ds-typography-component-tag-size: var(--ds-p-font-size-xs);
   --ds-typography-family-body: var(--ds-p-font-family-source-sans);
@@ -427,6 +432,10 @@
   --ds-typography-scale-h5-line-height-mobile: var(--ds-p-line-height-28);
   --ds-typography-scale-h5-size-mobile: var(--ds-p-font-size-xl);
   --ds-typography-scale-h5-tracking-mobile: var(--ds-p-tracking-normal);
+  --ds-typography-scale-lead-line-height: var(--ds-p-line-height-28);
+  --ds-typography-scale-lead-size: var(--ds-p-font-size-lg);
+  --ds-typography-scale-title-line-height: var(--ds-p-line-height-28);
+  --ds-typography-scale-title-size: var(--ds-p-font-size-xl);
   --ds-typography-scale-overline-line-height: var(--ds-p-line-height-15);
   --ds-typography-scale-overline-size: var(--ds-p-font-size-xs);
   --ds-typography-scale-overline-tracking: var(--ds-p-tracking-widest);
@@ -436,6 +445,7 @@
   --ds-typography-style-semibold: var(--ds-p-font-style-semibold);
   --ds-typography-weight-bold: var(--ds-p-font-weight-700);
   --ds-typography-weight-regular: var(--ds-p-font-weight-400);
+  --ds-typography-weight-medium: var(--ds-p-font-weight-500);
   --ds-typography-weight-semibold: var(--ds-p-font-weight-600);
 
   // ---- elevation (effect styles)
@@ -582,8 +592,8 @@
 @mixin ds-text-component-nav-section-link {
   font-family: var(--ds-typography-family-ui);
   font-size: var(--ds-typography-scale-body-small-size);
-  line-height: var(--ds-typography-scale-body-small-line-height);
-  font-weight: var(--ds-typography-style-medium);
+  line-height: 1; // tight so the collapsed nav stays compact
+  font-weight: var(--ds-typography-style-regular);
 }
 
 @mixin ds-text-component-table-header {
@@ -593,6 +603,20 @@
   font-weight: var(--ds-typography-style-bold);
   letter-spacing: var(--ds-typography-scale-overline-tracking);
   text-transform: uppercase;
+}
+
+@mixin ds-text-component-flag-label {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-component-flag-label-size);
+  line-height: var(--ds-typography-component-flag-label-line-height);
+  font-weight: var(--ds-typography-style-regular);
+}
+
+@mixin ds-text-component-flow-number {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-component-flow-number-size);
+  line-height: var(--ds-typography-component-flow-number-line-height);
+  font-weight: var(--ds-typography-style-bold);
 }
 
 @mixin ds-text-component-stat-number {

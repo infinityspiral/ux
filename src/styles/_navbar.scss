@@ -89,7 +89,7 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  padding: 0 var(--ds-space-lg);
+  padding: 0 var(--ds-space-nav-x);
   gap: var(--ds-space-xs);
 }
 
@@ -101,15 +101,15 @@
   text-decoration: none;
   color: var(--nav-text);
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: var(--ds-typography-scale-body-small-size);
   flex-shrink: 0;
   margin-right: var(--ds-space-md);
 }
 .ds-nav__logo svg { flex-shrink: 0; }
 .ds-nav__logo-wordmark {
-  font-size: 2.4rem;
+  font-size: var(--ds-typography-component-nav-wordmark-size);
   font-weight: 700;
-  line-height: 2rem;
+  line-height: var(--ds-typography-component-nav-line-height);
   letter-spacing: var(--ds-typography-component-nav-wordmark-tracking);
   color: var(--nav-text); // the link around it takes the section link color
 }
@@ -131,9 +131,9 @@
 
 /* ── Link / button shared ────────────────────────────────────── */
 .ds-nav__link {
-  font-size: 1.6rem;
+  font-size: var(--ds-typography-component-nav-link-size);
   font-weight: 700;
-  line-height: 2rem;
+  line-height: var(--ds-typography-component-nav-line-height);
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-2xs);
@@ -208,9 +208,9 @@
   gap: var(--ds-space-nav-gap);
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 1.6rem;
+  font-size: var(--ds-typography-component-nav-link-size);
   font-weight: 700;
-  line-height: 2rem;
+  line-height: var(--ds-typography-component-nav-line-height);
 }
 
 /* ── Hamburger ───────────────────────────────────────────────── */
@@ -219,9 +219,9 @@
   flex-direction: column;
   justify-content: space-between;
   width: 38px; height: 38px;
-  // Icon geometry, not layout spacing: 10px top/bottom leaves 18px for the
-  // three 2px lines, so they sit 8px apart, matching translateY(8px) below.
-  padding: 10px var(--ds-space-burger-x);
+  // burger-y is icon geometry, not layout spacing: 10px top/bottom leaves 18px
+  // for the three 2px lines, so they sit 8px apart, matching translateY(8px) below.
+  padding: var(--ds-space-burger-y) var(--ds-space-burger-x);
   background: none;
   border: none;
   border-radius: 8px;
@@ -273,7 +273,7 @@
   padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 8px;
   font-family: var(--nav-font);
-  font-size: 1.4rem; // was .85rem — too small vs the 1.6rem drawer links, felt like fine print
+  font-size: var(--ds-typography-scale-body-small-size); // was .85rem — too small vs the 1.6rem drawer links, felt like fine print
   font-weight: 600; // was 500 — needs to read as a clear navigation action
   color: var(--nav-text); // was nav-muted — muted color made it easy to overlook
   background: var(--nav-tint); // subtle tint to signal it's a separate nav control
@@ -293,7 +293,7 @@
 /* ── Drawer: label above section list ────────────────────────── */
 .ds-nav__drawer-eyebrow {
   font-family: var(--nav-mono);
-  font-size: 1.2rem; // was .75rem = 7.5px with the 10px root, too small to read
+  font-size: var(--ds-typography-scale-overline-size); // was .75rem = 7.5px with the 10px root, too small to read
   font-weight: 600;
   letter-spacing: var(--ds-typography-scale-overline-tracking);
   text-transform: uppercase;
@@ -309,9 +309,9 @@
   justify-content: space-between;
   padding: var(--ds-space-md) var(--ds-space-md);
   border-radius: 8px;
-  font-size: 1.6rem;
+  font-size: var(--ds-typography-component-nav-link-size);
   font-weight: 700;
-  line-height: 2rem;
+  line-height: var(--ds-typography-component-nav-line-height);
   text-decoration: none;
   background: none;
   border: none;
@@ -343,7 +343,7 @@
   display: block;
   padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 7px;
-  font-size: .85rem;
+  font-size: var(--ds-typography-scale-body-small-size);
   color: var(--nav-muted);
   text-decoration: none;
   transition: color .12s, background .12s;
@@ -368,7 +368,7 @@
 .ds-btn-primary {
   display: inline-flex; align-items: center;
   padding: var(--ds-space-xs) var(--ds-space-md); border-radius: 8px;
-  font-family: var(--nav-font); font-size: .875rem; font-weight: 600;
+  font-family: var(--nav-font); font-size: var(--ds-typography-scale-body-small-size); font-weight: 600;
   background: var(--nav-accent); color: var(--nav-on-accent); border: none; cursor: pointer;
   white-space: nowrap; text-decoration: none;
   transition: opacity .15s, transform .12s;
@@ -379,7 +379,7 @@
 .ds-btn-ghost {
   display: inline-flex; align-items: center;
   padding: var(--ds-space-xs) var(--ds-space-md); border-radius: 8px;
-  font-family: var(--nav-font); font-size: .875rem; font-weight: 500;
+  font-family: var(--nav-font); font-size: var(--ds-typography-scale-body-small-size); font-weight: 500;
   background: transparent; color: var(--nav-text);
   border: 1px solid var(--nav-border); cursor: pointer;
   white-space: nowrap; text-decoration: none;
@@ -456,7 +456,7 @@
   padding: var(--ds-space-xs);
   border-radius: 8px;
   font-family: var(--nav-font);
-  font-size: .78rem;
+  font-size: var(--ds-typography-scale-body-small-size);
   font-weight: 500;
   color: var(--nav-muted);
   text-decoration: none;
@@ -486,9 +486,9 @@
 .ds-section-nav__link.is-active .ds-section-nav__dot { transform: scale(1.6); }
 
 .ds-section-nav__label {
-  font-size: 1.4rem;
+  font-size: var(--ds-typography-scale-body-small-size);
   font-weight: 400;
-  line-height: 1rem;
+  line-height: 1;
   opacity: .7;
   transition: opacity .15s;
 }

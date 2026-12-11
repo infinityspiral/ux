@@ -288,6 +288,11 @@ img.ui-shot {
 	border-radius: var(--ds-radius-sm);
 	box-shadow: var(--ds-elevation-level-1);
 }
+// Images that carry their own edge (a baked-in border): keep the radius and
+// shadow, drop the hairline so the edge isn't doubled.
+img.ui-shot--borderless {
+	border-color: transparent;
+}
 // A framed screenshot's prototype link sits below it, not against its edge.
 img.ui-shot + .figma-prototype {
 	margin-top: var(--ds-space-prose-paragraph);

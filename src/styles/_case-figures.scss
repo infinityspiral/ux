@@ -98,7 +98,7 @@
 	width: 100%;
 	max-width: 440px;
 	font-size: var(--ds-typography-scale-body-size);
-	line-height: 1.4;
+	line-height: var(--ds-typography-scale-body-line-height);
 
 	caption {
 		text-align: left;
@@ -136,7 +136,7 @@
 	color: var(--ds-color-text-on-inverse-emphasis-high);
 	font-size: var(--ds-typography-scale-body-small-size);
 	font-weight: var(--ds-typography-weight-bold);
-	line-height: 1;
+	line-height: var(--ds-typography-scale-body-small-line-height);
 }
 .cc-legend {
 	display: grid;
@@ -170,7 +170,7 @@
 		grid-area: text;
 		color: var(--ds-color-text-emphasis-low);
 		font-size: var(--ds-typography-scale-body-size);
-		line-height: 1.45;
+		line-height: var(--ds-typography-scale-body-line-height);
 	}
 	@media (min-width: $breakForDesktop) {
 		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -232,13 +232,26 @@
 	}
 	ul {
 		margin: var(--ds-space-prose-paragraph) 0;
-		padding: 0 0 0 1.1em;
+		padding: 0;
 		font-size: var(--ds-typography-scale-body-size);
-		line-height: 1.45;
+		line-height: var(--ds-typography-scale-body-line-height);
 	}
 	li {
+		// Same square marker as the content lists (List Item component).
+		list-style: none;
+		position: relative;
 		margin-bottom: var(--ds-space-prose-list-item);
-		padding-left: var(--ds-space-2xs);
+		padding-left: var(--ds-space-md);
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: calc(0.75em - 3px);
+			width: var(--ds-size-dot);
+			height: var(--ds-size-dot);
+			background: currentColor;
+		}
 	}
 }
 .cc-timeline__date {
@@ -299,11 +312,22 @@
 	display: grid;
 	gap: var(--ds-space-xs);
 	margin: 0;
-	padding: 0 0 0 1.5em;
+	padding: 0;
+	counter-reset: flow-step;
 
 	li {
+		// Numbered like the content lists: number in the indent, text aligned after it.
+		list-style: none;
+		position: relative;
+		counter-increment: flow-step;
 		margin: 0;
-		padding-left: var(--ds-space-2xs);
+		padding-left: var(--ds-space-lg);
+
+		&::before {
+			content: counter(flow-step) '.';
+			position: absolute;
+			left: 0;
+		}
 	}
 	.cc-flow__lane {
 		display: inline-block;
@@ -331,9 +355,9 @@
 }
 .cc-flow__n {
 	color: var(--cc-accent);
-	font-size: var(--ds-typography-scale-h3-size);
+	font-size: var(--ds-typography-component-flow-number-size);
 	font-weight: var(--ds-typography-weight-bold);
-	line-height: 1;
+	line-height: var(--ds-typography-component-flow-number-line-height);
 
 	.split-figure__group:last-of-type & {
 		color: var(--cc-good-text);
@@ -406,11 +430,24 @@
 	}
 	ul {
 		margin: var(--ds-space-prose-label) 0 0;
-		padding: 0 0 0 1.1em;
+		padding: 0;
 	}
 	li {
+		// Same square marker as the content lists (List Item component).
+		list-style: none;
+		position: relative;
 		margin-bottom: var(--ds-space-prose-list-item);
-		padding-left: var(--ds-space-2xs);
+		padding-left: var(--ds-space-md);
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: calc(0.75em - 3px);
+			width: var(--ds-size-dot);
+			height: var(--ds-size-dot);
+			background: currentColor;
+		}
 	}
 }
 .persona-card__label {

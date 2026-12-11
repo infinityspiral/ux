@@ -128,7 +128,7 @@ html.is-lightbox-open {
 	border-radius: var(--ds-radius-sm);
 	background: var(--ds-color-surface-overlay-caption);
 	color: var(--ds-color-text-on-inverse-emphasis-normal);
-	font-size: 1.4rem;
+	font-size: var(--ds-typography-scale-body-small-size);
 	line-height: 1.4;
 	text-align: center;
 }
