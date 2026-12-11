@@ -15,7 +15,7 @@ body
                         .tag.uxr UXR
                     p(style="text-align: center;")
                         //- cropped above the partial third card row (1010 of 1050px)
-                        img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' style='width: 100%; aspect-ratio: 1680 / 1010; object-fit: cover; object-position: top;')
+                        img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' alt="The redesigned DAM search: results as cards with filters on the left, and a large preview and metadata in a side panel for the selected item." style='width: 100%; aspect-ratio: 1680 / 1010; object-fit: cover; object-position: top;')
 
 
                     h3 Impact summary
@@ -43,13 +43,34 @@ body
 
                     h6 Sample CTAs
                     ul.bubble-list
-                        li CRUD (Create, read, update and delete) content items
-                        li Organize, search, and download existing content and branding
-                        li Integrate content changes within external applications like Adobe to update back to the server
-                        li Manage usage rights and govern access and permissions
-                        li Track and audit content status through revision history and duplication detection
-                        li Dynamically generate new content via CDN functions
-                        li Leverage existing content libraries to build LLMs and generate new on-brand content
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-file-pen
+                            | CRUD (Create, read, update and delete) content items
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-magnifying-glass
+                            | Organize, search, and download existing content and branding
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-plug
+                            | Integrate content changes within external applications like Adobe to update back to the server
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-lock
+                            | Manage usage rights and govern access and permissions
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-clock-rotate-left
+                            | Track and audit content status through revision history and duplication detection
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-bolt
+                            | Dynamically generate new content via CDN functions
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-wand-magic-sparkles
+                            | Leverage existing content libraries to build LLMs and generate new on-brand content
 
             section.bg-light-2
                 .content
@@ -57,9 +78,18 @@ body
                     p Helps companies manage marketing efforts including strategy, campaigns and collaboration with team members across managed timelines.
                     h6 Sample CTAs
                     ul.bubble-list
-                        li Assign team members to tasks
-                        li Plot out release dates and checkpoints
-                        li Audit and govern content releases
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-user-plus
+                            | Assign team members to tasks
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-calendar-days
+                            | Plot out release dates and checkpoints
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-clipboard-check
+                            | Audit and govern content releases
 
 
             section.bg-white
@@ -68,7 +98,7 @@ body
                     h6 First month at Aprimo
                     p In my first month I was meeting with stakeholders and roadmapping features in stages for completely new products.
                     p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' width='970' height='488' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' alt="Team chat where a colleague praises how quickly Chris untangled the browser extension and content selector, and the ownership he's taking." width='970' height='488' style='width: 100%;')
 
                     h6 First 3 months – UX chapter
                     ul
@@ -126,7 +156,7 @@ body
                     h4 Problem 1: Why aren’t users switching over?
                     p Tracing paths using Pendo I found 3 segments still spending time in the legacy application.
                     p
-                        img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' width='1840' height='1200' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' alt="Pendo path analysis showing the pages users came from before landing on the legacy edit page, such as the task inbox, asset lists and the new content item view." width='1840' height='1200' style='width: 100%;')
                     small.caption Pendo paths into the legacy Assets | Record | Edit page (8,787 views)
 
                     h6 System – form redirects
@@ -137,11 +167,23 @@ body
 
                     h6 Human – actual usage
                     p Most jumps from real users happened around content items which can be accessed by the following users:
-                    ul.user-list
-                        li Marketers
-                        li Content creators
-                        li Librarians
-                        li Admin
+                    ul.bubble-list
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-bullhorn
+                            | Marketers
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-pen-nib
+                            | Content creators
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-book
+                            | Librarians
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-user-gear
+                            | Admin
                     h4 Problem 2: What are users doing with the content item?
                     p I found which users were hitting the old system but we stalled here for a bit because actions on the content item don’t necessarily go to individual trackable pages and we’d need to push missing tracking hooks to get a better look at what users were actually doing with the content item in the old system vs the new system. We could solve part of the problem now though with a few suggested solutions.
             section.bg-dark-2(data-title="Quick Wins")
@@ -152,7 +194,7 @@ body
 
                     figure.graph-priority.graph-priority--side
                         .graph-chart
-                            img(src='images/impact-effort-sans.svg' width='609' height='606')
+                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
                             .point(class='approved', style='top: 17.83%; left: 18%;')
                                 i.fa-solid.fa-thumbs-up
                                 | A
@@ -162,7 +204,7 @@ body
                                 | B
                                 //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
                         figcaption.graph-key
-                            h6 Round 1 prioritization
+                            p.graph-key__title Round 1 prioritization
                             small A. Fix Form Redirects
                             small B. Fix API Configurations
 
@@ -173,7 +215,7 @@ body
                 .content
                     h3 Why – Round 2
                     p
-                        img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' width='3686' height='1764' style='width: 100%;')
+                        img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' alt="Pendo table of the most-clicked features, with opening the preview dialog circled at the top, well ahead of downloads, saves and fullscreen view." width='3686' height='1764' style='width: 100%;')
                     small.caption Pendo feature clicks, last 180 days: opening the preview dialog led every other action (63,984)
 
                     h6 Back to Problem 1
@@ -196,7 +238,7 @@ body
                     .full-img
                         a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=244%3A449294&node-id=244-454527&p=f&viewport=-2501%2C1412%2C0.13&t=2a4RKsuINpcVgrlB-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=244%3A454527&show-proto-sidebar=1', target='_blank')
                             //- results grid + side panel only (the hero shows the full screen)
-                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel-grid.jpg' width='1344' height='860' style='width: 100%;')
+                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel-grid.jpg' alt="Prototype A: search results as cards, with the selected card outlined and its large preview and metadata in a side panel with previous and next arrows." width='1344' height='860' style='width: 100%;')
                             .figma-prototype View Figma Prototype
                     h6 New flow
                     ol
@@ -229,7 +271,7 @@ body
                     .full-img
                         a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=105%3A16135&node-id=109-17192&p=f&viewport=605%2C472%2C0.28&t=6BgkgFwUCpNRBLcw-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=109%3A16147', target='_blank')
                             //- screen only: the PNG's built-in padding and drop shadow trimmed
-                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-fullscreen-trim.jpg' width='1680' height='1050' style='width: 100%;')
+                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-fullscreen-trim.jpg' alt="Prototype B: a result opened fullscreen, the image filling the screen with previous and next controls to move to sibling items." width='1680' height='1050' style='width: 100%;')
                             .figma-prototype View Figma Prototype
                     h6 New flow
                     ol
@@ -255,7 +297,7 @@ body
                     p B was found to be confusing for a lot of stakeholders and required more support to finish the journey vs A which users understood intuitively and required no help.
                     figure.graph-priority.graph-priority--side
                         .graph-chart
-                            img(src='images/impact-effort-sans.svg' width='609' height='606')
+                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
                             .point(class='approved', style='top: 11.89%; left: 80%;')
                                 i.fa-solid.fa-thumbs-up
                                 | A
@@ -264,7 +306,7 @@ body
                                 i.fa-solid.fa-thumbs-down
                                 |  B
                         figcaption.graph-key
-                            h6 Round 2 prioritization
+                            p.graph-key__title Round 2 prioritization
                             small A. Intermediate Preview
                             small B. Sibling Preview Window
 

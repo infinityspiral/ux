@@ -30,8 +30,8 @@
 
 /* ── Token defaults (light) ──────────────────────────────────── */
 :root {
-  --nav-font:        'DM Sans', sans-serif;
-  --nav-mono:        'Geist', 'DM Sans', sans-serif;
+  --nav-font:        var(--ds-p-font-family-source-sans); /* body font: the site uses two typefaces */
+  --nav-mono:        var(--ds-p-font-family-source-sans);
   --nav-height:      var(--ds-size-nav-height);
 
   --nav-bg:          var(--ds-color-surface-nav);
@@ -41,6 +41,7 @@
   --nav-text:        var(--ds-color-text-emphasis-high);
   --nav-muted:       var(--ds-color-text-emphasis-low);
   --nav-accent: var(--ds-color-accent);
+  --nav-accent-text: var(--ds-color-accent-strong); /* accent as text on light bars */
   --nav-on-accent:   var(--ds-color-text-on-accent); /* text on accent fills: ~5.2:1 (white was ~3.4:1) */
   --nav-dropdown-bg: var(--ds-color-surface-raised);
 }
@@ -65,6 +66,7 @@
   --nav-text:        var(--ds-color-text-on-inverse-emphasis-high);
   --nav-muted:       var(--ds-color-text-on-inverse-emphasis-low);
   --nav-accent:      var(--ds-color-accent);
+  --nav-accent-text: var(--ds-color-accent);
   --nav-dropdown-bg: var(--ds-color-surface-dropdown-inverse);
 }
 
@@ -104,6 +106,13 @@
   font-size: var(--ds-typography-scale-body-small-size);
   flex-shrink: 0;
   margin-right: var(--ds-space-md);
+}
+/* 44px tall hit area on the 20px logo link; the layout doesn't change */
+.ds-nav__logo { position: relative; }
+.ds-nav__logo::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 22px) 0;
 }
 .ds-nav__logo svg { flex-shrink: 0; }
 .ds-nav__logo-wordmark {
@@ -229,6 +238,13 @@
   margin-left: auto;
   flex-shrink: 0;
   transition: background .15s;
+  position: relative;
+}
+// Tap target: the burger looks 38px, but its hit area grows 3px on every side to 44x44.
+.ds-nav__burger::after {
+  content: "";
+  position: absolute;
+  inset: calc((44px - 38px) / -2);
 }
 .ds-nav__burger:hover { background: var(--nav-hover); }
 .ds-nav__burger span {
@@ -326,7 +342,7 @@
   background: var(--nav-hover);
 }
 .ds-nav__drawer-link.is-active {
-  color: var(--nav-accent);
+  color: var(--nav-accent-text, var(--nav-accent));
   background: color-mix(in srgb, var(--nav-accent) 5%, transparent);
 }
 .ds-nav__drawer-toggle .ds-nav__caret { color: inherit; }
@@ -436,6 +452,7 @@
   --nav-text:   var(--ds-color-text-on-inverse-emphasis-high);
   --nav-muted:  var(--ds-color-text-on-inverse-emphasis-low);
   --nav-accent: var(--ds-color-accent);
+  --nav-accent-text: var(--ds-color-accent);
 }
 .ds-section-nav[data-variant="glass"] {
   --nav-bg:     var(--ds-color-surface-nav-glass);
@@ -470,7 +487,8 @@
   color: var(--nav-text);
   background: var(--nav-hover);
 }
-.ds-section-nav__link.is-active { color: var(--nav-accent); }
+/* active label text uses the stronger accent on light bars: azure-500 text was 3.4:1 */
+.ds-section-nav__link.is-active { color: var(--nav-accent-text, var(--nav-accent)); }
 
 /* dot indicator */
 .ds-section-nav__dot {

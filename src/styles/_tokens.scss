@@ -78,6 +78,7 @@
   --ds-p-color-teal-100: #CAECE6;
   --ds-p-color-teal-200: #9DD9DE;
   --ds-p-color-teal-700: #0E8C94;
+  --ds-p-color-teal-800: #1F5C66;
   --ds-p-color-violet-400: #BD80FF;
   --ds-p-color-yellow-400: #DBD44D;
   --ds-p-offset-1: 1px;
@@ -134,6 +135,7 @@
   --ds-p-radius-9999: 9999px;
   --ds-p-size-6: 6px;
   --ds-p-size-18: 18px;
+  --ds-p-size-32: 32px;
   --ds-p-size-36: 36px;
   --ds-p-size-42: 42px;
   --ds-p-size-60: 60px;
@@ -233,6 +235,8 @@
   --ds-color-surface-dropdown-inverse: var(--ds-p-color-neutral-900);
   --ds-color-surface-hover: var(--ds-p-color-alpha-black-6);
   --ds-color-surface-hover-on-inverse: var(--ds-p-color-alpha-white-6);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   --ds-color-surface-inverse-1: var(--ds-p-color-blue-600);
   --ds-color-surface-inverse-2: var(--ds-p-color-blue-800);
   --ds-color-surface-inverse-3: var(--ds-p-color-neutral-800);
@@ -306,6 +310,8 @@
   --ds-size-hero-min-height: var(--ds-p-size-729);
   --ds-size-icon-feature: var(--ds-p-size-42);
   --ds-size-icon-feature-mobile: var(--ds-p-size-18);
+  --ds-size-icon-tile: var(--ds-p-size-32);
+  --ds-size-icon-tile-glyph: var(--ds-p-size-18);
   --ds-size-logo-width: var(--ds-p-size-80);
   --ds-size-nav-height: var(--ds-p-size-60);
   --ds-space-2xs: var(--ds-p-space-4);
@@ -382,7 +388,8 @@
   --ds-typography-component-question-title-line-height: var(--ds-p-line-height-20);
   --ds-typography-component-question-title-size: var(--ds-p-font-size-lg);
   --ds-typography-component-stat-line-height: var(--ds-p-line-height-24);
-  --ds-typography-component-stat-size: var(--ds-p-font-size-xl);
+  --ds-typography-component-stat-size: var(--ds-p-font-size-3xl);
+  --ds-typography-component-stat-tracking: var(--ds-p-tracking-tighter);
   --ds-typography-component-flag-label-line-height: var(--ds-p-line-height-14);
   --ds-typography-component-flag-label-size: var(--ds-p-font-size-xs);
   --ds-typography-component-flow-number-line-height: var(--ds-p-line-height-48);

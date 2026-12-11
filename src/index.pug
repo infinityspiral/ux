@@ -11,7 +11,7 @@ mixin flipCard(href, variant)
 
 body
 
-    .wrapper.bg-light-1
+    .wrapper.bg-light-1.home
         .page
             include _navigation.pug
 
@@ -21,7 +21,7 @@ body
 
                     p I'm a Senior Product UX Designer who's spent 15+ years making complex enterprise software feel like it was designed for actual humans. I've shipped products used by millions of people, helped solve problems that sat unsolved for decades, and saved clients tens of thousands of dollars just by asking the right question in the right room. Outside of work I'm an environmental portrait photographer, color science nerd, and tabletop world-builder.
                     p <strong>I love making things that people actually want to use.</strong>
-                    img.avatar(src='images/avatar.png')
+                    img.avatar(src='images/avatar.png', alt='Christopher Norton')
             //- Empty spacer section removed: the design system uses the standard
             //- section gap (space/section/y, 80px) after the hero. Old laptop mockup kept below.
                 //<div class="device-laptop">
@@ -43,28 +43,28 @@ body
 
                     .logo-wall
                         .logo
-                            img(src='images/boeing/Boeing-Logo.png')
+                            img(src='images/boeing/Boeing-Logo.png', alt='Boeing')
                         .logo
-                            img(src='images/dell/Dell-Logo-PNG-Photos.png')
+                            img(src='images/dell/Dell-Logo-PNG-Photos.png', alt='Dell')
                         .logo
-                            img(src='images/john-deere/john-deere-logo.png')
+                            img(src='images/john-deere/john-deere-logo.png', alt='John Deere')
                         .logo
-                            img(src='images/booz-allen/booz-allen-logo.png')
+                            img(src='images/booz-allen/booz-allen-logo.png', alt='Booz Allen Hamilton')
                         .logo
-                            img(src='images/dci/apl-logo.png')
+                            img(src='images/dci/apl-logo.png', alt='Animal Planet')
                         .logo
-                            img(src='images/dci/tlc-logo.png')
+                            img(src='images/dci/tlc-logo.png', alt='TLC')
                         .logo
-                            img(src='images/aprimo/aprimo-card-logo.png')
+                            img(src='images/aprimo/aprimo-card-logo.png', alt='Aprimo')
                         .logo
-                            img(src='images/aquent/aquent-card-logo.png', style='opacity: 1')
+                            img(src='images/aquent/aquent-card-logo.png', alt='Aquent', style='opacity: 1')
 
 
             section.bg-light-2
                 .content
                     p.section-overline Past Clients
-                    h4(style='color: #184563') Industries & Domains
-                    p This stuff always feels like, "Hey you've driven a <em class="text-red">red</em> car, but can you drive a <em class="text-blue">blue</em> car?" sorta stuff because even different departments inside the same company are rarely aligned on the same definitions but working in agencies and B2B has connected me to a lot of variety over the years.
+                    h4.industries-heading Industries & Domains
+                    p This stuff always feels like, "Hey you've driven a <em class="text-red">red</em> car, but can you drive a <em class="text-blue">blue</em> car?" because even different departments inside the same company are rarely aligned on the same definitions but working in agencies and B2B has connected me to a lot of variety over the years.
                     .features
                         .feature(style='--icon-raise: 1px; --icon-raise-lg: 3px')
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

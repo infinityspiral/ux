@@ -574,7 +574,7 @@ section.bg-dark-3 {
 		display: none;
 	}
 	strong, .title {
-		color: var(--ds-color-text-on-inverse-emphasis-high);
+		color: var(--ds-p-color-neutral-100); // off-white, not pure white, on the dark card fronts
 	}
 	p, small {
 		color: var(--ds-color-text-on-inverse-emphasis-normal);
@@ -602,7 +602,7 @@ section.bg-dark-3 {
 		margin: 0 auto;
 		background-position: top left;
 		background: var(--ds-color-surface-preview);
-		border-radius: var(--ds-radius-sm);
+		border-radius: var(--ds-radius-none); // nested radius: card 24 - padding 24 = 0
 		margin-bottom: var(--ds-space-md);
 		border: none;
 		// Front face: the logo sits flat on its brand colour. The back face adds the inset well.
@@ -642,7 +642,7 @@ section.bg-dark-3 {
 	}
 	.tags {
 		padding-top: 0;
-		margin-bottom:var(--ds-space-2xl);
+		margin-bottom: var(--ds-space-xl);
 	}
 	.impact, .overview {
 		font-size: var(--ds-typography-scale-body-size);
@@ -1142,11 +1142,14 @@ section.bg-dark-3 {
 		color: var(--ds-color-tag-redacted-text);
 		border: var(--ds-border-width-sm) solid var(--ds-color-tag-redacted-border);
 	}
+	// Solid black text: 65% black was 3.66:1 on magenta and 4.40:1 on purple
 	&.ai {
 		@include tagColor(var(--ds-color-tag-ai));
+		color: var(--ds-p-color-neutral-1000);
 	}
 	&.fd {
 		@include tagColor(var(--ds-color-tag-dev));
+		color: var(--ds-p-color-neutral-1000);
 	}
 }
 
@@ -1235,7 +1238,7 @@ blockquote {
 		text-align: center; // stacked under the chart on mobile
 		align-items: center;
 
-		h6 {
+		.graph-key__title {
 			@include ds-text-scale-label-overline;
 			font-weight: 700;
 			margin: 0;
@@ -1584,23 +1587,35 @@ blockquote {
 	@media (min-width: $breakForTablet) {
 		grid-template-columns: repeat(2, 1fr);
 	}
-	@media (min-width: $breakForDesktop) {
-		grid-template-columns: repeat(3, 1fr);
-	}
-
+	// Every card looks alike: an icon tile on the left (centered against the text), the CTA on the right.
+	// The CTA wording is quoted from the product, so cards carry no added titles.
 	li {
 		margin: 0;
 		padding: var(--ds-space-md);
 		list-style: none;
-		// Cards in a row share a height; text sits in the vertical middle of each.
 		display: flex;
 		align-items: center;
-		background: var(--ds-color-surface-list-card);
-		border: var(--ds-border-width-lg) dashed var(--ds-color-border-card-outline);
+		gap: var(--ds-space-md);
+		background: var(--ds-color-surface-raised);
+		border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
 		border-radius: var(--ds-radius-md);
+		box-shadow: var(--ds-elevation-level-1);
+		color: var(--ds-color-text-emphasis-high);
 		font-size: var(--ds-typography-scale-body-size);
-		line-height: var(--ds-typography-scale-body-small-line-height);
+		line-height: var(--ds-typography-scale-body-line-height);
 	}
+}
+.bubble-list__icon {
+	flex: none;
+	width: var(--ds-size-icon-tile);
+	height: var(--ds-size-icon-tile);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--ds-color-surface-icon-tile);
+	color: var(--ds-color-icon-tile);
+	border-radius: var(--ds-radius-sm);
+	font-size: var(--ds-size-icon-tile-glyph);
 }
 
 // Impact cards (case studies): each result in its own container.
@@ -1654,13 +1669,10 @@ blockquote {
 .impact-trio {
 	--impact-stat-kept: var(--ds-color-data-kept);
 	--impact-stat-retired: var(--ds-color-data-retired);
+	// No outer card and no boxes per item (plain text isn't boxed): rows are split by hairlines,
+	// columns by the arrows and the gap.
 	max-width: none;
 	margin: var(--ds-space-prose-block-mobile) 0;
-	padding: var(--ds-space-lg);
-	background: var(--ds-color-surface-raised);
-	border: 1px solid var(--ds-color-border-hairline);
-	border-radius: var(--ds-radius-md);
-	box-shadow: var(--ds-elevation-level-1);
 
 	p {
 		margin: 0;
@@ -1673,7 +1685,7 @@ blockquote {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: var(--ds-space-xs);
+	gap: var(--ds-space-md);
 
 	& + & {
 		margin-top: var(--ds-space-lg);
@@ -1697,22 +1709,19 @@ blockquote {
 	color: var(--ds-color-text-emphasis-high);
 }
 .impact-trio__box {
-	padding: var(--ds-space-sm) var(--ds-space-md);
 	font-size: var(--ds-typography-scale-body-size);
 	line-height: var(--ds-typography-scale-body-line-height);
-	border-radius: var(--ds-radius-md);
 }
 .impact-trio__box--before {
 	color: var(--ds-color-text-emphasis-low);
-	border: 1.5px dashed var(--impact-stat-retired);
 }
-.impact-trio__box--did {
-	border: 1.5px solid var(--ds-color-border-sunken);
-	background: var(--ds-color-surface-sunken);
+// The arrows carry the colors the old boxes used: retired orange leaving Before, kept teal
+// leading into After. Headlines stay black.
+.impact-trio__box--before + .impact-trio__arrow {
+	color: var(--impact-stat-retired);
 }
-.impact-trio__box--after {
-	border: 3px solid var(--impact-stat-kept);
-	background: color-mix(in srgb, var(--impact-stat-kept) 10%, var(--ds-color-surface-raised));
+.impact-trio__box--did + .impact-trio__arrow {
+	color: var(--impact-stat-kept);
 }
 .impact-trio__tag {
 	display: block;
@@ -1733,11 +1742,14 @@ blockquote {
 	.impact-trio__row {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
-		column-gap: var(--ds-space-xs);
+		column-gap: var(--ds-space-md);
 		align-items: stretch;
 	}
 	.impact-trio__head {
+		// Same hairline as between rows, so the labels read as column headers.
 		padding-bottom: var(--ds-space-md);
+		margin-bottom: var(--ds-space-lg);
+		border-bottom: 1px solid var(--ds-color-border-hairline);
 		font-size: var(--ds-typography-scale-body-small-size);
 		line-height: var(--ds-typography-scale-body-small-line-height);
 		font-weight: 600;
@@ -1766,16 +1778,12 @@ blockquote {
 	// reddish orange = retired. Both clear 3:1 against the white card.
 	--impact-stat-kept: var(--ds-color-data-kept);
 	--impact-stat-retired: var(--ds-color-data-retired);
+	// No outer card, like the Before/After grid: the two stats are split by a hairline.
 	max-width: none;
 	margin: var(--ds-space-prose-block-mobile) 0;
-	padding: var(--ds-space-lg);
 	display: flex;
 	flex-direction: column;
 	gap: var(--ds-space-lg);
-	background: var(--ds-color-surface-raised);
-	border: 1px solid var(--ds-color-border-hairline);
-	border-radius: var(--ds-radius-md);
-	box-shadow: var(--ds-elevation-level-1);
 
 	@media (min-width: $breakForDesktop) {
 		margin: var(--ds-space-prose-block) 0;
@@ -1798,6 +1806,9 @@ blockquote {
 		height: 1px;
 		background: var(--ds-color-border-hairline);
 	}
+	// Mobile: title, number and squares each on their own line, so a short title ("Components")
+	// doesn't pull its number up beside it and both stats stack the same way.
+	.impact-stat__title,
 	.impact-stat__row {
 		flex-basis: 100%;
 	}
@@ -1831,6 +1842,7 @@ blockquote {
 .impact-stat__pct {
 	font-size: var(--ds-typography-scale-h4-size);
 	font-weight: 700;
+	letter-spacing: var(--ds-typography-component-stat-tracking);
 }
 .impact-stat__fewer {
 	// Same type as the label under the squares (.impact-stat__tag).
@@ -1863,8 +1875,9 @@ blockquote {
 		background: var(--impact-stat-kept);
 		border: 1.5px solid var(--impact-stat-kept);
 	}
+	// Solid outline: a dashed one reads as an empty drop zone.
 	&.is-retired {
-		border: 1.5px dashed var(--impact-stat-retired);
+		border: 1.5px solid var(--impact-stat-retired);
 	}
 }
 
@@ -1888,6 +1901,11 @@ blockquote {
 }
 .problem-groups__label + .problem-table {
 	margin-top: var(--ds-space-xs);
+}
+// Stats after the Before/After grid: more space than between the grid's rows, so they read
+// as their own group now that neither has a card.
+.impact-trio + .impact-stats {
+	margin-top: var(--ds-space-4xl);
 }
 .impact-trio + .problem-groups__label {
 	margin-top: var(--ds-space-2xl);
@@ -2008,40 +2026,6 @@ blockquote {
 	}
 }
 
-.user-list {
-	margin: 0;
-	padding: 0;
-	display: flex;
-	flex-flow: row wrap;
-
-	li {
-		width: 100%;
-		margin: 0 var(--ds-space-md) var(--ds-space-md) 0;
-		padding: var(--ds-space-md);
-		display: flex;
-		justify-content: flex-start;
-		align-items: center;
-		list-style: none;
-		background: var(--ds-color-surface-list-card);
-		border: var(--ds-border-width-lg) dashed var(--ds-color-border-card-outline);
-		border-radius: 16px;
-		font-size: var(--ds-typography-scale-body-size);
-		line-height: var(--ds-typography-scale-body-small-line-height);
-
-		&:before {
-			width: 24px;
-			height: 24px;
-			display: inline-block;
-			margin-right: var(--ds-space-xs);
-			content: ' ';
-			background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8yMDAxXzY5KSI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNOSAxMS43NUM4LjY2ODQ4IDExLjc1IDguMzUwNTQgMTEuODgxNyA4LjExNjEyIDEyLjExNjFDNy44ODE3IDEyLjM1MDUgNy43NSAxMi42Njg1IDcuNzUgMTNDNy43NSAxMy4zMzE1IDcuODgxNyAxMy42NDk1IDguMTE2MTIgMTMuODgzOUM4LjM1MDU0IDE0LjExODMgOC42Njg0OCAxNC4yNSA5IDE0LjI1QzkuMTY0MTUgMTQuMjUgOS4zMjY3IDE0LjIxNzcgOS40NzgzNSAxNC4xNTQ4QzkuNjMwMDEgMTQuMDkyIDkuNzY3ODEgMTQgOS44ODM4OCAxMy44ODM5QzkuOTk5OTYgMTMuNzY3OCAxMC4wOTIgMTMuNjMgMTAuMTU0OCAxMy40Nzg0QzEwLjIxNzcgMTMuMzI2NyAxMC4yNSAxMy4xNjQyIDEwLjI1IDEzQzEwLjI1IDEyLjgzNTggMTAuMjE3NyAxMi42NzMzIDEwLjE1NDggMTIuNTIxNkMxMC4wOTIgMTIuMzcgOS45OTk5NiAxMi4yMzIyIDkuODgzODggMTIuMTE2MUM5Ljc2NzgxIDEyIDkuNjMwMDEgMTEuOTA4IDkuNDc4MzUgMTEuODQ1MkM5LjMyNjcgMTEuNzgyMyA5LjE2NDE1IDExLjc1IDkgMTEuNzVaTTE1IDExLjc1QzE0LjY2ODUgMTEuNzUgMTQuMzUwNSAxMS44ODE3IDE0LjExNjEgMTIuMTE2MUMxMy44ODE3IDEyLjM1MDUgMTMuNzUgMTIuNjY4NSAxMy43NSAxM0MxMy43NSAxMy4zMzE1IDEzLjg4MTcgMTMuNjQ5NSAxNC4xMTYxIDEzLjg4MzlDMTQuMzUwNSAxNC4xMTgzIDE0LjY2ODUgMTQuMjUgMTUgMTQuMjVDMTUuMzMxNSAxNC4yNSAxNS42NDk1IDE0LjExODMgMTUuODgzOSAxMy44ODM5QzE2LjExODMgMTMuNjQ5NSAxNi4yNSAxMy4zMzE1IDE2LjI1IDEzQzE2LjI1IDEyLjY2ODUgMTYuMTE4MyAxMi4zNTA1IDE1Ljg4MzkgMTIuMTE2MUMxNS42NDk1IDExLjg4MTcgMTUuMzMxNSAxMS43NSAxNSAxMS43NVpNMTIgMkMxMC42ODY4IDIgOS4zODY0MiAyLjI1ODY2IDguMTczMTcgMi43NjEyQzYuOTU5OTEgMy4yNjM3NSA1Ljg1NzUyIDQuMDAwMzUgNC45Mjg5MyA0LjkyODkzQzMuMDUzNTcgNi44MDQzIDIgOS4zNDc4NCAyIDEyQzIgMTQuNjUyMiAzLjA1MzU3IDE3LjE5NTcgNC45Mjg5MyAxOS4wNzExQzUuODU3NTIgMTkuOTk5NyA2Ljk1OTkxIDIwLjczNjIgOC4xNzMxNyAyMS4yMzg4QzkuMzg2NDIgMjEuNzQxMyAxMC42ODY4IDIyIDEyIDIyQzE0LjY1MjIgMjIgMTcuMTk1NyAyMC45NDY0IDE5LjA3MTEgMTkuMDcxMUMyMC45NDY0IDE3LjE5NTcgMjIgMTQuNjUyMiAyMiAxMkMyMiAxMC42ODY4IDIxLjc0MTMgOS4zODY0MiAyMS4yMzg4IDguMTczMTdDMjAuNzM2MiA2Ljk1OTkxIDE5Ljk5OTcgNS44NTc1MiAxOS4wNzExIDQuOTI4OTNDMTguMTQyNSA0LjAwMDM1IDE3LjA0MDEgMy4yNjM3NSAxNS44MjY4IDIuNzYxMkMxNC42MTM2IDIuMjU4NjYgMTMuMzEzMiAyIDEyIDJaTTEyIDIwQzkuODc4MjcgMjAgNy44NDM0NCAxOS4xNTcxIDYuMzQzMTUgMTcuNjU2OUM0Ljg0Mjg1IDE2LjE1NjYgNCAxNC4xMjE3IDQgMTJDMy45NyAxMS43MSAzLjk3IDExLjQzIDQgMTEuMTRDNi4zOCAxMC4xIDguMjcgOC4xNyA5LjI2IDUuNzdDMTEuMTMgOC40MiAxNC4xNyAxMCAxNy40MiAxMEMxOC4xOCAxMCAxOC45MyA5LjkxIDE5LjY3IDkuNzRDMjAuOTIgMTQgMTguNSAxOC40MyAxNC4yNiAxOS42N0MxMy41IDE5Ljg5IDEyLjc2IDIwIDEyIDIwWk0wIDJDMCAxLjQ2OTU3IDAuMjEwNzE0IDAuOTYwODU5IDAuNTg1Nzg2IDAuNTg1Nzg2QzAuOTYwODU5IDAuMjEwNzE0IDEuNDY5NTcgMCAyIDBMNiAwVjJIMlY2SDBWMlpNMjQgMjJDMjQgMjIuNTMwNCAyMy43ODkzIDIzLjAzOTEgMjMuNDE0MiAyMy40MTQyQzIzLjAzOTEgMjMuNzg5MyAyMi41MzA0IDI0IDIyIDI0SDE4VjIySDIyVjE4SDI0VjIyWk0yIDI0QzEuNDY5NTcgMjQgMC45NjA4NTkgMjMuNzg5MyAwLjU4NTc4NiAyMy40MTQyQzAuMjEwNzE0IDIzLjAzOTEgMCAyMi41MzA0IDAgMjJWMThIMlYyMkg2VjI0SDJaTTIyIDBDMjIuNTMwNCAwIDIzLjAzOTEgMC4yMTA3MTQgMjMuNDE0MiAwLjU4NTc4NkMyMy43ODkzIDAuOTYwODU5IDI0IDEuNDY5NTcgMjQgMlY2SDIyVjJIMThWMEgyMloiIGZpbGw9IiMwMDAwMDA4MCIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRlZnM+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Y2xpcFBhdGggaWQ9ImNsaXAwXzIwMDFfNjkiPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJ3aGl0ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9jbGlwUGF0aD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGVmcz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc3ZnPg==');
-		}
-
-		@media (min-width: $breakForTablet) {
-			max-width: calc(50% - $gridUnit*2);
-		}
-	}
-}
 
 .figma-prototype {
 	width: auto;
@@ -2097,36 +2081,68 @@ blockquote {
 // that has quantifiable outcomes (savings, timeline, etc.)
 // Markup: .stat-row > .stat-cell > .stat-n + .stat-l
 .stat-row {
-	display: flex;
-	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
-	border-radius: var(--ds-radius-xs);
-	overflow: hidden;
+	// Each stat is its own box, spaced apart. Mobile: one per row. Tablet: two per row (three
+	// across squeezes labels to 4 lines). Desktop: three across, and a fourth stat spans the full
+	// width below them (3 + 1 reads better than 4 across).
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--ds-space-md);
 	margin: var(--ds-space-md) 0 var(--ds-space-lg);
 
-	@media (max-width: $breakForTablet) {
-		flex-wrap: wrap;
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (min-width: $breakForDesktop) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		// The full-width stat: number left, label right, the pair centered.
+		.stat-cell:nth-child(4):last-child {
+			grid-column: 1 / -1;
+			flex-direction: row;
+			align-items: center;
+			justify-content: center;
+			gap: var(--ds-space-md);
+			text-align: left;
+		}
 	}
 }
 
 .stat-cell {
-	flex: 1;
-	padding: var(--ds-space-md) var(--ds-space-md);
-	border-right: 1px solid var(--ds-color-border-hairline);
+	// Centered per the user's request (overrides design rule Interface 6 for labels that run to 3 lines).
+	text-align: center;
+	// Boxes in a row share a height; each stat sits in the vertical middle of its box.
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: var(--ds-space-md);
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
 	background: var(--ds-color-surface-raised);
-
-	&:last-child { border-right: none; }
-
-	@media (max-width: $breakForTablet) {
-		min-width: 48%;
-	}
 }
 
 .stat-n {
+	// Each stat has its own box, so the number can fill it: 33px, tight tracking.
 	font-size: var(--ds-typography-component-stat-size);
 	font-weight: var(--ds-typography-weight-bold);
+	letter-spacing: var(--ds-typography-component-stat-tracking);
 	color: var(--ds-color-text-emphasis-high);
-	line-height: var(--ds-typography-component-stat-line-height);
-	margin-bottom: var(--ds-space-2xs);
+	line-height: 1.1;
+	// No margin: line heights alone leave a small gap, so the label reads as part of its number.
+	margin-bottom: 0;
+}
+
+// The arrow glyph sits low in this font: lift it to the middle of the digits beside it.
+.stat-n__sym--arrow {
+	position: relative;
+	top: -0.1em;
+}
+
+// A long word stat ("Unsolicited"): only one size step above its label, so it doesn't overpower
+// the short stats. Big numbers are for short stats only.
+.stat-n--word {
+	font-size: var(--ds-typography-scale-lead-size);
+	letter-spacing: normal;
 }
 
 .stat-l {
@@ -2201,6 +2217,8 @@ blockquote {
 		.comp-head .comp-cell:first-child { display: none; } // each stage labels its own row
 	}
 	.comp-row .comp-cell:first-child { color: var(--ds-color-text-emphasis-high); font-weight: var(--ds-typography-weight-medium); }
+	// The blue accent is for actions only: the highlighted column keeps its tint, its label stays neutral.
+	.comp-head .comp-cell.hl { color: var(--ds-color-text-emphasis-high); }
 }
 
 .comp-head .comp-cell {
@@ -2284,3 +2302,53 @@ blockquote {
 	border-radius: 0 0 8px 8px;
 	margin: 0 var(--ds-space-xs);
 }
+
+// ── Homepage only (.wrapper.home in index.pug) ──────────────────
+.wrapper.home {
+	// Mobile hero card top padding 48 -> 32 (spacing scale)
+	--ds-space-hero-card-top-mobile: var(--ds-p-space-32);
+
+	// Section content padding on desktop 40 -> 32 (spacing scale); the hero card keeps its own
+	section > .content {
+		@media (min-width: $breakForDesktop) {
+			padding: var(--ds-space-xl);
+		}
+	}
+
+	.industries-heading {
+		color: var(--ds-color-text-section-overline);
+	}
+}
+
+// ── Case study pages (every .wrapper except the homepage's .wrapper.home) ──
+.wrapper:not(.home) {
+	// Prose and section spacing 40 -> 32 (spacing scale); bubble padding and margins are separate tokens
+	--ds-space-2xl: var(--ds-p-space-32);
+	--ds-space-prose-block: var(--ds-p-space-32);
+	// Comparison table cells 12 -> 16 side padding
+	--ds-space-cell-x: var(--ds-p-space-16);
+
+	// Multi-line captions get body line height (was 1.2)
+	small.caption {
+		line-height: 1.5;
+	}
+
+	// Stat labels are sentences: sentence case, not all caps
+	.stat-l {
+		text-transform: none;
+		letter-spacing: normal;
+		font-size: var(--ds-typography-scale-body-size);
+		line-height: var(--ds-typography-scale-body-line-height);
+	}
+}
+
+// Icon link next to a page title (PixelMania's Instagram): 44x44 tap target around the 32px icon
+.overline__icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	vertical-align: middle;
+}
+
