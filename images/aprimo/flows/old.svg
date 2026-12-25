@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 152" width="680" height="152" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="72" rx="6" fill="#fff"/>
+<text x="14" y="41.0" font-size="14" fill="#55545a">Results page</text>
+<rect x="0" y="80" width="680" height="72" rx="6" fill="#efeeeb"/>
+<text x="14" y="121.0" font-size="14" fill="#55545a">Detail page</text>
+<polyline points="132,46 204,46 276,106 348,46 420,106 492,46 564,106 636,46" fill="none" stroke="#B3261E" stroke-width="3"/>
+<text x="132" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Search</text><circle cx="132" cy="46" r="14" fill="#121212"/><text x="132" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="204" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Results</text><circle cx="204" cy="46" r="14" fill="#121212"/><text x="204" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="276" y="137" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Item 1</text><circle cx="276" cy="106" r="14" fill="#121212"/><text x="276" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="348" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Back</text><circle cx="348" cy="46" r="14" fill="#121212"/><text x="348" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="420" y="137" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Item 2</text><circle cx="420" cy="106" r="14" fill="#121212"/><text x="420" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="492" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Back</text><circle cx="492" cy="46" r="14" fill="#121212"/><text x="492" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="564" y="137" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Item 3</text><circle cx="564" cy="106" r="14" fill="#121212"/><text x="564" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<text x="636" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Back</text><circle cx="636" cy="46" r="14" fill="#121212"/><text x="636" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+</svg>

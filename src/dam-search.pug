@@ -18,14 +18,360 @@ body
                         img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' alt="The redesigned DAM search: results as cards with filters on the left, and a large preview and metadata in a side panel for the selected item." style='width: 100%; aspect-ratio: 1680 / 1010; object-fit: cover; object-position: top;')
 
 
-                    h3 Impact summary
-                    ul
-                        li Eliminated a decades-long dev backlog by identifying — through Pendo analytics — the exact friction keeping users on a legacy product. Got customers off the old system without losing a single one.
-                        li Halved tech debt and significantly reduced support ticket volume by introducing reusable information architecture across the platform.
-                        li Reduced the steps to find and download content, cutting bounce-back to the legacy app within 90 days of launch.
-                        li Brought development teams into design conversations earlier using OOUX object mapping, reducing rework and surfacing edge cases before they became expensive problems.
+                    h3 Overview
+                    p Aprimo’s digital asset management (DAM) app is where companies store, organize, search and download their content. There were two of them: a new one, and a decades-old one that couldn’t be retired because customers kept going back to it.
+                    p I used Pendo analytics to find out what was pulling people back, got the system-level causes fixed, then redesigned search so people could browse large previews without leaving their results. Customers moved over and the legacy app was shut down.
 
-            section.bg-dark-2(data-title="Context")
+                    ul
+                        li #[strong Role:] UX, UI and user research. I worked primarily on the old and new DAM apps.
+                        li #[strong Team:] Three UX designers shared the gap research across the platform. The other two looked into the Marketing Ops application.
+                        li #[strong Timeline:] 3 to 6 months from the first research to launch, then 90 days of tracking.
+                        li #[strong Constraints:] Two systems to support, and no tracking on what people did inside a content item.
+
+                    h3 Impact
+                    ul
+                        li Retired the legacy app without losing a single customer, a goal we were originally told was blocked.
+                        li Cut tech debt in half, tracked in the dev backlog. With one DAM app to maintain instead of two, developers got to build new features.
+                        li Previewing three items takes 5 steps instead of 8, with no screen changes instead of 6.
+                        li Users stopped bouncing back to the old app to browse. Pendo showed the shift over a rolling 90 days.
+                        li Support ticket counts for browsing content dropped.
+                        li The information architecture was reused across the platform, saving design and dev time on later features.
+
+            section.bg-dark-3(data-title="Problem")
+                .content
+                    h3 Problem
+                    h6 Who had the problem?
+                    p Marketers, content creators, librarians and admins at companies using Aprimo.
+
+                    h6 What problem was I trying to solve?
+                    p Aprimo couldn’t retire their legacy DAM app because users weren’t switching over to the new one. Developers were maintaining decades-old flows instead of building competitive features, and customer support had to know both products.
+
+                    h6 Where & when
+                    p On the search results page of the DAM web app, any time someone needs to find the right piece of content, check that it’s the right one, and download it.
+
+                    h6 Project goals
+                    ul
+                        li Stop supporting 2 systems!
+                        li Speed up design decisions and prototyping
+                        li Allow development teams to work on new competitive features vs supporting decades old flows
+                        li Reduce load and training for customer support by supporting fewer products
+                        li Get a threshold number of users off the legacy app.
+
+            section.bg-white(data-title="What we got wrong")
+                .content
+                    h3 What we got wrong
+                    h6 Initial assumption
+                    p The story I inherited was that the new app had feature parity. It looked more modern and did everything the old one did, so users should just switch. They weren’t switching. So what got missed?
+                    h4 Problem 1: Why aren’t users switching over?
+                    p I traced paths in Pendo and found three things still sending traffic to the legacy app.
+                    p
+                        img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' alt="Pendo path analysis showing the pages users came from before landing on the legacy edit page, such as the task inbox, asset lists and the new content item view." width='1840' height='1200' style='width: 100%;')
+                    small.caption Pendo paths into the legacy Assets | Record | Edit page (8,787 views)
+
+                    h6 System – form redirects
+                    p Forms were dropping people on legacy pages after they hit submit.
+
+                    h6 System – API config
+                    p Customers’ custom software was still calling legacy parts of the system.
+
+                    h6 Human – actual usage
+                    p Most of the jumps made by real users happened around content items, which are used by:
+                    ul.bubble-list
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-bullhorn
+                            | Marketers
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-pen-nib
+                            | Content creators
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-book
+                            | Librarians
+                        li
+                            span.bubble-list__icon(aria-hidden='true')
+                                i.fa-solid.fa-user-gear
+                            | Admin
+                    h4 Problem 2: What are users doing with the content item?
+                    p This one stalled us for a bit. Actions on a content item don’t always land on their own trackable page, so I could see people going to the old system but not what they were doing there. We needed to add tracking before I could answer that, but we could solve part of the problem in the meantime.
+
+            section.bg-dark-3
+                .content
+                    h3 What the tracking showed
+                    p
+                        img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' alt="Pendo table of the most-clicked features, with opening the preview dialog circled at the top, well ahead of downloads, saves and fullscreen view." width='3686' height='1764' style='width: 100%;')
+                    small.caption Pendo feature clicks for one user segment, last 180 days: 63,984 for opening the preview, 37,759 for downloads
+
+                    h6 Insight
+                    p Once the tracking was in, the answer was pretty clear. People were searching for and downloading content, then bouncing back to the legacy app to browse catalogs with larger previews. In the user segment I pulled, opening the preview was the most-clicked action.
+                    p On paper the features matched. The way people actually browsed didn’t.
+
+            section.bg-dark-2(data-title="Key decisions")
+                .content
+                    h3 Decision 1 · Fix the system problems first
+                    p Two of the three causes weren’t choices at all. The system was sending people backwards, and I didn’t want to design around a misconfiguration. I flagged both as high impact and low effort: redirect the forms, and reach out directly to the clients with the most API traffic. Both could ship while the tracking was being added, which bought time to diagnose the real behavior problem properly.
+
+                    figure.graph-priority.graph-priority--side
+                        .graph-chart
+                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
+                            .point(class='approved', style='top: 17.83%; left: 18%;')
+                                i.fa-solid.fa-thumbs-up
+                                | A
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                            .point(class='rejected', style='top: 11.89%; left: 27%;')
+                                i.fa-solid.fa-thumbs-up
+                                | B
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                        figcaption.graph-key
+                            p.graph-key__title Decision 1 prioritization
+                            small A. Fix Form Redirects
+                            small B. Fix API Configurations
+
+                    h6 How we knew it worked
+                    p These had simple pass or fail signals, and both passed. The old API stopped receiving requests, and visits to the legacy pages those forms pointed to went down.
+
+            section.bg-light-1
+                .content
+                    h3 Decision 2 · Preview beside the results
+                    p In the legacy app, seeing large previews meant going back and forth between the results and each item. People put up with that because the preview was worth it. I wanted to keep the large preview and get rid of the back and forth, so I prototyped two directions.
+                    h6 Same task, three flows
+                    p Look at large previews of three items and end up at the results. Every change of row is a change of screen.
+                    .split-figure.split-figure--options
+                        .split-figure__group.is-worst
+                            p.split-figure__title Old flow
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/old.svg?v=3' width='680' height='152' alt="Old flow: 8 steps, 6 screen changes" loading='lazy')
+                                ol.cc-flow__steps
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Search
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span See results
+                                    li
+                                        span.cc-flow__lane Detail page
+                                        span Open item 1
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Back to results
+                                    li
+                                        span.cc-flow__lane Detail page
+                                        span Open item 2
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Back to results
+                                    li
+                                        span.cc-flow__lane Detail page
+                                        span Open item 3
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Back to results
+                                .cc-flow__stat
+                                    p.cc-flow__n 6
+                                    p.cc-flow__label Screen changes
+                                    p.cc-flow__note Every new preview means going back to the results first.
+                        .split-figure__group.is-picked
+                            p.split-figure__title Prototype A · Side panel (picked)
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/prototype-a.svg?v=3' width='680' height='152' alt="Prototype A · Side panel (picked): 5 steps, 0 screen changes" loading='lazy')
+                                ol.cc-flow__steps
+                                    li
+                                        span.cc-flow__lane Results and side panel
+                                        span Search
+                                    li
+                                        span.cc-flow__lane Results and side panel
+                                        span See results
+                                    li
+                                        span.cc-flow__lane Results and side panel
+                                        span Click card 1
+                                    li
+                                        span.cc-flow__lane Results and side panel
+                                        span Arrow to item 2
+                                    li
+                                        span.cc-flow__lane Results and side panel
+                                        span Arrow to item 3
+                                .cc-flow__stat
+                                    p.cc-flow__n 0
+                                    p.cc-flow__label Screen changes
+                                    p.cc-flow__note Results and preview share one screen.
+                        .split-figure__group
+                            p.split-figure__title Prototype B · Straight to fullscreen
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/prototype-b.svg?v=2' width='680' height='152' alt="Prototype B · Straight to fullscreen: 6 steps, 2 screen changes" loading='lazy')
+                                ol.cc-flow__steps
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Search
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span See results
+                                    li
+                                        span.cc-flow__lane Fullscreen
+                                        span Click card 1
+                                    li
+                                        span.cc-flow__lane Fullscreen
+                                        span Arrow to item 2
+                                    li
+                                        span.cc-flow__lane Fullscreen
+                                        span Arrow to item 3
+                                    li
+                                        span.cc-flow__lane Results page
+                                        span Close to get back to results
+                                .cc-flow__stat
+                                    p.cc-flow__n 2
+                                    p.cc-flow__label Screen changes
+                                    p.cc-flow__note Quick between previews, but the results are hidden until you close.
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Prototype A: Side panel (picked)
+                    p Click a result and a large preview opens in a side panel beside the results.
+                    .split-figure
+                        .full-img
+                            a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=244%3A449294&node-id=244-454527&p=f&viewport=-2501%2C1412%2C0.13&t=2a4RKsuINpcVgrlB-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=244%3A454527&show-proto-sidebar=1', target='_blank')
+                                //- results grid + side panel only (the hero shows the full screen)
+                                span.badged-img
+                                    img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel-grid.jpg' alt="Prototype A: search results as cards, with the selected card outlined and its large preview and metadata in a side panel with previous and next arrows." width='1344' height='860' style='width: 100%;')
+                                    span.cc-badge(aria-hidden='true' style='left: 52.9%; top: 5.8%;') 1
+                                    span.cc-badge(aria-hidden='true' style='left: 77%; top: 18%;') 2
+                                    span.cc-badge(aria-hidden='true' style='left: 94.3%; top: 7.4%;') 3
+                                    span.cc-badge(aria-hidden='true' style='left: 78.9%; top: 61.5%;') 4
+                                .figma-prototype View Figma Prototype
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden='true') 1
+                                span.cc-legend__title Selected card
+                                span.cc-legend__text Stays highlighted, so you keep your place in the results.
+                            li
+                                span.cc-badge(aria-hidden='true') 2
+                                span.cc-legend__title Large preview
+                                span.cc-legend__text Opens beside the results, with full screen still available.
+                            li
+                                span.cc-badge(aria-hidden='true') 3
+                                span.cc-legend__title Previous and next
+                                span.cc-legend__text Buttons or arrow keys move through the results.
+                            li
+                                span.cc-badge(aria-hidden='true') 4
+                                span.cc-legend__title Metadata
+                                span.cc-legend__text Sits right under the preview.
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Prototype B: Straight to fullscreen
+                    p Click a result and the preview fills the screen, with a close button to get back to the results.
+                    .split-figure
+                        .full-img
+                            a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=105%3A16135&node-id=109-17192&p=f&viewport=605%2C472%2C0.28&t=6BgkgFwUCpNRBLcw-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=109%3A16147', target='_blank')
+                                //- screen only: the PNG's built-in padding and drop shadow trimmed
+                                span.badged-img
+                                    img.ui-shot(src='images/aprimo/intermediate-preview/content-item-fullscreen-trim.jpg' alt="Prototype B: a result opened fullscreen, the image filling the screen with previous and next controls to move to sibling items." width='1680' height='1050' style='width: 100%;')
+                                    span.cc-badge(aria-hidden='true' style='left: 25%; top: 62%;') 1
+                                    span.cc-badge(aria-hidden='true' style='left: 33.6%; top: 95.4%;') 2
+                                    span.cc-badge(aria-hidden='true' style='left: 66.4%; top: 95.4%;') 3
+                                .figma-prototype View Figma Prototype
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden='true') 1
+                                span.cc-legend__title Fullscreen preview
+                                span.cc-legend__text The largest preview, right away.
+                            li
+                                span.cc-badge(aria-hidden='true') 2
+                                span.cc-legend__title Previous and next
+                                span.cc-legend__text Buttons or arrow keys move between items.
+                            li
+                                span.cc-badge(aria-hidden='true') 3
+                                span.cc-legend__title Close
+                                span.cc-legend__text The way back to the results.
+                            li
+                                span.cc-badge(aria-hidden='true') 4
+                                span.cc-legend__title The friction
+                                span.cc-legend__text You lose sight of the results, including the cards before your selection.
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Tradeoffs
+                    ol.cc-timeline.cc-timeline--tradeoffs(aria-label='Prototype tradeoffs')
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Picked
+                            p.cc-timeline__title Prototype A · Side panel
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Results and preview on one screen
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Metadata in view while you browse
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Smaller preview than fullscreen
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span More work to build
+                            p.cc-timeline__result #[strong Result:] No help needed in testing.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Not picked
+                            p.cc-timeline__title Prototype B · Straight to fullscreen
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Largest preview right away
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Less work to build
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Results are hidden while you preview
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Easy to lose your place
+                            p.cc-timeline__result #[strong Result:] Confusing in testing, and people needed help to finish.
+
+            section.bg-dark-2
+                .content
+                    h3 Why we chose A
+
+                    p I tested both with brand teams from 5 major customers and 5 internal team leads. B confused people, and they needed help to finish. A made sense right away with no help at all.
+                    p What we gave up was the cheaper build. A was more work, but it had the bigger payoff, and full screen was still there for anyone who wanted it.
+                    figure.graph-priority.graph-priority--side
+                        .graph-chart
+                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
+                            .point(class='approved', style='top: 11.89%; left: 80%;')
+                                i.fa-solid.fa-thumbs-up
+                                | A
+                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
+                            .point(style='top: 71.32%; left: 25%;')
+                                i.fa-solid.fa-thumbs-down
+                                |  B
+                        figcaption.graph-key
+                            p.graph-key__title Decision 2 prioritization
+                            small A. Side panel
+                            small B. Straight to fullscreen
+
+            section.bg-light-1(data-title="Validation")
+                .content
+                    h3 Validation
+                    ul.checkmark-list
+                        li Prototype testing: Brand teams from 5 major customers and 5 internal team leads tried both. They got through A without help. B needed support.
+                        li Real usage: Over a rolling 90 days, Pendo showed people shifting to the new app and fewer bouncing back to the old one.
+                        li Behavior: People picked up arrow key browsing with no instruction.
+                        li Migration: Enough customers moved over to hit the threshold, and the legacy app was retired.
+                    p #[strong What it didn’t fix:] Content items still looked and behaved differently from app to app. That became my next project.
+
+            section.bg-light-2(data-title="What I did next")
+                .content
+                    h3 What I did next
+                    p I standardized the content item object further. Having different versions for specific applications or features made it very difficult to track down the actual problem.
+                    p
+                        a(href='aprimo-asset-object.html') See how I standardized the content item
+
+                    h6 What I took away from it
+                    p “Feature parity” is a checklist, and users don’t work from a checklist. The new app could do everything the old one did and still be worse at the one thing people did all day. I wouldn’t have found that by comparing feature lists. I had to go look at where people were going and why.
+
+            section.bg-dark-2(data-title="More Context")
                 .content
                     h3 Digital asset management (DAM) & Marketing Ops applications
                     p During my time at Aprimo I designed and built prototypes for many features and zero to one projects. To give you a sense of scale and complexity, the full video training alone for DAM and Marketing Ops took close to 6 weeks to complete so this in no way covers the full extent of any single application.
@@ -91,255 +437,6 @@ body
                                 i.fa-solid.fa-clipboard-check
                             | Audit and govern content releases
 
-
-            section.bg-white
-                .content
-                    h3 My role
-                    h6 First month at Aprimo
-                    p In my first month I was meeting with stakeholders and roadmapping features in stages for completely new products.
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' alt="Team chat where a colleague praises how quickly Chris untangled the browser extension and content selector, and the ownership he's taking." width='970' height='488' style='width: 100%;')
-
-                    h6 First 3 months – UX chapter
-                    ul
-                        li Within my first 3 months I took over running the company-wide UX chapter for our team of designers and ran the meeting for leadership in USA, UK, Germany, Netherlands and Belgium
-                        li Updated teams on future suggestions, design patterns and documentation
-                        li Recorded and managed issues affecting multiple dev teams
-                        li Sent out emails to attendees recording decisions made and to do items
-
-            section.bg-light-1(data-title="Thinking")
-                .content
-                    .design-roadmap
-                        .overview
-                            h3 Design roadmap
-                            p Working in the newspaper industry early on drilled in the importance of the 5 W’s for writing a story but it’s a great foundation for project building too. It’s really difficult to design solutions and discuss trade-offs if you don’t know the context of the why, who, where or when. It’s also hard to know if it actually worked unless you answer the how.
-                        .questions
-                            .question
-                                h6 Why
-                                ul
-                                    li Why are we building this?
-                                    li What problems are we trying to solve?
-                            .question
-                                h6 Who, where, when
-                                ul
-                                    li Who am I building this for?
-                                    li Where and when and will it be used?
-                            .question
-                                h6 What
-                                ul
-                                    li What solution are we building?
-                                    li How do we prioritize solutions?
-                            .question
-                                h6 How
-                                ul
-                                    li How can we measure impact and growth to validate the solution?
-
-            section.bg-dark-3
-                .content
-                    h3 Why
-                    h6 Content item preview (legacy conversion)
-                    p Aprimo couldn’t retire their legacy DAM app because users weren’t switching over to the new DAM app.
-
-                    h6 Project goals
-                    ul
-                        li Stop supporting 2 systems!
-                        li Speed up design decisions and prototyping
-                        li Allow development teams to work on new competitive features vs supporting decades old flows
-                        li Reduce load and training for customer support by supporting fewer products
-                        li Get a threshold number of users off the legacy app.
-
-            section.bg-white
-                .content
-                    h3 Who, where, when
-                    h6 Framing goals into solvable problems
-                    p Before I could design a better experience I really needed to know the who, where, when and why users weren’t switching over to a more modern-looking app that supposedly had feature parity. So what gives? What got missed?
-                    h4 Problem 1: Why aren’t users switching over?
-                    p Tracing paths using Pendo I found 3 segments still spending time in the legacy application.
-                    p
-                        img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' alt="Pendo path analysis showing the pages users came from before landing on the legacy edit page, such as the task inbox, asset lists and the new content item view." width='1840' height='1200' style='width: 100%;')
-                    small.caption Pendo paths into the legacy Assets | Record | Edit page (8,787 views)
-
-                    h6 System – form redirects
-                    p Forms were pointing users to legacy pages after submitting.
-
-                    h6 System – API config
-                    p API calls from custom client software were pulling from legacy areas of the system.
-
-                    h6 Human – actual usage
-                    p Most jumps from real users happened around content items which can be accessed by the following users:
-                    ul.bubble-list
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-bullhorn
-                            | Marketers
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-pen-nib
-                            | Content creators
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-book
-                            | Librarians
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-user-gear
-                            | Admin
-                    h4 Problem 2: What are users doing with the content item?
-                    p I found which users were hitting the old system but we stalled here for a bit because actions on the content item don’t necessarily go to individual trackable pages and we’d need to push missing tracking hooks to get a better look at what users were actually doing with the content item in the old system vs the new system. We could solve part of the problem now though with a few suggested solutions.
-            section.bg-dark-2(data-title="Quick Wins")
-                .content
-                    h3 What – Round 1
-                    h6 Solution prioritization
-                    p Two of the three problems were fixable immediately without any new design work at all — they were system misconfigurations. Rather than design around them, I flagged them as high-impact / low-effort fixes: redirect the forms, reach out to the high-volume API clients directly. We could ship both while the tracking hooks were being implemented, buying time to properly diagnose the real user behavior problem.
-
-                    figure.graph-priority.graph-priority--side
-                        .graph-chart
-                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
-                            .point(class='approved', style='top: 17.83%; left: 18%;')
-                                i.fa-solid.fa-thumbs-up
-                                | A
-                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
-                            .point(class='rejected', style='top: 11.89%; left: 27%;')
-                                i.fa-solid.fa-thumbs-up
-                                | B
-                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
-                        figcaption.graph-key
-                            p.graph-key__title Round 1 prioritization
-                            small A. Fix Form Redirects
-                            small B. Fix API Configurations
-
-                    h6 Validation
-                    p We’d know these worked when the old API stopped receiving requests. Visits to legacy pages targeted by forms should also be going down.
-
-            section.bg-dark-3(data-title="Solutioning")
-                .content
-                    h3 Why – Round 2
-                    p
-                        img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' alt="Pendo table of the most-clicked features, with opening the preview dialog circled at the top, well ahead of downloads, saves and fullscreen view." width='3686' height='1764' style='width: 100%;')
-                    small.caption Pendo feature clicks, last 180 days: opening the preview dialog led every other action (63,984)
-
-                    h6 Back to Problem 1
-                    p With feature tracking hooks installed in Pendo I found that user actions were focused around searching for and downloading DAM content and were bouncing back to the legacy system to browse content catalogs with larger previews.
-
-            section.bg-light-1
-                .content
-                    h3 What – Round 2
-                    h6 Prototyping
-                    p The new system changed the flow to get to a larger preview.
-                    h6 Old system flow:
-                    ol
-                        li Search query
-                        li Results page
-                        li Click on a result to go to the result detail page with large preview
-                        li Click back to the results page and on another result to view other large previews
-            section.bg-light-1.section--continued
-                .content
-                    h3 Prototype A – Intermediate Preview with full screen
-                    .full-img
-                        a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=244%3A449294&node-id=244-454527&p=f&viewport=-2501%2C1412%2C0.13&t=2a4RKsuINpcVgrlB-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=244%3A454527&show-proto-sidebar=1', target='_blank')
-                            //- results grid + side panel only (the hero shows the full screen)
-                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel-grid.jpg' alt="Prototype A: search results as cards, with the selected card outlined and its large preview and metadata in a side panel with previous and next arrows." width='1344' height='860' style='width: 100%;')
-                            .figma-prototype View Figma Prototype
-                    h6 New flow
-                    ol
-                        li Search query
-                        li Results page
-                        li (Goal) Click on a result to see a preview
-                        li Use previous and next buttons or arrow keys to move between results without leaving the large preview
-
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Identify content faster with a larger preview side window
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Allow full screen browsing
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Creates a selected card state allowing users to mark their place while browsing results
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Makes content type more visual with dynamic preview window
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  More upfront access to metadata
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Use arrow keys to quickly move between items and not lose your place
-            section.bg-light-1.section--continued
-                .content
-                    h3 Prototype B – show sibling items fullscreen after clicking on the card
-                    .full-img
-                        a(href='https://www.figma.com/proto/w6g6pVKf3yWhLILAhNE8DZ/Content-Item-%E2%80%93-Preview-Side-Panel?page-id=105%3A16135&node-id=109-17192&p=f&viewport=605%2C472%2C0.28&t=6BgkgFwUCpNRBLcw-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=109%3A16147', target='_blank')
-                            //- screen only: the PNG's built-in padding and drop shadow trimmed
-                            img.ui-shot(src='images/aprimo/intermediate-preview/content-item-fullscreen-trim.jpg' alt="Prototype B: a result opened fullscreen, the image filling the screen with previous and next controls to move to sibling items." width='1680' height='1050' style='width: 100%;')
-                            .figma-prototype View Figma Prototype
-                    h6 New flow
-                    ol
-                        li Search query
-                        li Results page
-                        li (Goal) Click on a result to see a preview fullscreen
-                        li Use previous and next buttons or arrow keys to move between results without leaving the large preview
-                        li Close button to exit fullscreen mode
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Identify content faster with a larger preview side window
-                    p
-                        i.fa-solid.fa-thumbs-up
-                        |  Use arrow keys to quickly move between items
-                    p
-                        i.fa-solid.fa-thumbs-down
-                        |  Loses context of cards appearing before the selection
-
-            section.bg-dark-2
-                .content
-                    h4 Solution prioritization
-
-                    p B was found to be confusing for a lot of stakeholders and required more support to finish the journey vs A which users understood intuitively and required no help.
-                    figure.graph-priority.graph-priority--side
-                        .graph-chart
-                            img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
-                            .point(class='approved', style='top: 11.89%; left: 80%;')
-                                i.fa-solid.fa-thumbs-up
-                                | A
-                                //<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#65DDA7" d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2l144 0c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48l-97.5 0c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3l0-38.3 0-48 0-24.9c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192l64 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32L0 224c0-17.7 14.3-32 32-32z"/></svg>
-                            .point(style='top: 71.32%; left: 25%;')
-                                i.fa-solid.fa-thumbs-down
-                                |  B
-                        figcaption.graph-key
-                            p.graph-key__title Round 2 prioritization
-                            small A. Intermediate Preview
-                            small B. Sibling Preview Window
-
-            section.bg-light-1(data-title="Results")
-                .content
-                    h3 How
-                    h6 Validation
-                    ul.checkmark-list
-                        li Over a rolling 90 days, we started seeing users shifting over to the new system.
-                        li Reduced bounce rate to legacy app
-                        li Reduced time to find and download content item
-                        li Feature clicks to expand content items to fullscreen
-
-
-            section.bg-light-2
-                .content
-                    h3 Impact
-                    h6 User
-                    ul
-                        li Found and downloaded content faster — arrow key navigation was picked up intuitively with no instruction
-                        li Stopped bouncing back to the legacy app for browsing tasks
-
-                    h6 Business
-                    ul
-                        li Hit the user migration threshold needed to retire the legacy product — the goal we were originally told was blocked
-                        li Cut tech debt by half, freeing the dev team to build new features instead of maintaining two systems
-                        li Reduced support ticket volume for content browsing issues
-                        li Established reusable IA patterns across the platform that reduced design and dev time on future features
-
-                    h6 Achieved business goals
-                    ul.checkmark-list
-                        li Speed up design decisions and prototyping
-                        li Allow development teams to work on new competitive features vs supporting decades old flows
-                        li Reduce load and training for customer support by supporting fewer products
+            include _aprimo-first-months.pug
 
 include _footer.pug

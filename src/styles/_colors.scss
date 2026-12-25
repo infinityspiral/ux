@@ -24,6 +24,7 @@ body {
   --ds-color-text-emphasis-high: var(--ds-color-text-on-inverse-emphasis-high);
   --ds-color-text-emphasis-normal: var(--ds-color-text-on-inverse-emphasis-normal);
   --ds-color-text-emphasis-low: var(--ds-color-text-on-inverse-emphasis-low);
+  --ds-color-icon-negative: var(--ds-color-icon-negative-on-inverse);
 }
 
 // Light surfaces put the light values back, in case they sit inside a dark band.
@@ -36,6 +37,7 @@ body {
   --ds-color-text-emphasis-high: var(--ds-p-color-neutral-1000);
   --ds-color-text-emphasis-normal: var(--ds-p-color-alpha-black-85);
   --ds-color-text-emphasis-low: var(--ds-p-color-alpha-black-65);
+  --ds-color-icon-negative: var(--ds-p-color-red-700);
 }
 
 //Use dark text
@@ -48,8 +50,13 @@ $color-bg-4:var(--ds-color-surface-band-4);
 $color-bg-5:var(--ds-color-surface-inverse-1);
 $color-bg-6:var(--ds-color-surface-inverse-2);
 
+// Cards on a light section: the section's own color at 95% lightness, so the hue never changes.
 .bg-white {
   background: var(--ds-color-surface-raised);
+  --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-raised) h s 95%);
+  // Gray icons on gray: teal belongs to the teal bands. Glyph on tile is 3.6:1.
+  --ds-color-surface-icon-tile: hsl(from var(--ds-color-surface-raised) h s 91%);
+  --ds-color-icon-tile: var(--ds-p-color-neutral-500);
   color: $color-text-dark;
 
   a {
@@ -61,6 +68,7 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 
 .bg-light-1 {
   background: $color-bg-1;
+  --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-1) h s 95%);
   color: $color-text-dark;
 
   a {
@@ -72,6 +80,7 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 
 .bg-light-2 {
   background: $color-bg-2;
+  --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-2) h s 95%);
   color: $color-text-dark;
 
   a {
@@ -83,6 +92,7 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 
 .bg-light-3 {
   background: $color-bg-3;
+  --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-3) h s 95%);
   color: $color-text-dark;
 
   a {
@@ -93,6 +103,7 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 
 .bg-light-4 {
   background: $color-bg-4;
+  --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-4) h s 95%);
   color: $color-text-dark;
 
   a {
@@ -124,6 +135,11 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
   h3 {
     color: var(--ds-color-heading-h3-on-inverse-2);
   }
+}
+
+// Aquent keeps orange headings: it's their brand color. Class on the page wrapper.
+.brand-aquent {
+  --ds-color-heading-on-inverse-3: var(--ds-p-color-orange-400);
 }
 
 .bg-dark-3 {

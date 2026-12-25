@@ -1596,7 +1596,7 @@ blockquote {
 		display: flex;
 		align-items: center;
 		gap: var(--ds-space-md);
-		background: var(--ds-color-surface-raised);
+		background: var(--ds-color-surface-cta-card); // set per section in _colors.scss
 		border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
 		border-radius: var(--ds-radius-md);
 		box-shadow: var(--ds-elevation-level-1);
@@ -1715,7 +1715,7 @@ blockquote {
 .impact-trio__box--before {
 	color: var(--ds-color-text-emphasis-low);
 }
-// The arrows carry the colors the old boxes used: retired orange leaving Before, kept teal
+// The arrows carry the colors the old boxes used: retired light blue leaving Before, kept teal
 // leading into After. Headlines stay black.
 .impact-trio__box--before + .impact-trio__arrow {
 	color: var(--impact-stat-retired);
@@ -1775,7 +1775,7 @@ blockquote {
 }
 .impact-stats {
 	// Local colors for the squares (no matching design tokens yet): blue-green = still in use,
-	// reddish orange = retired. Both clear 3:1 against the white card.
+	// light blue = retired. Both clear 3:1 against the white card.
 	--impact-stat-kept: var(--ds-color-data-kept);
 	--impact-stat-retired: var(--ds-color-data-retired);
 	// No outer card, like the Before/After grid: the two stats are split by a hairline.

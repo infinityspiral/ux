@@ -125,7 +125,7 @@
 	}
 }
 
-// Numbered legend that explains the orange badges in the images.
+// Numbered legend that explains the blue badges in the images.
 .cc-badge {
 	display: inline-flex;
 	align-items: center;
@@ -135,7 +135,7 @@
 	height: 1.75em;
 	border-radius: var(--ds-radius-full);
 	background: var(--cc-accent);
-	// Dark text on the coral fill: 7.6:1 (white was 2.8:1)
+	// Dark text on the light blue fill: 9.2:1
 	color: var(--ds-p-color-neutral-1000);
 	font-size: var(--ds-typography-scale-body-small-size);
 	font-weight: var(--ds-typography-weight-bold);
@@ -345,7 +345,7 @@
 	}
 }
 .cc-flow__n {
-	// Coral text, not the coral fill: 6:1 on white (the fill was 2.8:1)
+	// Dark blue text, not the light blue fill: 6.5:1 on white
 	color: var(--cc-accent-text);
 	font-size: var(--ds-typography-component-flow-number-size);
 	font-weight: var(--ds-typography-weight-bold);
@@ -354,6 +354,10 @@
 	.split-figure__group:last-of-type & {
 		color: var(--cc-good-text);
 	}
+}
+// The flow being replaced: red, 6.5:1 on white. Its chart line uses the same red.
+.split-figure .split-figure__group.is-worst .cc-flow__n {
+	color: var(--ds-color-text-red);
 }
 .cc-flow__label {
 	font-weight: var(--ds-typography-weight-semibold);
@@ -461,4 +465,38 @@
 	color: var(--ds-color-text-emphasis-normal);
 	font-size: var(--ds-typography-scale-lead-size);
 	font-style: italic;
+}
+
+// Options compared with the same flow chart: the picked option is the good one, wherever it sits.
+// .is-worst (above) marks the flow being replaced. The chart lines in the SVGs use the same colors.
+.split-figure--options {
+	.split-figure__group .cc-flow__n { color: var(--cc-accent-text); }
+	.split-figure__group.is-picked .cc-flow__n { color: var(--cc-good-text); }
+}
+
+// Numbered badges placed over an image (left/top in % on each badge), matching the cc-legend below it.
+.badged-img {
+	display: block;
+	position: relative;
+
+	+ .figma-prototype { margin-top: var(--ds-space-prose-label); }
+
+	.cc-badge {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		box-shadow: 0 0 0 2px var(--ds-color-surface-raised); // white ring, so it stands out on any photo
+
+		@media (max-width: $breakForTablet) { font-size: 10px; }
+	}
+}
+
+// Tradeoff cards: the timeline card with a thumb icon in place of the square marker.
+.cc-timeline--tradeoffs .cc-timeline__stage li {
+	display: grid;
+	grid-template-columns: var(--ds-space-md) 1fr;
+	column-gap: var(--ds-space-xs);
+	padding-left: 0;
+
+	&::before { content: none; }
+	> i { line-height: inherit; }
 }
