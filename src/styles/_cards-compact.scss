@@ -1,0 +1,126 @@
+// Compact homepage cards (layout test): screenshot on the front face, a small logo beside the
+// company name, and the overview alone on the back. To go back to the large logo cards, remove
+// .projects--compact and .content--compact-cards in index.pug.
+#project-content.content--compact-cards {
+	@media (min-width: 1280px) {
+		max-width: 1200px;
+	}
+}
+
+.projects--compact {
+	@media (min-width: 1280px) {
+		gap: var(--ds-space-xl); // 32px
+	}
+
+	.project-flip .project {
+		padding: var(--ds-space-md);
+	}
+
+	.project-flip .project .preview {
+		// Full bleed: cancels the card padding. Radius = card 24 - rim 8.
+		width: auto;
+		height: 160px;
+		margin: calc(-1 * var(--ds-space-md)) calc(-1 * var(--ds-space-md)) var(--ds-space-lg);
+		border-radius: var(--ds-radius-md) var(--ds-radius-md) 0 0;
+	}
+	.project-flip .project--back .preview {
+		display: none;
+	}
+
+	.project-flip .project .title {
+		margin-bottom: var(--ds-space-sm);
+	}
+	// Fixed row height, so titles line up whether the row holds a logo, a name or both.
+	.card-brand {
+		display: flex;
+		align-items: center;
+		gap: var(--ds-space-xs);
+		min-height: 32px;
+		margin-bottom: var(--ds-space-md);
+	}
+	// Optical nudge: puts Aquent's letters on the same baseline as "aprimo" beside it.
+	.aquent .card-logo {
+		position: relative;
+		top: 2px;
+	}
+	.project-flip .project .title .company {
+		margin-top: 0;
+	}
+	.card-logo {
+		flex: none;
+		background: center / contain no-repeat;
+	}
+	// The logos are light or full-colour art made for the brand colour, so the pale back has none.
+	.project--back .card-logo {
+		display: none;
+	}
+
+	// These logos already spell out the company name, so the text is kept for screen readers only.
+	.project-flip .project--front:is(.aprimo, .aquent, .boeing, .colorcompare, .proofing-gallery) .company {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	// A project's own icon sits beside the project name; the logo row above is for the company.
+	.card-project {
+		display: flex;
+		align-items: center;
+		gap: var(--ds-space-xs);
+	}
+	.card-project-icon {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		background: url('../images/colorcompare/colorcompare-icon.png') center / contain no-repeat;
+	}
+	.project--back .card-project-icon {
+		display: none;
+	}
+
+	.project-flip .project .tags {
+		margin-bottom: var(--ds-space-md);
+	}
+	.project-flip .project .impact {
+		@include ds-text-scale-body-small;
+		margin-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	// Each logo is sized by eye so wide wordmarks and round marks carry similar weight.
+	@mixin compact-front($variant, $shot, $position: left top) {
+		.project-flip .project.#{$variant}.project--front .preview {
+			background: url($shot) no-repeat $position;
+			background-size: cover;
+		}
+	}
+	@mixin compact-logo($variant, $logo, $width, $height) {
+		.project.#{$variant} .card-logo {
+			width: $width;
+			height: $height;
+			background-image: url($logo);
+		}
+	}
+
+	@include compact-front('aprimo', '../images/aprimo/qc-figma2.jpg');
+	@include compact-front('aprimo-asset', '../images/aprimo/ooux/fidelity-page.jpg');
+	@include compact-front('aquent', '../images/aquent/aquent-header.jpg', center);
+	@include compact-front('boeing-nb', '../images/boeing/new-business-generator-task-flow.jpg', center top);
+	@include compact-front('boeing-social', '../images/boeing/insite/miro1.png');
+	@include compact-front('johndeere', '../images/john-deere/svap/svap-header.jpg');
+	@include compact-front('pixelmania', '../images/pixelmania/infinityspiral-chris-norton-fui-vector.jpg', center);
+	@include compact-front('battlemage', '../images/battlemage/desktop.jpg');
+	@include compact-front('colorcompare', '../images/colorcompare/06-hsl-face1.jpg', center 20%);
+	@include compact-front('proofing-gallery', '../images/proofing-gallery/gallery-selections.jpg', center top);
+
+	@include compact-logo('aprimo', '../images/card-logos/aprimo.png', 66px, 28px);
+	@include compact-logo('aquent', '../images/card-logos/aquent.png', 102px, 14px);
+	@include compact-logo('boeing', '../images/card-logos/boeing.png', 72px, 32px);
+	@include compact-logo('johndeere', '../images/card-logos/john-deere.png', 35px, 32px);
+	@include compact-logo('pixelmania', '../images/card-logos/pixelmania.png', 80px, 28px);
+	@include compact-logo('colorcompare', '../images/card-logos/infinityspiral.png', 88px, 28px);
+	@include compact-logo('proofing-gallery', '../images/card-logos/infinityspiral.png', 88px, 28px);
+}

@@ -1,6 +1,6 @@
 include _header.pug
-//- Project card that flips on hover: the front is the brand-colour state, the back
-//- the screenshot state. The back repeats the content for sighted users only.
+//- Project card that flips on hover: the front has the screenshot, small logo and impact,
+//- the back the overview (layout in _cards-compact.scss). The back repeats the content for sighted users only.
 mixin flipCard(href, variant)
     a.project-flip(href=href)
         .project-flip__inner
@@ -142,7 +142,7 @@ body
                             <path d="M20.84 2.17993L16.91 2.95993L19.65 6.49993L21.62 6.09993L20.84 2.17993ZM13.97 3.53993L12 3.92993L14.75 7.45993L16.71 7.06993L13.97 3.53993ZM9.06999 4.49993L7.09999 4.90993L9.84999 8.43993L11.81 8.04993L9.06999 4.49993ZM4.15999 5.49993L3.17999 5.68993C2.66038 5.79375 2.2032 6.09953 1.90884 6.54014C1.61447 6.98074 1.50699 7.52015 1.60999 8.03993L1.99999 9.99993L6.89999 9.02993L4.15999 5.49993ZM1.99999 9.99993V19.9999C1.99999 21.1099 2.89999 21.9999 3.99999 21.9999H20C21.11 21.9999 22 21.1099 22 19.9999V9.99993H1.99999Z" fill="#74B4D0FF"/>
                             </svg><span>TV/Film<small class="feature__client">Animal Planet/TLC<br>Pro Edu<br>Hawthorne Direct</small></span>
             section.bg-light-1
-                .content#project-content
+                .content.content--compact-cards#project-content
                     h2.looks-h4#projects: span.visually-hidden Projects
                     //.sidenote
                     //    p <strong>Bridging the gap between design and engineering</strong>
@@ -150,10 +150,10 @@ body
 
                     h3.looks-h4.projects-heading Enterprise products
                     p.projects-intro Large systems with real customers, several teams and years of history to work around.
-                    .projects
+                    .projects.projects--compact
                         +flipCard('aprimo-asset-object.html', 'aprimo aprimo-asset')
                             .preview
-                            .title <span class="company">Aprimo</span> Systemwide Asset Object <span class="card-subtitle">Enterprise Web Applications</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">Aprimo</span></span> Systemwide Asset Object <span class="card-subtitle">Enterprise Web Applications</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -162,7 +162,7 @@ body
 
                         +flipCard('dam-search.html', 'aprimo')
                             .preview
-                            .title <span class="company">Aprimo</span> DAM Search Legacy Conversion <span class="card-subtitle">Enterprise Web Applications</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">Aprimo</span></span> DAM Search Legacy Conversion <span class="card-subtitle">Enterprise Web Applications</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -172,7 +172,7 @@ body
                             p.overview <strong>Overview: </strong> Customers kept going back to Aprimo's legacy DAM instead of the new one. I used Pendo analytics to find where search and download broke down, shipped the quick fixes first, then redesigned the flow to find and download content.
                         +flipCard('aquent.html', 'aquent')
                             .preview
-                            .title <span class="company">Aquent</span> Employee Recruiting Portal <span class="card-subtitle">Brand & Web Experience</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">Aquent</span></span> Employee Recruiting Portal <span class="card-subtitle">Brand & Web Experience</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -183,7 +183,7 @@ body
                             p.overview <strong>Overview: </strong> Aquent's recruiting site and vetting process had stalled for years. I led the research, content strategy, personas and journeys, art direction and front-end build to rework the candidate experience around what candidates actually cared about.
                         +flipCard('boeing-new-business-generator.html', 'boeing boeing-nb')
                             .preview
-                            .title <span class="company">Boeing</span> New Business Generator <span class="card-subtitle">Internal Sales Platform</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">Boeing</span></span> New Business Generator <span class="card-subtitle">Internal Sales Platform</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -194,7 +194,7 @@ body
                             p.overview <strong>Overview: </strong> A predictive sales tool that surfaces the right customers to sales reps at the right moment. Boeing's security rules mean I can't show the screens, so this case study walks through how I framed the problem, what we left out and how leads reach a rep.
                         +flipCard('boeing-social-media-platform.html', 'boeing boeing-social')
                             .preview
-                            .title <span class="company">Boeing</span> inSite <span class="card-subtitle">Internal Social Platform</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">Boeing</span></span> inSite <span class="card-subtitle">Internal Social Platform</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -204,7 +204,7 @@ body
                             p.overview <strong>Overview: </strong> Boeing's internal social platform, where employees find people, ask questions and share what they know. I was asked to make it work on phones, but several flows were broken on desktop too, so we fixed those and built mobile only where it was needed.
                         +flipCard('john-deere.html', 'johndeere')
                             .preview
-                            .title <span class="company">John Deere</span> Internal Applications <span class="card-subtitle">Web & Mobile Applications</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">John Deere</span></span> Internal Applications <span class="card-subtitle">Web & Mobile Applications</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -216,7 +216,7 @@ body
                         //- PixelMania is off the homepage; the page still works at pixelmania.html. To bring the card back, un-comment this block.
                             +flipCard('pixelmania.html', 'pixelmania')
                                 .preview
-                                .title <span class="company">PixelMania</span> International Creator Event <span class="card-subtitle">Photo Design & Fictional UI</span>
+                                .title <span class="card-brand"><span class="card-logo"></span><span class="company">PixelMania</span></span> International Creator Event <span class="card-subtitle">Photo Design & Fictional UI</span>
                                 .tags
                                     .tag.ui UI
                                     .tag.vis Visual
@@ -233,12 +233,12 @@ body
                         //    p.impact <strong>Impact: </strong> Helped the business turn a cyber security report into a format people might actually want to read by leveraging pop culture (The Walking Dead) and infographics.
                         //
 
-                    h3.looks-h4.projects-heading AI-assisted design process
+                    h3.looks-h4.projects-heading AI-assisted prototyping
                     p.projects-intro No Figma on these three. I prototyped in working code with Claude, so I could test real interactions from the first version.
-                    .projects
+                    .projects.projects--compact
                         +flipCard('battlemage.html', 'battlemage')
                             .preview
-                            .title <span class="company">InfinitySpiral</span> Battle Mage <span class="card-subtitle">D&amp;D Spell Finder</span>
+                            .title <span class="card-brand"><span class="company">Personal Project</span></span> Battle Mage <span class="card-subtitle">D&amp;D Spell Finder</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -248,7 +248,7 @@ body
                             p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
                         +flipCard('colorcompare.html', 'colorcompare')
                             .preview
-                            .title <span class="company">InfinitySpiral</span> Color Compare <span class="card-subtitle">Windows Software</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> <span class="card-project"><span class="card-project-icon"></span>Color Compare</span> <span class="card-subtitle">Windows Software</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI
@@ -258,7 +258,7 @@ body
                             p.overview <strong>Overview: </strong> Capture One's color readouts are RGB and sit in fixed spots, so matching skin tones across a set meant guessing. I designed and built, with Claude as a coding partner, an always-on-top Windows app that shows live HSL at markers I drop on the image.
                         +flipCard('proofing-gallery.html', 'proofing-gallery')
                             .preview
-                            .title <span class="company">InfinitySpiral</span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
                             .tags
                                 .tag.ux UX
                                 .tag.ui UI

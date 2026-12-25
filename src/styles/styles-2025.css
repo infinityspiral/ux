@@ -4097,6 +4097,162 @@ blockquote {
   vertical-align: middle;
 }
 
+@media (min-width: 1280px) {
+  #project-content.content--compact-cards {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .projects--compact {
+    gap: var(--ds-space-xl);
+  }
+}
+.projects--compact .project-flip .project {
+  padding: var(--ds-space-md);
+}
+.projects--compact .project-flip .project .preview {
+  width: auto;
+  height: 160px;
+  margin: calc(-1 * var(--ds-space-md)) calc(-1 * var(--ds-space-md)) var(--ds-space-lg);
+  border-radius: var(--ds-radius-md) var(--ds-radius-md) 0 0;
+}
+.projects--compact .project-flip .project--back .preview {
+  display: none;
+}
+.projects--compact .project-flip .project .title {
+  margin-bottom: var(--ds-space-sm);
+}
+.projects--compact .card-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  min-height: 32px;
+  margin-bottom: var(--ds-space-md);
+}
+.projects--compact .aquent .card-logo {
+  position: relative;
+  top: 2px;
+}
+.projects--compact .project-flip .project .title .company {
+  margin-top: 0;
+}
+.projects--compact .card-logo {
+  flex: none;
+  background: center/contain no-repeat;
+}
+.projects--compact .project--back .card-logo {
+  display: none;
+}
+.projects--compact .project-flip .project--front:is(.aprimo, .aquent, .boeing, .colorcompare, .proofing-gallery) .company {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.projects--compact .card-project {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+}
+.projects--compact .card-project-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: url("../images/colorcompare/colorcompare-icon.png") center/contain no-repeat;
+}
+.projects--compact .project--back .card-project-icon {
+  display: none;
+}
+.projects--compact .project-flip .project .tags {
+  margin-bottom: var(--ds-space-md);
+}
+.projects--compact .project-flip .project .impact {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-scale-body-small-size);
+  line-height: var(--ds-typography-scale-body-small-line-height);
+  font-weight: var(--ds-typography-style-regular);
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.projects--compact .project-flip .project.aprimo.project--front .preview {
+  background: url("../images/aprimo/qc-figma2.jpg") no-repeat left top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.aprimo-asset.project--front .preview {
+  background: url("../images/aprimo/ooux/fidelity-page.jpg") no-repeat left top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.aquent.project--front .preview {
+  background: url("../images/aquent/aquent-header.jpg") no-repeat center;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.boeing-nb.project--front .preview {
+  background: url("../images/boeing/new-business-generator-task-flow.jpg") no-repeat center top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.boeing-social.project--front .preview {
+  background: url("../images/boeing/insite/miro1.png") no-repeat left top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.johndeere.project--front .preview {
+  background: url("../images/john-deere/svap/svap-header.jpg") no-repeat left top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.pixelmania.project--front .preview {
+  background: url("../images/pixelmania/infinityspiral-chris-norton-fui-vector.jpg") no-repeat center;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.battlemage.project--front .preview {
+  background: url("../images/battlemage/desktop.jpg") no-repeat left top;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.colorcompare.project--front .preview {
+  background: url("../images/colorcompare/06-hsl-face1.jpg") no-repeat center 20%;
+  background-size: cover;
+}
+.projects--compact .project-flip .project.proofing-gallery.project--front .preview {
+  background: url("../images/proofing-gallery/gallery-selections.jpg") no-repeat center top;
+  background-size: cover;
+}
+.projects--compact .project.aprimo .card-logo {
+  width: 66px;
+  height: 28px;
+  background-image: url("../images/card-logos/aprimo.png");
+}
+.projects--compact .project.aquent .card-logo {
+  width: 102px;
+  height: 14px;
+  background-image: url("../images/card-logos/aquent.png");
+}
+.projects--compact .project.boeing .card-logo {
+  width: 72px;
+  height: 32px;
+  background-image: url("../images/card-logos/boeing.png");
+}
+.projects--compact .project.johndeere .card-logo {
+  width: 35px;
+  height: 32px;
+  background-image: url("../images/card-logos/john-deere.png");
+}
+.projects--compact .project.pixelmania .card-logo {
+  width: 80px;
+  height: 28px;
+  background-image: url("../images/card-logos/pixelmania.png");
+}
+.projects--compact .project.colorcompare .card-logo {
+  width: 88px;
+  height: 28px;
+  background-image: url("../images/card-logos/infinityspiral.png");
+}
+.projects--compact .project.proofing-gallery .card-logo {
+  width: 88px;
+  height: 28px;
+  background-image: url("../images/card-logos/infinityspiral.png");
+}
+
 /* ================================================================
    DS NavBar — Design System Header Navigation Component
    ================================================================
