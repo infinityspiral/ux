@@ -926,6 +926,17 @@ section.bg-dark-3 {
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
 	}
+	// Scroll-in turn (js/card-reveal.js): a card waits on its screenshot side, then turns to its
+	// front. Waiting uses the same angle as hover, so a card under the pointer just stays put.
+	@media (prefers-reduced-motion: no-preference) {
+		&.is-waiting .project-flip__inner {
+			transform: rotateY(180deg);
+			transition: none;
+		}
+		&.is-dealing .project-flip__inner {
+			transition-duration: 0.7s;
+		}
+	}
 	// No turning for people who ask for less motion: the faces cross-fade instead.
 	@media (prefers-reduced-motion: reduce) {
 		.project-flip__inner,

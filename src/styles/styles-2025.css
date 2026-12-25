@@ -2637,6 +2637,15 @@ section.bg-dark-3::before {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .project-flip.is-waiting .project-flip__inner {
+    transform: rotateY(180deg);
+    transition: none;
+  }
+  .project-flip.is-dealing .project-flip__inner {
+    transition-duration: 0.7s;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .project-flip .project-flip__inner, .project-flip:hover .project-flip__inner, .project-flip:focus-visible .project-flip__inner {
     transform: none;
