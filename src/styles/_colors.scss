@@ -132,7 +132,7 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
     color: var(--ds-color-text-emphasis-high);
     border-bottom-color: var(--ds-color-text-emphasis-high);
   }
-  h3 {
+  #{$look-h3} {
     color: var(--ds-color-heading-h3-on-inverse-2);
   }
 }
@@ -151,10 +151,10 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
     border-bottom-color: var(--ds-color-text-emphasis-high);
   }
 
-  h1,h2,h4,h5,h6 {
+  #{$look-h1},#{$look-h2},#{$look-h4},#{$look-h5},#{$look-h6} {
     color: var(--ds-color-heading-on-inverse-3);
   }
-  h3 {
+  #{$look-h3} {
     color: var(--ds-color-heading-h3-on-inverse-3);
   }
 }

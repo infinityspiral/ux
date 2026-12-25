@@ -48,7 +48,7 @@
 	margin-bottom: var(--ds-space-prose-label);
 }
 // A section heading directly above a figure sits at text distance, not block distance.
-.content > h3 + :is(.split-figure, ol.cc-timeline) {
+.content > #{$look-h3} + :is(.split-figure, ol.cc-timeline) {
 	margin-top: var(--ds-space-prose-paragraph);
 }
 .split-figure__title {
@@ -388,7 +388,7 @@
 		margin: 0;
 	}
 }
-.content > :is(h5, h6) + .persona-card {
+.content > :is(#{$look-h5}, #{$look-h6}) + .persona-card {
 	margin-top: var(--ds-space-prose-paragraph);
 }
 .content > .persona-card:has(+ small.caption) {
@@ -457,7 +457,7 @@
 // Stage question: the question a stage set out to answer, right under the stage heading as its
 // subtitle (8px below it), in the lead size so it sits between the heading and body text.
 // Replaces the closing "Stage N: …" caption, which repeated the heading and read as part of the legend.
-.content > h5:has(+ .stage-question) {
+.content > #{$look-h5}:has(+ .stage-question) {
 	margin-bottom: var(--ds-space-prose-label);
 }
 .stage-question {

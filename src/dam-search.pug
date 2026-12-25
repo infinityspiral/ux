@@ -5,7 +5,7 @@ body
             include _navigation.pug
             section.bubble(data-title="Overview")
                 .content
-                    h2.overline Aprimo
+                    h1.looks-h2.overline Aprimo
                     //a(href='https://chrome.google.com/webstore/detail/aprimo-quickconnect/lgifolfphnohppapdhljncfahjaedmea' target='_blank') Chrome Web Store - QuickConnect
                     p.overline DAM Search Legacy Conversion
                     p.overline.overline--subtitle Enterprise Web Applications
@@ -18,7 +18,7 @@ body
                         img.ui-shot(src='images/aprimo/intermediate-preview/content-item-side-panel.jpg' alt="The redesigned DAM search: results as cards with filters on the left, and a large preview and metadata in a side panel for the selected item." style='width: 100%; aspect-ratio: 1680 / 1010; object-fit: cover; object-position: top;')
 
 
-                    h3 Overview
+                    h2.looks-h3 Overview
                     p Aprimo’s digital asset management (DAM) app is where companies store, organize, search and download their content. There were two of them: a new one, and a decades-old one that couldn’t be retired because customers kept going back to it.
                     p I used Pendo analytics to find out what was pulling people back, got the system-level causes fixed, then redesigned search so people could browse large previews without leaving their results. Customers moved over and the legacy app was shut down.
 
@@ -28,7 +28,7 @@ body
                         li #[strong Timeline:] 3 to 6 months from the first research to launch, then 90 days of tracking.
                         li #[strong Constraints:] Two systems to support, and no tracking on what people did inside a content item.
 
-                    h3 Impact
+                    h2.looks-h3 Impact
                     ul
                         li Retired the legacy app without losing a single customer, a goal we were originally told was blocked.
                         li Cut tech debt in half, tracked in the dev backlog. With one DAM app to maintain instead of two, developers got to build new features.
@@ -39,17 +39,17 @@ body
 
             section.bg-dark-3(data-title="Problem")
                 .content
-                    h3 Problem
-                    h6 Who had the problem?
+                    h2.looks-h3 Problem
+                    h3.looks-h6 Who had the problem?
                     p Marketers, content creators, librarians and admins at companies using Aprimo.
 
-                    h6 What problem was I trying to solve?
+                    h3.looks-h6 What problem was I trying to solve?
                     p Aprimo couldn’t retire their legacy DAM app because users weren’t switching over to the new one. Developers were maintaining decades-old flows instead of building competitive features, and customer support had to know both products.
 
-                    h6 Where & when
+                    h3.looks-h6 Where & when
                     p On the search results page of the DAM web app, any time someone needs to find the right piece of content, check that it’s the right one, and download it.
 
-                    h6 Project goals
+                    h3.looks-h6 Project goals
                     ul
                         li Stop supporting 2 systems!
                         li Speed up design decisions and prototyping
@@ -59,22 +59,22 @@ body
 
             section.bg-white(data-title="What we got wrong")
                 .content
-                    h3 What we got wrong
-                    h6 Initial assumption
+                    h2.looks-h3 What we got wrong
+                    h3.looks-h6 Initial assumption
                     p The story I inherited was that the new app had feature parity. It looked more modern and did everything the old one did, so users should just switch. They weren’t switching. So what got missed?
-                    h4 Problem 1: Why aren’t users switching over?
+                    h3.looks-h4 Problem 1: Why aren’t users switching over?
                     p I traced paths in Pendo and found three things still sending traffic to the legacy app.
                     p
                         img.ui-shot(src='images/aprimo/content-item-pendo01.jpg' alt="Pendo path analysis showing the pages users came from before landing on the legacy edit page, such as the task inbox, asset lists and the new content item view." width='1840' height='1200' style='width: 100%;')
                     small.caption Pendo paths into the legacy Assets | Record | Edit page (8,787 views)
 
-                    h6 System – form redirects
+                    h4.looks-h6 System – form redirects
                     p Forms were dropping people on legacy pages after they hit submit.
 
-                    h6 System – API config
+                    h4.looks-h6 System – API config
                     p Customers’ custom software was still calling legacy parts of the system.
 
-                    h6 Human – actual usage
+                    h4.looks-h6 Human – actual usage
                     p Most of the jumps made by real users happened around content items, which are used by:
                     ul.bubble-list
                         li
@@ -93,23 +93,23 @@ body
                             span.bubble-list__icon(aria-hidden='true')
                                 i.fa-solid.fa-user-gear
                             | Admin
-                    h4 Problem 2: What are users doing with the content item?
+                    h3.looks-h4 Problem 2: What are users doing with the content item?
                     p This one stalled us for a bit. Actions on a content item don’t always land on their own trackable page, so I could see people going to the old system but not what they were doing there. We needed to add tracking before I could answer that, but we could solve part of the problem in the meantime.
 
             section.bg-dark-3
                 .content
-                    h3 What the tracking showed
+                    h2.looks-h3 What the tracking showed
                     p
                         img.ui-shot(src='images/aprimo/content-item-pendo02.jpg' alt="Pendo table of the most-clicked features, with opening the preview dialog circled at the top, well ahead of downloads, saves and fullscreen view." width='3686' height='1764' style='width: 100%;')
                     small.caption Pendo feature clicks for one user segment, last 180 days: 63,984 for opening the preview, 37,759 for downloads
 
-                    h6 Insight
+                    h3.looks-h6 Insight
                     p Once the tracking was in, the answer was pretty clear. People were searching for and downloading content, then bouncing back to the legacy app to browse catalogs with larger previews. In the user segment I pulled, opening the preview was the most-clicked action.
                     p On paper the features matched. The way people actually browsed didn’t.
 
             section.bg-dark-2(data-title="Key decisions")
                 .content
-                    h3 Decision 1 · Fix the system problems first
+                    h2.looks-h3 Decision 1 · Fix the system problems first
                     p Two of the three causes weren’t choices at all. The system was sending people backwards, and I didn’t want to design around a misconfiguration. I flagged both as high impact and low effort: redirect the forms, and reach out directly to the clients with the most API traffic. Both could ship while the tracking was being added, which bought time to diagnose the real behavior problem properly.
 
                     figure.graph-priority.graph-priority--side
@@ -128,14 +128,14 @@ body
                             small A. Fix Form Redirects
                             small B. Fix API Configurations
 
-                    h6 How we knew it worked
+                    h3.looks-h6 How we knew it worked
                     p These had simple pass or fail signals, and both passed. The old API stopped receiving requests, and visits to the legacy pages those forms pointed to went down.
 
             section.bg-light-1
                 .content
-                    h3 Decision 2 · Preview beside the results
+                    h2.looks-h3 Decision 2 · Preview beside the results
                     p In the legacy app, seeing large previews meant going back and forth between the results and each item. People put up with that because the preview was worth it. I wanted to keep the large preview and get rid of the back and forth, so I prototyped two directions.
-                    h6 Same task, three flows
+                    h3.looks-h6 Same task, three flows
                     p Look at large previews of three items and end up at the results. Every change of row is a change of screen.
                     .split-figure.split-figure--options
                         .split-figure__group.is-worst
@@ -353,7 +353,7 @@ body
 
             section.bg-light-1(data-title="Validation")
                 .content
-                    h3 Validation
+                    h2.looks-h3 Validation
                     ul.checkmark-list
                         li Prototype testing: Brand teams from 5 major customers and 5 internal team leads tried both. They got through A without help. B needed support.
                         li Real usage: Over a rolling 90 days, Pendo showed people shifting to the new app and fewer bouncing back to the old one.
@@ -363,20 +363,20 @@ body
 
             section.bg-light-2(data-title="What I did next")
                 .content
-                    h3 What I did next
+                    h2.looks-h3 What I did next
                     p I standardized the content item object further. Having different versions for specific applications or features made it very difficult to track down the actual problem.
                     p
                         a(href='aprimo-asset-object.html') See how I standardized the content item
 
-                    h6 What I took away from it
+                    h3.looks-h6 What I took away from it
                     p “Feature parity” is a checklist, and users don’t work from a checklist. The new app could do everything the old one did and still be worse at the one thing people did all day. I wouldn’t have found that by comparing feature lists. I had to go look at where people were going and why.
 
             section.bg-dark-2(data-title="More Context")
                 .content
-                    h3 Digital asset management (DAM) & Marketing Ops applications
+                    h2.looks-h3 Digital asset management (DAM) & Marketing Ops applications
                     p During my time at Aprimo I designed and built prototypes for many features and zero to one projects. To give you a sense of scale and complexity, the full video training alone for DAM and Marketing Ops took close to 6 weeks to complete so this in no way covers the full extent of any single application.
 
-                    h6 Aprimo ecosystem
+                    h3.looks-h6 Aprimo ecosystem
                     ul
                         li Multiple enterprise-level web and mobile applications
                         li Legacy versions of similar products
@@ -384,10 +384,10 @@ body
 
             section.bg-light-3
                 .content
-                    h3 Aprimo DAM
+                    h2.looks-h3 Aprimo DAM
                     p Helps companies store, organize, collaborate, and generate a wide range of content items.
 
-                    h6 Sample CTAs
+                    h3.looks-h6 Sample CTAs
                     ul.bubble-list
                         li
                             span.bubble-list__icon(aria-hidden='true')
@@ -420,9 +420,9 @@ body
 
             section.bg-light-2
                 .content
-                    h3 Marketing Ops
+                    h2.looks-h3 Marketing Ops
                     p Helps companies manage marketing efforts including strategy, campaigns and collaboration with team members across managed timelines.
-                    h6 Sample CTAs
+                    h3.looks-h6 Sample CTAs
                     ul.bubble-list
                         li
                             span.bubble-list__icon(aria-hidden='true')

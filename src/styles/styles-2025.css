@@ -31,7 +31,7 @@ main {
  * Correct the font size and margin on `h1` elements within `section` and
  * `article` contexts in Chrome, Firefox, and Safari.
  */
-h1 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
   font-size: 2em;
   margin: 0.67em 0;
 }
@@ -891,7 +891,7 @@ body {
   color: var(--ds-color-text-emphasis-high);
   border-bottom-color: var(--ds-color-text-emphasis-high);
 }
-.bg-dark-2 h3 {
+.bg-dark-2 :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) {
   color: var(--ds-color-heading-h3-on-inverse-2);
 }
 
@@ -907,10 +907,10 @@ body {
   color: var(--ds-color-text-emphasis-high);
   border-bottom-color: var(--ds-color-text-emphasis-high);
 }
-.bg-dark-3 h1, .bg-dark-3 h2, .bg-dark-3 h4, .bg-dark-3 h5, .bg-dark-3 h6 {
+.bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])), .bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])), .bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])), .bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), .bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   color: var(--ds-color-heading-on-inverse-3);
 }
-.bg-dark-3 h3 {
+.bg-dark-3 :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) {
   color: var(--ds-color-heading-h3-on-inverse-3);
 }
 
@@ -923,103 +923,101 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-h2, h3, h4, h5, h6 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   max-width: 56rem;
 }
 
-h4, h5, h6 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   text-wrap: pretty;
 }
 
-h1 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
   letter-spacing: var(--ds-typography-scale-h1-tracking);
 }
 
-h2 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])) {
   letter-spacing: var(--ds-typography-scale-h2-tracking);
 }
 
-h3 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) {
   letter-spacing: var(--ds-typography-scale-h3-tracking);
 }
 
-p + h1, p + h2, p + h3, p + h4, p + h5, p + h6,
-ul + h1, ul + h2, ul + h3, ul + h4, ul + h5, ul + h6, ul + p, ul + small {
+p + :is(h1, h2, h3, h4, h5, h6), ul + :is(h1, h2, h3, h4, h5, h6), ul + p, ul + small {
   margin-top: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  p + h1, p + h2, p + h3, p + h4, p + h5, p + h6,
-  ul + h1, ul + h2, ul + h3, ul + h4, ul + h5, ul + h6, ul + p, ul + small {
+  p + :is(h1, h2, h3, h4, h5, h6), ul + :is(h1, h2, h3, h4, h5, h6), ul + p, ul + small {
     margin-top: var(--ds-space-2xl);
   }
 }
 
-h1 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
   font-size: 4.7775744rem;
   line-height: 5.73308928rem;
   margin-bottom: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  h1 {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
     font-size: 6.879707136rem;
     line-height: 8.2556485632rem;
     margin-bottom: var(--ds-space-md);
   }
 }
 
-h2 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])) {
   font-size: 3.981312rem;
   line-height: 4.7775744rem;
   margin-bottom: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  h2 {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])) {
     font-size: 5.73308928rem;
     line-height: 6.879707136rem;
     margin-bottom: var(--ds-space-md);
   }
 }
 
-h3 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) {
   font-size: 3.31776rem;
   line-height: 3.981312rem;
   margin-bottom: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  h3 {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) {
     font-size: 4.7775744rem;
     line-height: 5.73308928rem;
     margin-bottom: var(--ds-space-md);
   }
 }
 
-h4 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])) {
   font-size: 2.7648rem;
   line-height: 3.31776rem;
   margin-bottom: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  h4 {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])) {
     font-size: 3.981312rem;
     line-height: 4.7775744rem;
     margin-bottom: var(--ds-space-md);
   }
 }
 
-h5 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])) {
   font-size: 2.304rem;
   line-height: 2.7648rem;
   margin-bottom: var(--ds-space-md);
 }
 @media (min-width: 992px) {
-  h5 {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])) {
     font-size: 3.31776rem;
     line-height: 3.981312rem;
     margin-bottom: var(--ds-space-md);
   }
 }
 
-h6 {
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   font-size: 2.7648rem;
   line-height: 3.31776rem;
   margin-bottom: var(--ds-space-md);
@@ -1040,7 +1038,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
   max-width: none;
 }
 
-.content > :is(h2, h3, h4, h5, h6, p, ul, ol, small, .tags, .page-nav, .info-box) {
+.content > :is(:is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])), p, ul, ol, small, .tags, .page-nav, .info-box) {
   max-width: none;
   margin-inline: 0;
 }
@@ -1058,7 +1056,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
   }
 }
 
-.content > :is(h5, h6) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
+.content > :is(:is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h]))) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
   margin-top: var(--ds-space-prose-paragraph);
 }
 
@@ -1076,7 +1074,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
   }
 }
 
-.full-img > :is(h5, h6) {
+.full-img > :is(:is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h]))) {
   margin-bottom: var(--ds-space-prose-paragraph);
 }
 
@@ -1136,11 +1134,11 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
   left: 0;
 }
 
-.content > h3:not(:first-child) {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])):not(:first-child) {
   margin-top: var(--ds-space-prose-block-mobile);
 }
 @media (min-width: 992px) {
-  .content > h3:not(:first-child) {
+  .content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])):not(:first-child) {
     margin-top: var(--ds-space-prose-block);
   }
 }
@@ -1222,8 +1220,7 @@ ul li {
   margin: 0 0 var(--ds-space-prose-label);
 }
 
-.section-overline + h1, .section-overline + h2, .section-overline + h3,
-.section-overline + h4, .section-overline + h5, .section-overline + h6 {
+.section-overline + :is(h1, h2, h3, h4, h5, h6) {
   margin-top: 0;
 }
 
@@ -1252,6 +1249,18 @@ img.ui-shot + .figma-prototype {
 
 .text-blue {
   color: var(--ds-color-text-blue);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 * {
@@ -1400,7 +1409,7 @@ header {
     padding: 0 var(--ds-space-xl);
   }
 }
-header h1 {
+header :is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
   background: var(--ds-color-surface-title-bar);
   color: var(--ds-color-text-on-inverse-emphasis-high);
   margin: 0;
@@ -1424,7 +1433,7 @@ header nav a {
   padding: var(--ds-space-md) var(--ds-space-lg) 0 0;
 }
 @media (min-width: 767px) {
-  header h1 {
+  header :is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*=looks-h])) {
     margin: var(--ds-space-md) 0 var(--ds-space-xs) var(--ds-space-md);
     background: transparent;
     color: var(--ds-color-text-emphasis-high);
@@ -1474,7 +1483,7 @@ footer .social-links {
   gap: var(--ds-space-xs);
   flex: 0 0 auto;
 }
-footer .social-links h4 {
+footer .social-links :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])) {
   margin-bottom: var(--ds-space-xs);
 }
 footer .social-links a {
@@ -1514,7 +1523,7 @@ footer .bio {
   flex: 0 0 auto;
   max-width: 320px;
 }
-footer .bio h6 {
+footer .bio :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   font-size: var(--ds-typography-scale-lead-size);
   font-weight: 700;
   margin-bottom: var(--ds-space-md);
@@ -1705,7 +1714,7 @@ section.bg-dark-3::before {
 #project-content {
   max-width: 1400px;
 }
-#project-content h4#projects {
+#project-content :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h]))#projects {
   justify-self: center;
 }
 
@@ -2925,7 +2934,7 @@ blockquote {
   gap: var(--ds-space-prose-block-mobile);
   margin-block: var(--ds-space-prose-block-mobile);
 }
-.fidelity-views h6 {
+.fidelity-views :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   margin: 0 0 var(--ds-space-prose-paragraph);
 }
 .fidelity-views img {
@@ -3016,14 +3025,14 @@ blockquote {
   }
 }
 @media (max-width: 991px) {
-  .column-2 > * + * > h6:first-child {
+  .column-2 > * + * > :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])):first-child {
     margin-top: var(--ds-space-prose-block-mobile);
   }
 }
-.column-2 h6 {
+.column-2 :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   margin: 0 0 var(--ds-space-prose-paragraph);
 }
-.column-2 h6 + img {
+.column-2 :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) + img {
   display: block;
 }
 
@@ -3126,7 +3135,7 @@ blockquote {
   border: var(--ds-border-width-sm) solid var(--ds-color-border-question-card);
   border-radius: var(--ds-radius-md);
 }
-.design-roadmap .question h6 {
+.design-roadmap .question :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   margin: 0;
   padding: 0 0 var(--ds-space-xs) 0;
   font-size: var(--ds-typography-component-question-title-size);
@@ -3165,7 +3174,7 @@ blockquote {
   margin-left: 0;
 }
 
-.content > :is(h5, h6):has(+ ul.bubble-list) {
+.content > :is(:is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h]))):has(+ ul.bubble-list) {
   max-width: none;
   margin-bottom: var(--ds-space-md);
 }
@@ -3247,7 +3256,7 @@ blockquote {
   margin: 0;
 }
 
-.impact-card h4 {
+.impact-card :is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*=looks-h])) {
   margin: 0;
   padding: 0;
   font-size: var(--ds-typography-scale-title-size);
@@ -3354,11 +3363,11 @@ blockquote {
     display: none;
   }
 }
-.content > h3.impact-heading:not(:first-child) {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])).impact-heading:not(:first-child) {
   margin-top: var(--ds-space-4xl);
   margin-bottom: var(--ds-space-md);
 }
-.content > h3.impact-heading:not(:first-child) + .impact-stats {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])).impact-heading:not(:first-child) + .impact-stats {
   margin-top: 0;
 }
 
@@ -3481,7 +3490,7 @@ blockquote {
 }
 
 .content > .problem-groups__label + p,
-.content > h6 + .fidelity-views {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) + .fidelity-views {
   margin-top: var(--ds-space-md);
 }
 
@@ -3739,7 +3748,7 @@ blockquote {
   margin: var(--ds-space-xs) 0 var(--ds-space-md);
   background: var(--ds-color-surface-subtle);
 }
-.info-box h6 {
+.info-box :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   margin-top: 0;
 }
 .info-box p {
@@ -4850,7 +4859,7 @@ html.is-lightbox-open {
   margin-bottom: var(--ds-space-prose-label);
 }
 
-.content > h3 + :is(.split-figure, ol.cc-timeline) {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*=looks-h])) + :is(.split-figure, ol.cc-timeline) {
   margin-top: var(--ds-space-prose-paragraph);
 }
 
@@ -5190,7 +5199,7 @@ html.is-lightbox-open {
   margin: 0;
 }
 
-.content > :is(h5, h6) + .persona-card {
+.content > :is(:is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])), :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h]))) + .persona-card {
   margin-top: var(--ds-space-prose-paragraph);
 }
 
@@ -5259,7 +5268,7 @@ html.is-lightbox-open {
   font-weight: var(--ds-typography-weight-bold);
 }
 
-.content > h5:has(+ .stage-question) {
+.content > :is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*=looks-h])):has(+ .stage-question) {
   margin-bottom: var(--ds-space-prose-label);
 }
 

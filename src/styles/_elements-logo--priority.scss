@@ -165,7 +165,7 @@ header {
 		padding: 0 var(--ds-space-xl);
 	}
 
-	h1 {
+	#{$look-h1} {
 		background: var(--ds-color-surface-title-bar);
 		color: $color-text-light;
 		margin: 0;
@@ -189,7 +189,7 @@ header {
 		padding: var(--ds-space-md) var(--ds-space-lg) 0 0;
 	}
 	@media (min-width: $breakForTablet) {
-		h1 {
+		#{$look-h1} {
 			margin: var(--ds-space-md) 0 var(--ds-space-xs) var(--ds-space-md);
 			background: transparent;
 			color: var(--ds-color-text-emphasis-high);
@@ -238,7 +238,7 @@ footer {
 		gap: var(--ds-space-xs);
 		flex: 0 0 auto;
 
-		h4 {
+		#{$look-h4} {
 			margin-bottom: var(--ds-space-xs);
 		}
 
@@ -282,7 +282,7 @@ footer {
 		flex: 0 0 auto;
 		max-width: 320px;
 
-		h6 {
+		#{$look-h6} {
 			font-size: var(--ds-typography-scale-lead-size);
 			font-weight: 700;
 			margin-bottom: var(--ds-space-md);
@@ -383,7 +383,7 @@ section.section--continued {
 			max-width: 600px;
 			padding: var(--ds-space-hero-card-top) var(--ds-space-hero-card-x) var(--ds-space-hero-card-bottom) var(--ds-space-hero-card-x);
 		}
-        h3 {
+        #{$look-h3} {
           //padding-bottom: $gridUnit*6;
 
           @media (max-width: $breakForTablet) {
@@ -496,7 +496,7 @@ section.bg-dark-3 {
 	//@media (min-width:$breakForTablet) {
 	//	max-width: fit-content;
 	//}
-	h4#projects {
+	#{$look-h4}#projects {
 		justify-self: center;
 	}
 }
@@ -1292,7 +1292,7 @@ blockquote {
 	gap: var(--ds-space-prose-block-mobile);
 	margin-block: var(--ds-space-prose-block-mobile);
 
-	h6 {
+	#{$look-h6} {
 		margin: 0 0 var(--ds-space-prose-paragraph);
 	}
 	img {
@@ -1392,15 +1392,15 @@ blockquote {
 	}
 	// stacked on mobile: a heading below an image gets the same gap Aprimo's views use
 	@media (max-width:$breakForDesktop - 1) {
-		& > * + * > h6:first-child {
+		& > * + * > #{$look-h6}:first-child {
 			margin-top: var(--ds-space-prose-block-mobile);
 		}
 	}
 	// image headings (Old Design / New Design) match the view headings on Aprimo (.fidelity-views h6)
-	h6 {
+	#{$look-h6} {
 		margin: 0 0 var(--ds-space-prose-paragraph);
 	}
-	h6 + img {
+	#{$look-h6} + img {
 		display: block;
 	}
 
@@ -1526,7 +1526,7 @@ blockquote {
 		border: var(--ds-border-width-sm) solid var(--ds-color-border-question-card);
 		border-radius: var(--ds-radius-md);
 
-		h6 {
+		#{$look-h6} {
 			margin: 0;
 			padding: 0 0 var(--ds-space-xs) 0;
 			font-size: var(--ds-typography-component-question-title-size);
@@ -1573,7 +1573,7 @@ blockquote {
 	margin-left: 0;
 }
 // The label above the cards spans the same width, so it starts at the grid's left edge, 16px above it.
-.content > :is(h5, h6):has(+ ul.bubble-list) {
+.content > :is(#{$look-h5}, #{$look-h6}):has(+ ul.bubble-list) {
 	max-width: none;
 	margin-bottom: var(--ds-space-md);
 }
@@ -1656,7 +1656,7 @@ blockquote {
 	}
 }
 // Card title: the global h4 is page-heading sized, far too large inside a card.
-.impact-card h4 {
+.impact-card #{$look-h4} {
 	margin: 0;
 	padding: 0;
 	font-size: var(--ds-typography-scale-title-size);
@@ -1765,7 +1765,7 @@ blockquote {
 	}
 }
 // Impact heading: clearly separated from the hero image above, tight to the stats it introduces.
-.content > h3.impact-heading:not(:first-child) {
+.content > #{$look-h3}.impact-heading:not(:first-child) {
 	margin-top: var(--ds-space-4xl);
 	margin-bottom: var(--ds-space-md);
 
@@ -1887,7 +1887,7 @@ blockquote {
 // Label over both cards: same size as the page's other section labels (h6 style).
 // A heading belongs to what follows it: keep the gap below smaller than the gap above.
 .content > .problem-groups__label + p,
-.content > h6 + .fidelity-views {
+.content > #{$look-h6} + .fidelity-views {
 	margin-top: var(--ds-space-md);
 }
 .content > .impact-heading + .problem-groups__label {
@@ -2164,7 +2164,7 @@ blockquote {
 	margin: var(--ds-space-xs) 0 var(--ds-space-md);
 	background: var(--ds-color-surface-subtle);
 
-	h6 { margin-top: 0; }
+	#{$look-h6} { margin-top: 0; }
 	p  { font-size: var(--ds-typography-scale-body-small-size); }
 }
 

@@ -5,7 +5,7 @@ body
             include _navigation.pug
             section.bubble
                 .content
-                    h2.overline Color Compare
+                    h1.looks-h2.overline Color Compare
                     p.overline Live Color Readouts for Photo Editing
                     p.overline.overline--subtitle Windows Software
 
@@ -15,11 +15,11 @@ body
                         .tag.fd Dev
                         .tag.ai AI
 
-                    h3 Overview
+                    h2.looks-h3 Overview
                     p Capture One gives you a histogram and color readout markers, but the readouts are in RGB, and each marker sits at a fixed position that's the same on every image. That makes it hard to tell whether the skin tone in one frame matches the next, since the face is rarely in the same spot twice. I built Color Compare, a small always-on-top Windows app that reads the screen live and shows color right where I'm working. It started as a vectorscope. After two pivots it became a set of eyedropper markers that sit on the image and show live HSL values right at the point I'm looking at.
                     p I built it with Claude as a coding partner. It went from first commit to a shipped single-file app over four working sessions.
 
-                    h3(data-title="Impact") Impact
+                    h2.looks-h3(data-title="Impact") Impact
                     ul
                         li <strong>Comparisons in HSL, not just RGB.</strong> I can compare colors by hue, saturation and luminosity, so when skin looks off I can tell whether it's a saturation problem or a luminosity problem. With RGB alone, all three channels move together and the cause is hard to see.
                         li <strong>Faster edits.</strong> Color matching across a set takes fewer back-and-forth passes, because I can see the numbers instead of guessing.
@@ -42,8 +42,8 @@ body
 
             section.bg-light-1
                 .content
-                    h3(data-title="Thinking") Why
-                    h6 What problem was I trying to solve?
+                    h2.looks-h3(data-title="Thinking") Why
+                    h3.looks-h6 What problem was I trying to solve?
                     p When I edit a set in Capture One, the hardest part to get consistent is color, skin tones especially. Lighting shifts between frames, and after a while your eyes adapt and start lying to you.
                     p Capture One does have tools for this, but they don't fit the job:
                     ul
@@ -92,21 +92,21 @@ body
 
                     p Video editors use vectorscopes for this. I wanted something like that for stills.
 
-                    h3 Who, where, when
-                    h6 Who
+                    h2.looks-h3 Who, where, when
+                    h3.looks-h6 Who
                     p Me, as a working photographer doing my own color correction and retouching.
-                    h6 Where
+                    h3.looks-h6 Where
                     p On my Windows editing machine, floating on top of Capture One's viewer.
-                    h6 When
+                    h3.looks-h6 When
                     p During color correction. I use it when I'm matching skin tones and key colors across a set of images, and when I'm checking one adjustment against another.
 
-                    h6 Initial assumption
+                    h3.looks-h6 Initial assumption
                     p I needed a vectorscope. If I could see where the image's colors landed on the hue wheel, the way you can in DaVinci Resolve, I'd be able to judge consistency.
 
-                    h6 What using it revealed
+                    h3.looks-h6 What using it revealed
                     p A vectorscope tells you what's in the image. It doesn't easily tell you whether <em>this</em> cheek matches <em>that</em> cheek. My real question was always a comparison between specific points, not a distribution. And with the scope and its readout in a separate window, every check meant looking away from the image.
 
-                    h3(data-title="Solutioning") Solutioning
+                    h2.looks-h3(data-title="Solutioning") Solutioning
                     ol.cc-timeline(aria-label="Design timeline")
                         li.cc-timeline__stage
                             p.cc-timeline__pivot Start: distribution
@@ -147,7 +147,7 @@ body
                             p.cc-timeline__result #[strong Result:] What the tool is doing shows on the tool.
                     small.caption Design timeline. Each stage answered a sharper question, and each pivot came from using it on real edits.
 
-                    h6 Design references
+                    h3.looks-h6 Design references
                     p I didn't invent these patterns from scratch. Each stage borrowed from a tool that already solved part of the problem well:
                     .comp-table.comp-table--refs
                         .comp-head
@@ -167,7 +167,7 @@ body
                             .comp-cell PowerToys Color Picker
                             .comp-cell.hl A small readout floating next to the point you're sampling, showing HSL
 
-                    h5(data-title="Stage 1: Vectorscope") Stage 1 · Vectorscope (Nov 5, morning)
+                    h3.looks-h5(data-title="Stage 1: Vectorscope") Stage 1 · Vectorscope (Nov 5, morning)
                     p.stage-question “Where do the colors in this image fall?”
                     p <strong>Assumption:</strong> I needed a vectorscope, the kind video editors use, that works on still images.
                     p <strong>Reference:</strong> DaVinci Resolve's vectorscope. I kept its graticule (rings, a skin-tone line and 75% color targets) so it would read like a familiar grading tool.
@@ -196,19 +196,19 @@ body
                                 span.cc-legend__title Footer readout
                                 span.cc-legend__text HSL of the probe sits below the scope, far from where you’re looking.
 
-                    h6 What I built
+                    h4.looks-h6 What I built
                     ul
                         li An always-on-top window that captures a screen region with Windows desktop duplication and draws a vectorscope at 16 fps. I chose screen capture over a plugin so it would work on top of Capture One with no integration.
                         li A select-region tool so I could drag a box over Capture One's viewer.
                         li A hover probe: the pixels under the cursor light up on the scope, and a footer shows their HSL.
                         li A toggle between true pixel color and chroma-only display.
-                    h6 Problems
+                    h4.looks-h6 Problems
                     ul
                         li The graph didn't update at first (fixed in the next half hour).
                         li The region button gave no feedback about <em>which</em> region it was reading. I added an on-screen outline of the region when you hover the button, so the hidden state became visible.
                         li A debug footer was still in the UI. I removed it so only the readout stayed.
 
-                    h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-slot compare (Nov 5, afternoon)
+                    h3.looks-h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-slot compare (Nov 5, afternoon)
                     p.stage-question “Do these two colors match?”
                     p <strong>Insight:</strong> I didn't need to know where colors fell on the wheel. I needed to know whether two colors matched.
                     p <strong>Reference:</strong> Photoshop's foreground and background color swatches. Two overlapping circles, with the active one larger and on top, is a pattern photographers already know for "two colors, one active."
@@ -236,7 +236,7 @@ body
                                 span.cc-legend__title The friction
                                 span.cc-legend__text Switch, hover, pin, switch back: attention goes to running the tool, not to the color.
 
-                    h6 Decisions
+                    h4.looks-h6 Decisions
                     ul
                         li <strong>Two color slots.</strong> You click a slot or press Ctrl+X to switch, and only the active slot updates. That gave me an A/B comparison.
                         li <strong>Pin (Ctrl+P)</strong> freezes the sample point, so a reading holds still while I adjust.
@@ -245,7 +245,7 @@ body
                         li Gave it its own icon, moved the tools to the right of the header, and made it remember window position and size, so it acts like a tool that lives on my desktop.
                     p A few days later I came back to polish the active state of the region selector and the icons.
 
-                    h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers (Nov 16)
+                    h3.looks-h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers (Nov 16)
                     p.stage-question “How do all these colors compare, right where I’m looking?”
                     p <strong>What using it revealed:</strong> The slot-and-pin flow was confusing and pulled me away from the color itself. To compare two colors I had to pick a slot, hover, pin the mouse position with Ctrl+P, switch slots and do it again. My attention went to managing the tool instead of the color. The result of the comparison was also down in a footer, far from the cursor. And each reading was tied to one pinned point, so it was hard to consider more than two colors at once, let alone across several images. That repeated the same limit I'd had with Capture One's fixed-position markers.
                     p <strong>Insight:</strong> The comparison should live where the cursor is. Manipulate the color point directly, read the result right there, and don't limit how many points you can hold at once.
@@ -336,7 +336,7 @@ body
                                 span.cc-legend__title No footer
                                 span.cc-legend__text The scope just shows where each marker’s pixels land.
 
-                    h6 Decisions
+                    h4.looks-h6 Decisions
                     ul
                         li <strong>Replaced the slots, the pin and the footer with an eyedropper that drops markers on the image.</strong> The modal "switch slot, pin, switch back" flow became one direct action: point and click. The eyedropper stays in hand until you dock it, right- or middle-click, or press Esc, so dropping several markers is fast.
                         li <strong>Many colors at once, not bound to fixed coordinates.</strong> Markers aren't tied to slots or to one pinned position. Drop them anywhere on screen, across different images side by side, and drag them to new spots as your focus shifts. Every marker stays live, so you can weigh a whole set of colors together.
@@ -345,28 +345,28 @@ body
                         li <strong>Direct handling.</strong> You drag a marker to move it. You delete it with the × that appears on hover, or with Alt+click.
                         li <strong>Markers are invisible to the capture.</strong> The readouts never contaminate the scope or their own values.
                         li <strong>Region is now optional.</strong> By default it reads the whole display and skips its own window. That's one less setup step before the tool is useful.
-                    h6 Polish
+                    h4.looks-h6 Polish
                     ul
                         li At first the marker window resized whenever its digits changed or a second row appeared, which made the tip jump off the pixel. I fixed the window size and anchored the readout to the tip, so the tag grows away from the point and the point never moves.
                         li At first the scan area stayed outlined while the eyedropper was in hand. I took that out because it added clutter while placing markers. The outline now shows only when you hover the region button.
 
-                    h5(data-title="Refinements") Refinements (Dec 5)
+                    h3.looks-h5(data-title="Refinements") Refinements (Dec 5)
                     p.stage-question “Can I tell what changed, and what the scope is reading?”
                     p <strong>What using it revealed:</strong> The core flow held up. What was left were small gaps in feedback and consistency.
-                    h6 Decisions
+                    h4.looks-h6 Decisions
                     ul
                         li <strong>Partial matches show at a glance.</strong> When a locked marker drifts, the live row now bolds the values that still match the frozen reading. If only saturation moved, H and L are bold and S isn't, so I can see which value changed without comparing every number. When all three match again, the second row goes away.
                         li <strong>The region is visible on the scope.</strong> With the outline showing only on hover, nothing on the panel said a region was active. Now a dashed ring around the scope shows whenever a region limits it. It uses the same dash pattern as the on-screen outline so the two read as related. I tried the same gold first, but it was too much contrast on the dark panel, so the ring uses a muted orange.
                         li <strong>Instructions where you need them.</strong> Choosing a region now shows two short lines in the middle of the screen: drag to limit the scope, or click to reset to the whole screen. The text hides as soon as you start dragging so it doesn't cover the box.
                         li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc now cancel both the eyedropper and region selection. Cancelling happens when the button is released, not pressed. Otherwise the release would fall through to Capture One underneath and could open its context menu.
 
-                    h3(data-title="Validation") Validation
+                    h2.looks-h3(data-title="Validation") Validation
                     ul
                         li <strong>Real editing projects.</strong> I've used it to match skin tones across two real editing projects, and matching color across images is faster. I make fewer adjust-and-check passes because I'm reading numbers, not guessing after my eyes have adapted.
                         li <strong>Direct manipulation held up.</strong> Putting the readouts at the point of focus removed the look-away loop of earlier versions. The colors and values change right under the mouse as I adjust, so cause and effect sit in the same place.
                         li <strong>Usage drove each pivot.</strong> Both changes (scope → compare, slots → markers) came from hitting limits in real use, not from a feature list. The second pivot came straight from the friction of the pin flow: once the comparison sat at the cursor, the separate mode-switching steps were gone.
 
-                    h3(data-title="Insight") Insight
+                    h2.looks-h3(data-title="Insight") Insight
                     p The first version answered the question the tool category usually answers ("what's the color distribution?"), not the question I actually had ("do these match?"). Building in working code meant I found that out in hours, not after a spec-and-handoff cycle. The biggest gain came from moving information to where attention already is, not from adding features.
 
     include _footer.pug

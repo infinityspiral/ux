@@ -25,21 +25,20 @@ h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
 }
 
-h2, h3, h4, h5, h6 {
+#{$look-h2}, #{$look-h3}, #{$look-h4}, #{$look-h5}, #{$look-h6} {
     max-width: $measure;
 }
 
 // Subheads fill the line like body text; balance made them break early
-h4, h5, h6 {
+#{$look-h4}, #{$look-h5}, #{$look-h6} {
     text-wrap: pretty;
 }
 
 // Design rules, Typography 6: tighten large display headings
-h1 { letter-spacing: var(--ds-typography-scale-h1-tracking); }
-h2 { letter-spacing: var(--ds-typography-scale-h2-tracking); }
-h3 { letter-spacing: var(--ds-typography-scale-h3-tracking); }
-p+h1, p+h2, p+h3, p+h4, p+h5, p+h6,
-ul+h1, ul+h2, ul+h3, ul+h4, ul+h5, ul+h6, ul+p, ul+small {
+#{$look-h1} { letter-spacing: var(--ds-typography-scale-h1-tracking); }
+#{$look-h2} { letter-spacing: var(--ds-typography-scale-h2-tracking); }
+#{$look-h3} { letter-spacing: var(--ds-typography-scale-h3-tracking); }
+p + :is(h1, h2, h3, h4, h5, h6), ul + :is(h1, h2, h3, h4, h5, h6), ul + p, ul + small {
   margin-top: var(--ds-space-md);
 
   @media (min-width:$breakForDesktop) {
@@ -73,26 +72,26 @@ $mobileHeadingStepDown: 2;
 	}
 }
 
-h1 {
+#{$look-h1} {
 	@include headingScale(8);
 }
 
-h2 {
+#{$look-h2} {
 	@include headingScale(7);
 }
-h3 {
+#{$look-h3} {
 	@include headingScale(6);
 }
 
-h4 {
+#{$look-h4} {
 	@include headingScale(5);
 }
 
-h5 {
+#{$look-h5} {
 	@include headingScale(4);
 }
 
-h6 {
+#{$look-h6} {
 	@include typeScale($typeRatio,3);
 	margin-bottom: var(--ds-space-xs); // 8px — was $padding-xs (16px) from mixin; tighter below overline labels
 }
@@ -112,7 +111,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
 
 // Case-study content spans the full section width and reads from one left edge:
 // text, lists, figures and mockups all start where the section's headings start.
-.content > :is(h2, h3, h4, h5, h6, p, ul, ol, small, .tags, .page-nav, .info-box) {
+.content > :is(#{$look-h2}, #{$look-h3}, #{$look-h4}, #{$look-h5}, #{$look-h6}, p, ul, ol, small, .tags, .page-nav, .info-box) {
     max-width: none;
     margin-inline: 0;
 }
@@ -132,7 +131,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
     }
 }
 // A label (h5/h6) directly above a media block belongs to it, so it sits close: 16px, like a label above its list.
-.content > :is(h5, h6) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
+.content > :is(#{$look-h5}, #{$look-h6}) + :is(p:has(> img, > video, > picture, > iframe, > a > img), .full-img, figure, .video-container, .pg-mockup, .comp-table, .stat-row, .info-box, .column-2, img) {
     margin-top: var(--ds-space-prose-paragraph);
 }
 // A caption (small.caption) directly under a media block belongs to it: 8px gap, and the
@@ -149,7 +148,7 @@ p:has(> img, > video, > picture, > iframe, > a > img) {
     }
 }
 // A label inside an image block (div.full-img > h6 + img) gets the same 16px as a label above a standalone image.
-.full-img > :is(h5, h6) {
+.full-img > :is(#{$look-h5}, #{$look-h6}) {
     margin-bottom: var(--ds-space-prose-paragraph);
 }
 // Ordered lists get the same heading spacing as unordered ones (ul + h* already has it).
@@ -202,7 +201,7 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
         left: 0;
     }
 }
-.content > h3:not(:first-child) {
+.content > #{$look-h3}:not(:first-child) {
     margin-top: var(--ds-space-prose-block-mobile);
 
     @media (min-width: $breakForDesktop) {
@@ -272,8 +271,7 @@ ol li {
   color: var(--ds-color-text-section-overline);
   margin: 0 0 var(--ds-space-prose-label);
 }
-.section-overline + h1, .section-overline + h2, .section-overline + h3,
-.section-overline + h4, .section-overline + h5, .section-overline + h6 {
+.section-overline + :is(h1, h2, h3, h4, h5, h6) {
   margin-top: 0;
 }
 // Images carry width/height attributes so the browser reserves their space while
@@ -301,3 +299,16 @@ img.ui-shot + .figma-prototype {
 // Words that name a color (e.g. "red car", "blue car" on the homepage)
 .text-red { color: var(--ds-color-text-red); }
 .text-blue { color: var(--ds-color-text-blue); }
+
+// Text for screen readers only. Put it in a span inside the element, so the element keeps its layout.
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

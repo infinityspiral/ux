@@ -1,0 +1,14 @@
+// Heading look vs. heading level
+//
+// The tag (h1-h6) sets the outline that screen readers use. The look is separate:
+//   h2.looks-h3  is level 2 in the outline, styled like an h3
+//   h3           no class, so it's styled like an h3
+//
+// Style headings with these selectors instead of the bare tag, e.g. #{$look-h3} { ... }
+// Each one has the same specificity as a bare tag (0,0,1).
+$look-h1: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h1, h1:not([class*='looks-h']))";
+$look-h2: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h2, h2:not([class*='looks-h']))";
+$look-h3: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h3, h3:not([class*='looks-h']))";
+$look-h4: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h4, h4:not([class*='looks-h']))";
+$look-h5: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h5, h5:not([class*='looks-h']))";
+$look-h6: ":is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*='looks-h']))";
