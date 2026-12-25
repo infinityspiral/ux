@@ -1711,6 +1711,30 @@ section.bg-dark-3::before {
   opacity: var(--ds-opacity-logo-muted);
 }
 
+section.logo-strip {
+  padding: 0;
+}
+section.logo-strip > .content, .wrapper.home section.logo-strip > .content {
+  max-width: 1200px;
+  padding: var(--ds-space-lg) var(--ds-space-md);
+}
+section.logo-strip .logo-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 80px));
+  justify-content: space-evenly;
+  gap: var(--ds-space-lg);
+  max-width: none;
+  margin: 0;
+}
+@media (min-width: 992px) {
+  section.logo-strip .logo-wall {
+    grid-template-columns: repeat(8, minmax(0, 80px));
+  }
+}
+section.logo-strip .logo {
+  margin: 0;
+}
+
 #project-content {
   max-width: 1400px;
 }
@@ -1784,7 +1808,8 @@ section.bg-dark-3::before {
   }
 }
 
-.projects-intro {
+.content > p.projects-intro {
+  max-width: 65ch;
   margin-bottom: var(--ds-space-lg);
 }
 
