@@ -2638,12 +2638,21 @@ section.bg-dark-3::before {
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .project-flip.is-waiting {
+    opacity: 0;
+    pointer-events: none;
+  }
   .project-flip.is-waiting .project-flip__inner {
     transform: rotateY(180deg);
     transition: none;
   }
+  .project-flip.is-dealing {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
   .project-flip.is-dealing .project-flip__inner {
-    transition-duration: 0.7s;
+    transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1) 0.25s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

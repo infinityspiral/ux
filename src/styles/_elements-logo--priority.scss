@@ -926,15 +926,24 @@ section.bg-dark-3 {
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
 	}
-	// Scroll-in turn (js/card-reveal.js): a card waits on its screenshot side, then turns to its
-	// front. Waiting uses the same angle as hover, so a card under the pointer just stays put.
+	// Scroll-in deal (js/card-reveal.js): a card waits unseen on its back side, flies in from a
+	// deck above the screen, and turns to its front as it lands.
 	@media (prefers-reduced-motion: no-preference) {
+		&.is-waiting {
+			opacity: 0;
+			pointer-events: none;
+		}
 		&.is-waiting .project-flip__inner {
 			transform: rotateY(180deg);
 			transition: none;
 		}
+		&.is-dealing {
+			position: relative;
+			z-index: 2; // over the heading and the cards already on the table
+			pointer-events: none;
+		}
 		&.is-dealing .project-flip__inner {
-			transition-duration: 0.7s;
+			transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1) 0.25s;
 		}
 	}
 	// No turning for people who ask for less motion: the faces cross-fade instead.
