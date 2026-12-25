@@ -33,8 +33,8 @@ body
                             p.version-steps__title Eyedropper markers
                             picture
                                 //- phones: the same photo, uncropped, with larger markers
-                                source(media='(max-width: 767px)' srcset='images/colorcompare/hero-3-markers-phone.jpg' width='1200' height='900')
-                                img.ui-shot(src='images/colorcompare/hero-3-markers.jpg?v=5' width='1440' height='1080' alt="Version 3: three outlined HSL readouts float on the photo, each pointing at the spot it reads; the one on her cheek stacks three colors, two locked readings and the live one")
+                                source(media='(max-width: 767px)' srcset='images/colorcompare/hero-3-markers-phone.jpg?v=2' width='1200' height='900')
+                                img.ui-shot(src='images/colorcompare/hero-3-markers.jpg?v=6' width='1440' height='1080' alt="Version 3: three outlined HSL readouts float on the photo, each pointing at the spot it reads; the one on her cheek stacks three colors, two locked readings and the live one")
                             p.version-steps__text As many readings as I need, on the photo.
                     small.caption The blue outline marks where the reading is. It moved from the tool window to the photo.
 
@@ -379,6 +379,7 @@ body
                     h4.looks-h6 Decisions
                     ul
                         li <strong>Partial matches show at a glance.</strong> When a locked marker drifts, the live row now bolds the values that still match the frozen reading. If only saturation moved, H and L are bold and S isn't, so I can see which value changed without comparing every number. When all three match again, the second row goes away.
+                        li <strong>One marker can hold several readings.</strong> Locking used to keep a single frozen reading. Now I can lock the live row again each time the color changes, and the readings stack on the marker, up to 10 rows with the live one at the bottom. Clicking a locked row's padlock removes just that reading.
                         li <strong>The region is visible on the scope.</strong> With the outline showing only on hover, nothing on the panel said a region was active. Now a dashed ring around the scope shows whenever a region limits it. It uses the same dash pattern as the on-screen outline so the two read as related. I tried the same gold first, but it was too much contrast on the dark panel, so the ring uses a muted orange.
                         li <strong>Instructions where you need them.</strong> Choosing a region now shows two short lines in the middle of the screen: drag to limit the scope, or click to reset to the whole screen. The text hides as soon as you start dragging so it doesn't cover the box.
                         li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc now cancel both the eyedropper and region selection. Cancelling happens when the button is released, not pressed. Otherwise the release would fall through to Capture One underneath and could open its context menu.
