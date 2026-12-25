@@ -17,9 +17,12 @@ body
                     h2.looks-h3 Overview
                     p inSite is Boeing’s internal social platform. Think Facebook, but for finding the coworker who knows composites, asking a question, sharing news, or running a group. It held decades of knowledge shared between departments, and it was showing its age.
                     p I was asked to “throw some UX on it” so it would work on phones. It turned out several flows were broken on desktop too, so copying them to a smaller screen would have given people the same problems twice.
-                    p
-                        img.ui-shot(src='images/boeing/boeing-insite.jpg' alt="inSite people search on desktop and phone, mocked up in Miro: results with photos and contact details, and facets that narrow the search, with a sticky note explaining how they work." width='1965' height='900' style='width: 100%;')
-                    small.caption People search on desktop and phone, mocked up in Miro.
+                    //- Column ratio = the two images' aspect ratios, so both screens end level.
+                    .split-figure
+                        .split-figure__row(style='grid-template-columns: 2.0569fr 0.7151fr;')
+                            img.ui-shot(src='images/boeing/insite/people-search-desktop.jpg' alt="inSite people search on desktop: a search box with sort and tools menus, facets on the left that narrow the search, and results with photos and contact details." width='2000' height='975')
+                            img.ui-shot(src='images/boeing/insite/people-search-phone.png' alt="The same people search on a phone: Edit Search Criteria replaces the facets, and results stack in one column." width='375' height='529' style='max-width: 375px;')
+                    small.caption People search on desktop and phone, from my mockups.
                     ul
                         li #[strong Role:] UX, UI and user research. I was the only designer. I did the flows, wireframes, prototypes and usability testing.
                         li #[strong Team:] A product owner and a dev team, who built it.
@@ -134,11 +137,22 @@ body
                         li After release: Opt-in feedback, plus watching who switched back. Very few did, and the report flow collected their reasons.
                     p #[strong What still didn’t work:] Mobile was still out of reach for anyone who couldn’t, or wouldn’t, put company policies on their phone. Design couldn’t fix that. I also left soon after release, so I never saw long-term usage.
                     p
-                        img.ui-shot(src='images/boeing/insite/miro-video-pages.jpg' alt="Miro board with old inSite pages on the left and wireframes for a video discussion page on the right, in theater and regular views, covered in sticky notes and crossed-out links." width='1800' height='1092' loading='lazy' style='width: 100%;')
-                    small.caption Working through video and discussion pages with the team in Miro.
+                        img.ui-shot(src='images/boeing/insite/miro-wireframes.png' alt="Two wireframes of a video discussion page side by side, one with a wide theater view and one with a regular view, covered in sticky notes, arrows and crossed-out links." width='1202' height='748' loading='lazy' style='width: 100%;')
+                    small.caption Working out theater and regular views for video pages with the team in Miro.
                     p
-                        img.ui-shot(src='images/boeing/insite/usability-score-key.jpg' alt="Usability score key from 1, unable to complete task, to 5, completed task easily with no help, above a bar chart of average scores by role rising over five rounds." width='522' height='575' loading='lazy')
-                    small.caption The scoring format I used, shown here from a John Deere project.
+                        img.ui-shot(src='images/boeing/insite/note-color-key.png' alt="Sticky note color key: red is a design to-do list item, orange needs testing or has questions, yellow is a design explanation, green is a possible feature or placeholder, blue is a decision or reasoning." width='2026' height='446' loading='lazy' style='width: 100%;')
+                    small.caption What each note color meant on the board.
+                    .split-figure
+                        .split-figure__row
+                            div
+                                p.split-figure__title Score for each task
+                                ol(style='margin-top: var(--ds-space-prose-label); padding-left: var(--ds-space-lg); list-style: decimal;')
+                                    li Unable to complete task
+                                    li Completed task with 2+ instances of help
+                                    li Completed task with 1 instance of help
+                                    li Completed task with difficulty but no help
+                                    li Completed task easily with no help
+                            img.ui-shot(src='images/boeing/insite/usability-score-chart.png' alt="Example bar chart of average task scores by role, developer, translator and PM, rising to 5 by the fifth round." width='515' height='369' loading='lazy' style='max-width: 515px;')
 
             section.bg-light-2(data-title="What I’d do next")
                 .content
@@ -148,12 +162,15 @@ body
             section.bg-white(data-title="More screens")
                 .content
                     h2.looks-h3 More screens
-                    .full-img
-                        h3.looks-h6 Choosing what shows in search results
-                        img.ui-shot(src='images/boeing/insite/inSite_D_FP_Results_Facet_Filter_CN.jpg' alt="Select Result Columns dialog over people search: categories such as expertise, location and job on the left, checkboxes for each field on the right." width='1440' height='1971' loading='lazy' style='width: 100%;')
-                    .full-img
-                        h3.looks-h6 People search on a phone
-                        img.ui-shot(src='images/boeing/insite/inSite_FP_AdvResults_CN.png' alt="People search results on a phone, with sort and tools menus and an Edit Search Criteria link in place of the desktop facets." width='375' height='1695' loading='lazy')
+                    //- Column ratio = the two images' aspect ratios, so both end level.
+                    .split-figure
+                        .split-figure__row(style='grid-template-columns: 0.8901fr 0.4771fr;')
+                            div
+                                img.ui-shot(src='images/boeing/insite/select-columns-dialog.png' alt="Select Result Columns dialog: categories such as expertise, location and job on the left, checkboxes for each field on the right, with Cancel and Update buttons." width='660' height='744' loading='lazy')
+                                small.caption Choosing what shows in search results.
+                            div
+                                img.ui-shot(src='images/boeing/insite/people-search-phone-results.png' alt="People search results on a phone, with sort and tools menus and four people listed with photos and phone numbers." width='375' height='791' loading='lazy' style='max-width: 375px;')
+                                small.caption People search on a phone.
 
             section.bg-light-1(data-title="More Context")
                 .content
@@ -190,7 +207,7 @@ body
                         h3.looks-h6 Enterprise Sourcing Office
                         img.ui-shot(src='images/boeing/boeing-eso.jpg' alt="Enterprise Sourcing Office site on desktop and phone: a photo hero, then organization, program management and communication sections in bold green, blue and orange bands." width='1932' height='2869' style='width: 100%;')
                     .full-img
-                        h3.looks-h6 Advanced Quality Product Planning
+                        h3.looks-h6 Advanced Product Quality Planning
                         img.ui-shot(src='images/boeing/Advanced-Quality-Product-Planning.jpg' alt="Advanced Product Quality Planning site in green and charcoal on desktop and phone, with an overview, success stories, getting-started cards and the five planning phases with their goals." width='2048' height='1588' style='width: 100%;')
                     .full-img
                         h3.looks-h6 Commercial Airplanes Total Quality
