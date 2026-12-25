@@ -5554,6 +5554,80 @@ html.is-lightbox-open {
   margin-top: var(--ds-space-prose-paragraph);
 }
 
+.content > ol.version-steps {
+  display: grid;
+  gap: var(--ds-space-2xl);
+  max-width: 375px;
+  margin: var(--ds-space-prose-block-mobile) auto var(--ds-space-prose-label);
+  padding: 0;
+  list-style: none;
+}
+.content > ol.version-steps > li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.content > ol.version-steps > li::before {
+  content: none;
+}
+.content > ol.version-steps p {
+  margin: 0;
+}
+.content > ol.version-steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--ds-space-prose-label) 0;
+}
+@media (min-width: 992px) {
+  .content > ol.version-steps {
+    grid-template-columns: 0.8182fr 0.8182fr 1.3333fr;
+    max-width: none;
+    margin-top: var(--ds-space-prose-block);
+  }
+}
+
+.version-steps__when {
+  font-family: var(--ds-typography-family-body);
+  font-size: var(--ds-typography-scale-overline-size);
+  line-height: var(--ds-typography-scale-overline-line-height);
+  font-weight: var(--ds-typography-style-regular);
+  letter-spacing: var(--ds-typography-scale-overline-tracking);
+  text-transform: uppercase;
+  color: var(--ds-color-figure-accent-text);
+  font-weight: var(--ds-typography-weight-bold);
+}
+
+.version-steps__title {
+  font-size: var(--ds-typography-scale-title-size);
+  font-weight: var(--ds-typography-weight-bold);
+  line-height: 1.3;
+}
+
+.version-steps__text {
+  font-size: var(--ds-typography-scale-body-size);
+  line-height: var(--ds-typography-scale-body-line-height);
+}
+
+.version-steps__arrow {
+  position: absolute;
+  top: calc(var(--ds-space-2xl) / -2);
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  color: var(--ds-color-data-retired);
+  font-size: var(--ds-typography-scale-title-size);
+}
+li:last-child > .version-steps__arrow {
+  color: var(--ds-color-data-kept);
+}
+@media (min-width: 992px) {
+  .version-steps__arrow {
+    top: 50%;
+    left: calc(var(--ds-space-2xl) / -2);
+    transform: translate(-50%, -50%);
+  }
+}
+
 .sweden {
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADICAYAAABS39xVAAAACXBIWXMAAAsSAAALEgHS3X78AAAC7UlEQVR4nO3WQY0CAQxA0c4K4YYPggSueEAMaMAG4b4SuCFkZw1wJvOT9xQ0bfLTZU63dfiqw+41j/N1c0s/3i/zfO83MAl89mMvQIVgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkLH+/szoXUODDAjIEC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAzBAjIEC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAzBAjIEC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAzBAjIEC8gQLCBjmdNtda7vOuxe8zhfNzfX8X6Z53u/gUngMx8WkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWQIFpAhWECGYAENM/MPWjkUHgYmfmIAAAAASUVORK5CYII=");
 }

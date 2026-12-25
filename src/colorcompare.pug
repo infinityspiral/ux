@@ -15,6 +15,26 @@ body
                         .tag.fd Dev
                         .tag.ai AI
 
+                    ol.version-steps(aria-label="Three versions of Color Compare")
+                        li
+                            p.version-steps__when Before
+                            p.version-steps__title Vectorscope
+                            img.ui-shot(src='images/colorcompare/hero-1-vectorscope.jpg?v=4' width='1080' height='1320' alt="Version 1: the vectorscope window, with one HSL reading outlined in its footer")
+                            p.version-steps__text One reading, in the footer.
+                        li
+                            i.fa-solid.fa-arrow-right.version-steps__arrow(aria-hidden="true")
+                            p.version-steps__when Pivot
+                            p.version-steps__title Two-slot compare
+                            img.ui-shot(src='images/colorcompare/hero-2-two-slot.jpg?v=4' width='1080' height='1320' alt="Version 2: the Color Compare window with two color slots, and two HSL readings outlined in its footer")
+                            p.version-steps__text Two readings, still in the footer.
+                        li
+                            i.fa-solid.fa-arrow-right.version-steps__arrow(aria-hidden="true")
+                            p.version-steps__when After
+                            p.version-steps__title Eyedropper markers
+                            img.ui-shot(src='images/colorcompare/hero-3-markers.jpg?v=5' width='1440' height='1080' alt="Version 3: three outlined HSL readouts float on the photo, pointing at her cheek, arm and hand; the cheek one stacks three colors, two locked readings and the live one")
+                            p.version-steps__text As many readings as I need, on the photo.
+                    small.caption The blue outline marks where the reading is. It moved from the tool window to the photo.
+
                     h2.looks-h3 Overview
                     p Capture One gives you a histogram and color readout markers, but the readouts are in RGB, and each marker sits at a fixed position that's the same on every image. That makes it hard to tell whether the skin tone in one frame matches the next, since the face is rarely in the same spot twice. I built Color Compare, a small always-on-top Windows app that reads the screen live and shows color right where I'm working. It started as a vectorscope. After two pivots it became a set of eyedropper markers that sit on the image and show live HSL values right at the point I'm looking at.
                     p I built it with Claude as a coding partner. It went from first commit to a shipped single-file app over four working sessions.
@@ -167,7 +187,7 @@ body
                             .comp-cell PowerToys Color Picker
                             .comp-cell.hl A small readout floating next to the point you're sampling, showing HSL
 
-                    h3.looks-h5(data-title="Stage 1: Vectorscope") Stage 1 · Vectorscope (Nov 5, morning)
+                    h3.looks-h5(data-title="Stage 1: Vectorscope") Stage 1 · Vectorscope
                     p.stage-question “Where do the colors in this image fall?”
                     p <strong>Assumption:</strong> I needed a vectorscope, the kind video editors use, that works on still images.
                     p <strong>Reference:</strong> DaVinci Resolve's vectorscope. I kept its graticule (rings, a skin-tone line and 75% color targets) so it would read like a familiar grading tool.
@@ -208,7 +228,7 @@ body
                         li The region button gave no feedback about <em>which</em> region it was reading. I added an on-screen outline of the region when you hover the button, so the hidden state became visible.
                         li A debug footer was still in the UI. I removed it so only the readout stayed.
 
-                    h3.looks-h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-slot compare (Nov 5, afternoon)
+                    h3.looks-h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-slot compare
                     p.stage-question “Do these two colors match?”
                     p <strong>Insight:</strong> I didn't need to know where colors fell on the wheel. I needed to know whether two colors matched.
                     p <strong>Reference:</strong> Photoshop's foreground and background color swatches. Two overlapping circles, with the active one larger and on top, is a pattern photographers already know for "two colors, one active."
@@ -245,7 +265,7 @@ body
                         li Gave it its own icon, moved the tools to the right of the header, and made it remember window position and size, so it acts like a tool that lives on my desktop.
                     p A few days later I came back to polish the active state of the region selector and the icons.
 
-                    h3.looks-h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers (Nov 16)
+                    h3.looks-h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers
                     p.stage-question “How do all these colors compare, right where I’m looking?”
                     p <strong>What using it revealed:</strong> The slot-and-pin flow was confusing and pulled me away from the color itself. To compare two colors I had to pick a slot, hover, pin the mouse position with Ctrl+P, switch slots and do it again. My attention went to managing the tool instead of the color. The result of the comparison was also down in a footer, far from the cursor. And each reading was tied to one pinned point, so it was hard to consider more than two colors at once, let alone across several images. That repeated the same limit I'd had with Capture One's fixed-position markers.
                     p <strong>Insight:</strong> The comparison should live where the cursor is. Manipulate the color point directly, read the result right there, and don't limit how many points you can hold at once.
@@ -350,7 +370,7 @@ body
                         li At first the marker window resized whenever its digits changed or a second row appeared, which made the tip jump off the pixel. I fixed the window size and anchored the readout to the tip, so the tag grows away from the point and the point never moves.
                         li At first the scan area stayed outlined while the eyedropper was in hand. I took that out because it added clutter while placing markers. The outline now shows only when you hover the region button.
 
-                    h3.looks-h5(data-title="Refinements") Refinements (Dec 5)
+                    h3.looks-h5(data-title="Refinements") Refinements
                     p.stage-question “Can I tell what changed, and what the scope is reading?”
                     p <strong>What using it revealed:</strong> The core flow held up. What was left were small gaps in feedback and consistency.
                     h4.looks-h6 Decisions

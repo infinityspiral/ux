@@ -568,3 +568,64 @@
 		margin-top: var(--ds-space-prose-paragraph);
 	}
 }
+
+// Versions of one product, first to last, as the page's opening visual: three across with an arrow
+// in each gap on desktop, stacked with a down arrow between them below that.
+.content > ol.version-steps {
+	display: grid;
+	gap: var(--ds-space-2xl);
+	max-width: 375px;
+	margin: var(--ds-space-prose-block-mobile) auto var(--ds-space-prose-label);
+	padding: 0;
+	list-style: none;
+
+	> li {
+		position: relative;
+		margin: 0;
+		padding: 0;
+		&::before { content: none; }
+	}
+	p { margin: 0; }
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: var(--ds-space-prose-label) 0;
+	}
+	@media (min-width: $breakForDesktop) {
+		// Column ratios are the images' aspect ratios (two 360x440 windows, one 4:3 photo), so heights match.
+		grid-template-columns: 0.8182fr 0.8182fr 1.3333fr;
+		max-width: none;
+		margin-top: var(--ds-space-prose-block);
+	}
+}
+.version-steps__when {
+	@include ds-text-scale-label-overline;
+	color: var(--ds-color-figure-accent-text);
+	font-weight: var(--ds-typography-weight-bold);
+}
+.version-steps__title {
+	font-size: var(--ds-typography-scale-title-size);
+	font-weight: var(--ds-typography-weight-bold);
+	line-height: 1.3;
+}
+.version-steps__text {
+	font-size: var(--ds-typography-scale-body-size);
+	line-height: var(--ds-typography-scale-body-line-height);
+}
+// Light blue leaving Before, teal into After (design rule Color 7).
+.version-steps__arrow {
+	position: absolute;
+	top: calc(var(--ds-space-2xl) / -2);
+	left: 50%;
+	transform: translate(-50%, -50%) rotate(90deg);
+	color: var(--ds-color-data-retired);
+	font-size: var(--ds-typography-scale-title-size);
+
+	li:last-child > & { color: var(--ds-color-data-kept); }
+	@media (min-width: $breakForDesktop) {
+		top: 50%;
+		left: calc(var(--ds-space-2xl) / -2);
+		transform: translate(-50%, -50%);
+	}
+}
