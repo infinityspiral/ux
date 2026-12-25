@@ -591,6 +591,13 @@
 		width: 100%;
 		height: auto;
 		margin: var(--ds-space-prose-label) 0;
+
+		// Phones: wider than the text, so the readings in the images stay legible.
+		@media (max-width: 479px) {
+			width: calc(100% + 2 * var(--ds-space-lg));
+			max-width: none;
+			margin-inline: calc(-1 * var(--ds-space-lg));
+		}
 	}
 	@media (min-width: $breakForDesktop) {
 		// Column ratios are the images' aspect ratios (two 360x440 windows, one 4:3 photo), so heights match.

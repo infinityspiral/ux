@@ -5579,6 +5579,13 @@ html.is-lightbox-open {
   height: auto;
   margin: var(--ds-space-prose-label) 0;
 }
+@media (max-width: 479px) {
+  .content > ol.version-steps img {
+    width: calc(100% + 2 * var(--ds-space-lg));
+    max-width: none;
+    margin-inline: calc(-1 * var(--ds-space-lg));
+  }
+}
 @media (min-width: 992px) {
   .content > ol.version-steps {
     grid-template-columns: 0.8182fr 0.8182fr 1.3333fr;

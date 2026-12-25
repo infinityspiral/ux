@@ -31,7 +31,10 @@ body
                             i.fa-solid.fa-arrow-right.version-steps__arrow(aria-hidden="true")
                             p.version-steps__when After
                             p.version-steps__title Eyedropper markers
-                            img.ui-shot(src='images/colorcompare/hero-3-markers.jpg?v=5' width='1440' height='1080' alt="Version 3: three outlined HSL readouts float on the photo, pointing at her cheek, arm and hand; the cheek one stacks three colors, two locked readings and the live one")
+                            picture
+                                //- phones: the same photo, uncropped, with larger markers
+                                source(media='(max-width: 767px)' srcset='images/colorcompare/hero-3-markers-phone.jpg' width='1200' height='900')
+                                img.ui-shot(src='images/colorcompare/hero-3-markers.jpg?v=5' width='1440' height='1080' alt="Version 3: three outlined HSL readouts float on the photo, each pointing at the spot it reads; the one on her cheek stacks three colors, two locked readings and the live one")
                             p.version-steps__text As many readings as I need, on the photo.
                     small.caption The blue outline marks where the reading is. It moved from the tool window to the photo.
 
