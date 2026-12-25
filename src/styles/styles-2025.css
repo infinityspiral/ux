@@ -2501,7 +2501,7 @@ section.bg-dark-3::before {
 .bg-dark-2 a.project.boeing .preview,
 .bg-dark-3 a.project.boeing .preview,
 .project-flip .project.boeing .preview {
-  background: url("../images/boeing/boeing-white.png") no-repeat center center;
+  background: url("../images/boeing/boeing-white.png?v=2") no-repeat center center;
   background-size: contain;
 }
 .project.boeing.project--back,

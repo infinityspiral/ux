@@ -11,3 +11,4 @@ output
 coverage
 claude
 styles/*.css.map
+/todo/
