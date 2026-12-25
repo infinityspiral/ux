@@ -360,6 +360,16 @@ body
                         li <strong>Instructions where you need them.</strong> Choosing a region now shows two short lines in the middle of the screen: drag to limit the scope, or click to reset to the whole screen. The text hides as soon as you start dragging so it doesn't cover the box.
                         li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc now cancel both the eyedropper and region selection. Cancelling happens when the button is released, not pressed. Otherwise the release would fall through to Capture One underneath and could open its context menu.
 
+                    h2.looks-h3(data-title="Process") Process: Designing in the working app
+                    p I didn't use Figma on this project, and I didn't need it. What mattered was how it felt to hover, drag and lock a point over a live photo, and a static screen can't show that. So each version was a working app, built with Claude as a coding partner and tested on real edits.
+                    h3.looks-h6 What live prototypes caught
+                    ul
+                        li <strong>Hidden state:</strong> I couldn't tell which part of the screen the scope was reading, so I added an outline.
+                        li <strong>Too much tool, not enough color:</strong> Switching slots and pinning pulled my attention off the photo, so markers replaced both.
+                        li <strong>Moving targets:</strong> The marker's tip jumped off its pixel when the digits changed, so I fixed its size and anchored it to the tip.
+                        li <strong>Clicks falling through:</strong> A right-click could open Capture One's menu underneath, so cancelling now happens on release.
+                    p I'd still use Figma for shared components and libraries that several teams rely on, and to catch design drift, where the built product slips away from the design. A plugin like Impeccable can also catch drift by checking the code itself.
+
                     h2.looks-h3(data-title="Validation") Validation
                     ul
                         li <strong>Real editing projects.</strong> I've used it to match skin tones across two real editing projects, and matching color across images is faster. I make fewer adjust-and-check passes because I'm reading numbers, not guessing after my eyes have adapted.

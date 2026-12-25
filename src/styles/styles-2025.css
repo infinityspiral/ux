@@ -1758,15 +1758,42 @@ section.bg-dark-3::before {
 }
 @media (min-width: 767px) {
   .projects {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--ds-space-xl);
+  }
+  .projects > * {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 767px) and (max-width: 1279.98px) {
+  .projects > :nth-child(2n+3):last-child {
+    grid-column: 2/span 2;
   }
 }
 @media (min-width: 1280px) {
   .projects {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     max-width: 1380px;
     gap: var(--ds-space-2xl);
+  }
+  .projects > :nth-child(3n+4):last-child {
+    grid-column: 3/span 2;
+  }
+  .projects > :nth-child(3n+4):nth-last-child(2) {
+    grid-column: 2/span 2;
+  }
+}
+
+.projects-intro {
+  margin-bottom: var(--ds-space-lg);
+}
+
+.projects + .projects-heading {
+  margin-top: var(--ds-space-3xl);
+}
+@media (min-width: 992px) {
+  .projects + .projects-heading {
+    margin-top: var(--ds-space-5xl);
   }
 }
 
