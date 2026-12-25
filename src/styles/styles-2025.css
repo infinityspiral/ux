@@ -4122,6 +4122,19 @@ blockquote {
   line-height: var(--ds-typography-scale-body-line-height);
 }
 
+.title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+}
+.content .title-with-icon img {
+  flex: none;
+  width: auto;
+  height: 56px;
+  margin: 0;
+  filter: brightness(1.35);
+}
+
 .overline__icon-link {
   display: inline-flex;
   align-items: center;
@@ -4196,6 +4209,13 @@ blockquote {
   width: 24px;
   height: 24px;
   background: url("../images/colorcompare/colorcompare-icon.png") center/contain no-repeat;
+}
+.projects--compact .battlemage .card-project-icon {
+  width: 32px;
+  height: 40px;
+  margin-block: calc(-1 * var(--ds-space-xs));
+  background-image: url("../images/battlemage/battlemage-icon.png");
+  filter: brightness(1.8) contrast(1.1);
 }
 .projects--compact .project--back .card-project-icon {
   display: none;

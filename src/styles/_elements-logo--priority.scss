@@ -2496,6 +2496,22 @@ blockquote {
 	}
 }
 
+// A project's own icon to the left of its page title (Battle Mage)
+.title-with-icon {
+	display: flex;
+	align-items: center;
+	gap: var(--ds-space-sm);
+
+	// Beats the page's image rule, which would show it at full size
+	.content & img {
+		flex: none;
+		width: auto;
+		height: 56px;
+		margin: 0;
+		filter: brightness(1.35); // gentler than on the maroon homepage card
+	}
+}
+
 // Icon link next to a page title (PixelMania's Instagram): 44x44 tap target around the 32px icon
 .overline__icon-link {
 	display: inline-flex;

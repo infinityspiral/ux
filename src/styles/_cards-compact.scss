@@ -77,6 +77,14 @@
 		height: 24px;
 		background: url('../images/colorcompare/colorcompare-icon.png') center / contain no-repeat;
 	}
+	// The spellbook is tall and detailed, so it runs larger; the margins keep the title row's height.
+	.battlemage .card-project-icon {
+		width: 32px;
+		height: 40px;
+		margin-block: calc(-1 * var(--ds-space-xs));
+		background-image: url('../images/battlemage/battlemage-icon.png');
+		filter: brightness(1.8) contrast(1.1); // the dark leather sinks into the maroon card
+	}
 	.project--back .card-project-icon {
 		display: none;
 	}
