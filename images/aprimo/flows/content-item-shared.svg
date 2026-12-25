@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 152" width="680" height="152" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="152" rx="6" fill="#fff"/>
+<path d="M104 76H400M400 22V130M400 22H440M400 58H440M400 94H440M400 130H440" fill="none" stroke="#1E7A4A" stroke-width="3" stroke-linecap="round"/>
+<text x="16" y="81" font-size="14" font-weight="600" text-anchor="start" fill="#121212">One change</text><text x="250" y="48" font-size="14" font-weight="600" text-anchor="middle" fill="#121212">Shared content item</text><circle cx="250" cy="76" r="14" fill="#121212"/><text x="250" y="81" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="452" y="27" font-size="14" font-weight="600" text-anchor="start" fill="#121212">Card</text>
+<text x="452" y="63" font-size="14" font-weight="600" text-anchor="start" fill="#121212">Grid</text>
+<text x="452" y="99" font-size="14" font-weight="600" text-anchor="start" fill="#121212">Intermediate Preview</text>
+<text x="452" y="135" font-size="14" font-weight="600" text-anchor="start" fill="#121212">Detail Page</text>
+</svg>

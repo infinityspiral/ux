@@ -11,13 +11,13 @@ mixin stat(title, after, label, fewer)
             span.impact-stat__pct #{(10 - after) * 10}%
             span.impact-stat__fewer= fewer
         .impact-stat__row
-            +statDots(after, after + ' of 10 still in use, ' + (10 - after) + ' retired')
+            +statDots(after, '10 reduced to ' + after)
             span.impact-stat__tag= label
 body
     .wrapper.bg-light-1
         .page
             include _navigation.pug
-            section.bubble(data-title="Impact")
+            section.bubble(data-title="Overview")
                 .content
                     h1.looks-h2.overline Aprimo
                     p.overline Systemwide Asset Object
@@ -25,78 +25,43 @@ body
                     .tags
                         .tag.ux UX
                         .tag.ui UI
-                    //- copy of the Page view graphic from the fidelity section below
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/fidelity-page.jpg' width='1406' height='710' style='width: 100%;' alt='A collection page in Aprimo showing assets as cards')
-                    small.caption Aprimo Digital Asset Management calls an asset a <strong>content item</strong>. This case study uses both terms for the same object.
-                    h2.looks-h3.impact-heading Impact
-                    h3.looks-h4.problem-groups__label Before and after
-                    //- Before / what I did / after, one row per outcome.
-                    .impact-trio
-                        .impact-trio__head(aria-hidden="true")
-                            span Before
-                            span
-                            span What I did
-                            span
-                            span After
-                        .impact-trio__row
-                            .impact-trio__box.impact-trio__box--before
-                                small.impact-trio__tag Before
-                                h3.looks-h4.impact-trio__headline Shapeshifting and broken objects
-                                p Multiple one-off objects looked and behaved differently in each app affecting training, documentation and CS tickets.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--did
-                                small.impact-trio__tag What I did
-                                h3.looks-h4.impact-trio__headline Design system audit
-                                p Mapped content item instances to a single content item object with strictly ordered properties and CTAs.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--after
-                                small.impact-trio__tag After
-                                h3.looks-h4.impact-trio__headline Intuitive mental model
-                                p Users identified and used it more intuitively: shorter training sessions and fewer CS tickets.
-                        .impact-trio__row
-                            .impact-trio__box.impact-trio__box--before
-                                small.impact-trio__tag Before
-                                h3.looks-h4.impact-trio__headline One-off components
-                                p 10 implementations, each with its own information architecture, were built and maintained separately.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--did
-                                small.impact-trio__tag What I did
-                                h3.looks-h4.impact-trio__headline Single component
-                                p Designed a single component with 4 views, each showing more detail in the same property order: Card, Grid, Intermediate Preview and Detail Page.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--after
-                                small.impact-trio__tag After
-                                h3.looks-h4.impact-trio__headline More time for new features
-                                p Teams built and maintained one component across 3 Aprimo apps and 2 extensions.
-                        .impact-trio__row
-                            .impact-trio__box.impact-trio__box--before
-                                small.impact-trio__tag Before
-                                h3.looks-h4.impact-trio__headline The same problem, solved repeatedly
-                                p Teams needed recurring, high-cost meetings with senior stakeholders to stay aligned.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--did
-                                small.impact-trio__tag What I did
-                                h3.looks-h4.impact-trio__headline Documented guidelines
-                                p Documented design decisions as clear reusable design guidelines.
-                            span.impact-trio__arrow(aria-hidden="true") →
-                            .impact-trio__box.impact-trio__box--after
-                                small.impact-trio__tag After
-                                h3.looks-h4.impact-trio__headline Less repetition
-                                p Solved the information architecture problem, so teams no longer had to revisit the component every time a new property or CTA was added.
+                    .fidelity-views
+                        .fidelity-views__row
+                            //- cropped from fidelity-card.jpg, without its baked-in labels
+                            img.ui-shot(src='images/aprimo/ooux/content-item-card.jpg' width='276' height='454' alt='An image asset as a card: preview, type, title, last updated date, comment and annotation counts, then a status message')
+                            img.ui-shot(src='images/aprimo/ooux/fidelity-grid.jpg' width='1037' height='368' alt='The same asset as rows in a grid view, with its properties in the same order')
+                    small.caption The same item as a card and as grid rows, with its properties in the same order.
+
+                    h2.looks-h3 Overview
+                    p An asset is the thing Aprimo's customers work with all day: an image, a video, a PDF. Aprimo calls it a <strong>content item</strong>, and it shows up nearly everywhere in the platform. The trouble was that it kept changing shape. Five dev teams had built it 10 different ways, so the same image looked and behaved differently depending on where you opened it.
+                    p I audited all 10, worked out what a content item actually is, and designed one shared version: a single object with a set order of properties and actions, shown in four views.
+                    ul
+                        li #[strong Role:] Sole designer. I did the audit, information architecture, component design and guidelines.
+                        li #[strong Team:] Product managers and owners helped me understand where each app was headed. Engineers from 5 dev teams explained how things worked and built the component.
+                        li #[strong Timeline:] Under 3 months, from the audit to the shared component being in use.
+                        li #[strong Constraints:] Live applications and extensions, 5 teams with their own ideas of how it should work, and edge cases that even a small change could break.
+
+                    h2.looks-h3 Impact
+                    p Both numbers are counted from my audit.
                     .impact-stats
                         +stat('Information architecture', 1, '1 unified system object replaced 10 one-off objects', 'fewer objects')
                         +stat('Components', 4, '4 cross-platform components replaced 10 one-off components', 'fewer components')
-                    h3.looks-h4.problem-groups__label Feedback from leadership
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/qc-feedback-chat.jpg' width='970' height='488' style='width: 100%;' alt='Chat message from a colleague praising the work untangling the browser extension and content selector')
+                    ul
+                        li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions.
+                        li #[strong People recognized it anywhere.] In prototype testing with 5 to 10 customers, they knew it was the same item from one view to the next, and they found actions faster. That's what I observed; I didn't time it.
+                        li #[strong Teams stopped reopening the same question.] With the order and rules written down, a new property or CTA had an obvious place to go. This is what I saw working with the teams, not a measurement.
+                        li #[strong Development teams joined design conversations earlier.] The object maps gave us something concrete to discuss, so edge cases came up before they were expensive. Also observed, not measured.
 
             section.bg-light-1
                 .content
-                    h2.looks-h3(data-title="Problem") Problem space
+                    h2.looks-h3(data-title="Problem") Problem
+                    h3.looks-h6 Who had the problem?
+                    p Customers who use Aprimo to manage their content, and the 5 internal dev teams building it.
+                    h3.looks-h6 Where & when
+                    p Across Aprimo DAM, Marketing Ops and the Chrome extension, any time someone finds, checks, reviews or reuses a piece of content. For the teams, any time a property or CTA was added.
 
                     //- One card, one continuous list; the audience sits in a left column, validation in a third.
-                    h3.looks-h4.problem-groups__label Who, where, when
+                    h3.looks-h4.problem-groups__label What was going wrong
                     .problem-table
                         .problem-table__head(aria-hidden="true")
                             span User
@@ -125,15 +90,15 @@ body
                                 li
                                     .problem-table__problem
                                         strong.problem-group__lead 5 teams, 10 implementations.
-                                        p 5 dev teams each used their own information architecture and components to represent the same content item across 3 enterprise applications.
+                                        p 5 dev teams each used their own information architecture and components to represent the same content item across 2 enterprise applications and a browser extension.
                                     .problem-table__validation
                                         small.problem-table__validation-label Validated by
                                         div(style="display: grid; grid-template-columns: auto 1fr; column-gap: 1.6rem; row-gap: 0.4rem;")
                                             p(style="grid-column: 1 / -1; margin: 0;"): strong Content item audit:
-                                            strong 3 applications
-                                            span DAM (Legacy), Aprimo DAM, Marketing Ops
-                                            strong 2 extensions
-                                            span Chrome, Adobe Creative Cloud
+                                            strong 2 applications
+                                            span Aprimo DAM, Marketing Ops
+                                            strong 1 extension
+                                            span Chrome
                                 li
                                     .problem-table__problem
                                         strong.problem-group__lead Duplicated dev effort.
@@ -149,52 +114,130 @@ body
                                         small.problem-table__validation-label Validated by
                                         p Jira tickets<br>Kickoff Meeting Agendas
 
-                    h5.looks-h6 Special consideration – team dynamics/politics
-                    //p Content items are used throughout all of Aprimo's enterprise-level applications so even the smallest change has the potential to break consistency and functionality across the entire enterprise platform. Additionally, content items are represented across different levels of fidelity inside different features.
-                    p Content items are used throughout all of Aprimo's enterprise-level applications and were owned across multiple teams. Everyone already had their own idea of how things should work in their domain. Even the smallest change had the potential to break some edge case so I had to coordinate with product managers and owners as well as engineering to get an idea of future vision and current implementation. It's always easier for things to stay the same so I had to navigate trade-offs and get buy-in from each group on how this global change would consolidate and clear current and future KPIs.
-                    p <strong>This problem had teams spinning their wheels for years before my arrival.</strong>
+                    h3.looks-h6 Where the paths stopped
+                    p In Marketing Ops you could go from a content item to its review task and annotations. Open a content item in DAM and those were dead ends. My object map shows 6 missing connections across the two apps. Teams had been spinning their wheels on this for years before I got there.
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/ooux/navigation.png' width='1200' height='598' alt="Object map in two panels. In Marketing Ops, activities, projects, review tasks, content items, annotations and references link to each other, but content items have no link to collections or spaces. In DAM, collections and spaces lead to content items, but review tasks, annotations, collections and spaces can't be reached from a content item." style='width: 100%;')
-                    small.caption <strong>Broken CTAs:</strong> Feature teams working in silos. Dashed lines show the disconnect of the same object between features and applications in the ecosystem.<br><strong>Not shown:</strong> Chrome and Adobe Creative Cloud extensions.
+                    small.caption Dashed lines are the missing connections. Not shown: the extensions.
+
+            section.bg-dark-3(data-title="What I got wrong")
+                .content
+                    h2.looks-h3 What I got wrong
+                    h3.looks-h6 Initial assumption
+                    p I figured the apps were mostly alike. It's the same image in every app, so how different could it be? I expected a few mismatches to tidy up.
+                    h3.looks-h6 What the audit showed
+                    p I found 10 implementations, each with its own information architecture. Different properties, in a different order, with different actions. Some of what looked like a styling mismatch was really functionality that worked in one app and was broken in another.
+                    p That changed the job. I wasn't cleaning up a component anymore. I had to get 5 teams to agree on what a content item <em>is</em>.
+
+            section.bg-light-1(data-title="Key decisions")
+                .content
+                    h2.looks-h3 Decision 1 · Build one shared content item
+                    p I had two ways to deal with 10 versions owned by 5 teams: fix each app separately, or replace them all with one shared object.
+                    p I went with the shared content item, and ruled out separate fixes on paper because the audit made the case by itself. Fixing each app would have made 10 versions nicer and left us with 10 versions. They'd have started drifting again with the next feature.
+                    h3.looks-h6 Where one change lands
+                    p How many versions have to be updated when a property or CTA changes. Counted from the audit, not measured.
+                    .split-figure.split-figure--options
+                        .split-figure__group.is-worst
+                            p.split-figure__title Old setup
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/content-item-old.svg' width='680' height='152' alt="Old setup: one change has to be made in 10 versions" loading='lazy')
+                                .cc-flow__stat
+                                    p.cc-flow__n 10
+                                    p.cc-flow__label Versions to maintain
+                                    p.cc-flow__note Each one is built and maintained on its own.
+                        .split-figure__group
+                            p.split-figure__title Separate fixes (not picked)
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/content-item-separate.svg' width='680' height='152' alt="Separate fixes: one change still has to be made in 10 versions" loading='lazy')
+                                .cc-flow__stat
+                                    p.cc-flow__n 10
+                                    p.cc-flow__label Versions to maintain
+                                    p.cc-flow__note Each one improves, but there are still 10.
+                        .split-figure__group.is-picked
+                            p.split-figure__title Shared content item (picked)
+                            .cc-flow
+                                .cc-flow__chart
+                                    img(src='images/aprimo/flows/content-item-shared.svg' width='680' height='152' alt="Shared content item: one change is made once and reaches the Card, Grid, Intermediate Preview and Detail Page views" loading='lazy')
+                                .cc-flow__stat
+                                    p.cc-flow__n 1
+                                    p.cc-flow__label Version to maintain
+                                    p.cc-flow__note The rules live in one place and all 4 views follow them.
 
             section.bg-light-1.section--continued
                 .content
-                    h2.looks-h3(data-title="Solutioning") Solutioning
-                    h3.looks-h6 What problem was I trying to solve?
-                    p The same content item looked and behaved differently depending on which application and which view it appeared in. The Object Map above shows it: every dashed line is functionality that works for the object in one app and is broken in the other.
-                    .fidelity-views
-                        .fidelity-views__row
-                            div
-                                h3.looks-h6 Card view
-                                img.ui-shot(src='images/aprimo/ooux/fidelity-card.jpg' width='440' height='480' alt='Asset card with its parts labeled: selections and actions, preview, type, title, metadata, child object shortcuts, status messaging')
-                            div
-                                h3.looks-h6 Grid view
-                                img.ui-shot(src='images/aprimo/ooux/fidelity-grid.jpg' width='1037' height='368' alt='The same asset as rows in a grid view')
-                        //- TODO: swap fidelity-page.jpg (a collection page of cards) for a Detail Page screenshot, and relabel it "Detail Page view". Consider adding an Intermediate Preview image too (4 views: Card, Grid, Intermediate Preview, Detail Page).
-                        div
-                            h3.looks-h6 Collection view
-                            img.ui-shot(src='images/aprimo/ooux/fidelity-page.jpg' width='1406' height='710' alt='A collection page in Aprimo showing assets as cards')
+                    h3 Shared content item (picked)
+                    p One set of parts, always in the same order. This is the card view.
+                    .split-figure
+                        span.badged-img(style='max-width: 320px;')
+                            img.ui-shot(src='images/aprimo/ooux/content-item-card.jpg' width='276' height='454' alt='The shared content item as a card, with numbered markers on its actions, preview, type and title, and status')
+                            span.cc-badge(aria-hidden='true' style='left: 50%; top: 8.4%;') 1
+                            span.cc-badge(aria-hidden='true' style='left: 50%; top: 27.8%;') 2
+                            span.cc-badge(aria-hidden='true' style='left: 68.1%; top: 47.8%;') 3
+                            span.cc-badge(aria-hidden='true' style='left: 88%; top: 91%;') 4
+                        ol.cc-legend
+                            li
+                                span.cc-badge(aria-hidden='true') 1
+                                span.cc-legend__title Actions
+                                span.cc-legend__text Selecting the item and opening its menu share one row.
+                            li
+                                span.cc-badge(aria-hidden='true') 2
+                                span.cc-legend__title Preview
+                                span.cc-legend__text People recognize content by sight, so the image leads.
+                            li
+                                span.cc-badge(aria-hidden='true') 3
+                                span.cc-legend__title Type and title
+                                span.cc-legend__text What it is, then what it’s called, in the same order in every view.
+                            li
+                                span.cc-badge(aria-hidden='true') 4
+                                span.cc-legend__title Status
+                                span.cc-legend__text Messages like a new version get their own spot, so they don't push other properties around.
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Tradeoffs
+                    ol.cc-timeline.cc-timeline--tradeoffs(aria-label='Tradeoffs of each option')
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Picked
+                            p.cc-timeline__title Shared content item
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span One set of rules to learn and maintain
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span New properties have a set place to go
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Slower start: the audit and buy-in came first
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Teams had to migrate, and one mistake reaches every app
+                            p.cc-timeline__result #[strong Result:] Customers recognized the same item in every view.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Not picked
+                            p.cc-timeline__title Separate fixes
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span No migration work
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span A mistake stays inside one app
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Still 10 versions to maintain
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Teams still have to meet to stay aligned
+                            p.cc-timeline__result #[strong Result:] Ruled out on paper after the audit. Never tested.
 
             section.bg-light-2
                 .content
-                    h2.looks-h3 What
-                    h3.looks-h6 Object Maps
-                    p Mapping out the information architecture for core objects with OOUX inside Airtable allowed me to track variations of how a content item appears across the platform and between features. It's a methodical way to uncover decades of inconsistency and flag missing expected functionality that is critical to making things feel intuitive. Mapping objects this way also provides a chance to consolidate code and point out opportunities for reusable components. The maps also brought development teams into design conversations earlier. That reduced rework and surfaced edge cases before they became expensive problems.
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/qc-attributes-grid.jpg' width='2204' height='1667' alt="Sticky notes sorting a content item's metadata into two groups: a few fields people can sort and filter by, such as width, height and CDN file size, and one-off details unique to each item, such as name, source and DAM URL." style='width: 100%;')
-
-                    h3.looks-h6 Building consistency across fidelity
-                    //- OOUX architecture view, cut from images/aprimo/ooux/ci-board.jpg
-                    .fidelity-views
-                        .fidelity-views__row.fidelity-views__row--architecture
-                            div
-                                h3.looks-h6 Attributes
-                                img.ui-shot(src='images/aprimo/ooux/ci-attributes.jpg' width='348' height='827' alt='Content item attributes in order: thumbnail, content type, title, state, general meta, type specific meta, custom meta, status/warning')
-                            div
-                                h3.looks-h6 Card mapping
-                                img.ui-shot(src='images/aprimo/ooux/ci-card-map.jpg' width='658' height='423' alt='Asset card with each region labeled: preview/type/title, metadata, actions, status actions, selection/status/state')
-                                small.caption Orange is OOUX core content: unique values like a name, ID or image. Pink is OOUX metadata: values you can sort and filter, like dates.
-                    p The trick to getting any object to feel similar across various levels of fidelity is to keep the order of properties and provide similar styling callbacks. To compare all the instances of content items I audited the visibility and order of attributes using Object Maps.
+                    h2.looks-h3 Decision 2 · Keep the order, change the amount
+                    p A content item might be a small card or a full page. It can't look identical in both, but it has to feel like the same thing.
+                    p So every property has a fixed place in line: thumbnail, type, title, state, general details, type-specific details, custom fields, status. A view can skip a property, but it can't move one. The Marketing Ops card leaves out the type-specific and custom details, and the DAM card shows them. What they share is always in the same order.
                     //- attribute comparison, cut from images/aprimo/ooux/ci-comp.jpg
                     .fidelity-views
                         .fidelity-views__row.fidelity-views__row--thirds
@@ -207,22 +250,35 @@ body
                             div
                                 h3.looks-h6 Detail Page view
                                 img.ui-shot(src='images/aprimo/ooux/ci-comp-detail-page.jpg' width='350' height='834' alt='Attributes shown on the detail page: thumbnail, content type, title, general meta, type specific meta')
+                    small.caption Faded properties are skipped in that view. Orange is unique content, like a name or image. Pink is metadata you can sort and filter, like dates.
+                    p #[strong What I gave up:] No single view shows everything, so sometimes you have to open another one to find a detail.
 
             section.bg-white
                 .content
-                    h2.looks-h3 How
-                    h3.looks-h6 Auditing the content item object
-                    p By tracking parents or children of objects in OOUX I also knew which related objects would also need consideration if any functionality changed. For example what should happen to a user-created content item in the system if the user who created it is removed? Should it get removed as well or just display a missing token where the source link is normally?
+                    h2.looks-h3 Decision 3 · Map the object before designing screens
+                    p Nobody could see the whole thing at once. Every team knew its own version. So I built object maps (OOUX) in Airtable, where each column is a place the content item appeared and each card is a property shown there.
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/ooux/object-map.png' width='2560' height='1393' alt="Airtable board auditing the content item object. Each column is one place a content item appears, such as the detail page or a thumbnail, and each card is a property shown there, labeled by whether it's sortable, a one-off field, or a list of related items." style='width: 100%;')
-                    h3.looks-h6 Tracking complex decisions
-                    p Tracking objects in Airtable allowed me to tag object properties with release data so I could dynamically filter on what's immediately necessary. I also attached questions that needed to be sent to various groups or flagged for validation.
-
-                    p(style="text-align: center;")
-                        img.ui-shot(src='images/aprimo/ooux/open-questions.jpg' alt="Airtable card for the renditions and public links property, tagged with its release phase and an open question for the business team." width='1415' height='994' style='width: 100%;')
-
+                    p Mapping also made me ask things a mockup wouldn't. What should happen to a content item when the person who created it is removed? Does it go too, or just show a missing token where the source link was?
+                    p I tagged properties by release and attached open questions to the team that had to answer them.
                     p(style="text-align: center;")
                         img.ui-shot(src='images/aprimo/ooux/questions.jpg' alt="Airtable list of open questions grouped by release phase, then by the team that needs to answer them and the view they affect, such as business questions about the extended preview." width='1600' height='1005' style='width: 100%;')
+                    p #[strong What I gave up:] Speed at the start. The map had to come before the screens.
+
+            section.bg-light-1(data-title="Validation")
+                .content
+                    h2.looks-h3 Validation
+                    ul.checkmark-list
+                        li Customer testing: 5 to 10 customers worked through tasks in a clickable prototype. They recognized the content item in different views and found its actions faster. I was watching, not timing.
+                        li Internal reviews: Product managers, owners and engineers reviewed it against their own apps. They caught properties I was missing, which is exactly what those reviews were for.
+                        li Adoption: The shared component is live in two apps and both extensions.
+                    p #[strong What still didn't work:] Legacy DAM never got the shared version. The test was also small. I expected shorter training and fewer support tickets, but I don't have before and after numbers, so I can't say how much easier it made things.
+
+            section.bg-light-2(data-title="What I'd do next")
+                .content
+                    h2.looks-h3 What I'd do next
+                    p I'd record support ticket and training numbers <em>before</em> a change like this ships. I believe it made things easier to learn, but I should have set up a way to prove it.
+                    p Then I'd time customers doing the same task in two apps, to see whether what they learned in the first really carries over to the second.
 
             include _aprimo-first-months.pug
 
