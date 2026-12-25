@@ -2338,6 +2338,33 @@ blockquote {
 	}
 }
 
+// Phones: every column stays. Each row becomes a labeled group, one line per tool (label from data-label).
+.comp-table--stack {
+	@media (max-width: $breakForTablet) {
+		.comp-head { display: none; } // each value carries its own tool name
+
+		.comp-row { display: block; }
+
+		.comp-row .comp-cell {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: var(--ds-space-sm);
+			border-right: none;
+
+			&::before { content: attr(data-label); }
+
+			&:first-child {
+				display: block;
+				background: var(--ds-color-surface-table-header);
+				color: var(--ds-color-text-emphasis-high);
+				font-weight: var(--ds-typography-weight-bold);
+
+				&::before { content: none; }
+			}
+		}
+	}
+}
+
 .device-laptop {
 	padding: 0 var(--ds-space-lg);
 	max-width: 800px;

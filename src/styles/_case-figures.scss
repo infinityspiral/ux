@@ -558,3 +558,13 @@
 }
 // A title above an image in a row: 8px, like the phone and panel rows.
 .split-figure__row > div > .split-figure__title { margin-bottom: var(--ds-space-prose-label); }
+// Two desktop screenshots side by side, each with its legend in one column underneath.
+.split-figure__row--screens {
+	gap: var(--ds-space-xl);
+
+	.cc-legend {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ds-space-prose-paragraph);
+		margin-top: var(--ds-space-prose-paragraph);
+	}
+}

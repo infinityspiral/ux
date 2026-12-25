@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232" width="680" height="232" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="41" font-size="14" fill="#55545a">Compare view</text>
+<rect x="0" y="80" width="680" height="72" rx="6" fill="#efeeeb"/><text x="14" y="121" font-size="14" fill="#55545a">Gallery</text>
+<rect x="0" y="160" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="201" font-size="14" fill="#55545a">Cart</text>
+<polyline points="190,46 330,46 470,106 610,186" fill="none" stroke="#1E7A4A" stroke-width="3"/>
+<text x="190" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Add picks to cart</text><circle cx="190" cy="46" r="14" fill="#121212"/><text x="190" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="330" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Close</text><circle cx="330" cy="46" r="14" fill="#121212"/><text x="330" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="492" y="107" font-size="13" font-weight="600" text-anchor="start" fill="#121212">Open cart</text><circle cx="470" cy="106" r="14" fill="#121212"/><text x="470" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="610" y="219" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Tap Send List</text><circle cx="610" cy="186" r="14" fill="#121212"/><text x="610" y="191" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" width="680" height="312" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="41" font-size="14" fill="#55545a">Compare view</text>
+<rect x="0" y="80" width="680" height="72" rx="6" fill="#efeeeb"/><text x="14" y="121" font-size="14" fill="#55545a">Gallery</text>
+<rect x="0" y="160" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="201" font-size="14" fill="#55545a">Export dialog</text>
+<rect x="0" y="240" width="680" height="72" rx="6" fill="#efeeeb"/><text x="14" y="281" font-size="14" fill="#55545a">Your own email</text>
+<polyline points="190,46 295,46 400,106 505,186 610,266" fill="none" stroke="#B3261E" stroke-width="3"/>
+<text x="190" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Rate picks</text><circle cx="190" cy="46" r="14" fill="#121212"/><text x="190" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="295" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Close</text><circle cx="295" cy="46" r="14" fill="#121212"/><text x="295" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="422" y="107" font-size="13" font-weight="600" text-anchor="start" fill="#121212">Open export</text><circle cx="400" cy="106" r="14" fill="#121212"/><text x="400" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="527" y="187" font-size="13" font-weight="600" text-anchor="start" fill="#121212">Copy names</text><circle cx="505" cy="186" r="14" fill="#121212"/><text x="505" y="191" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="610" y="299" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Paste and send</text><circle cx="610" cy="266" r="14" fill="#121212"/><text x="610" y="271" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+</svg>
