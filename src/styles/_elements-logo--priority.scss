@@ -1301,6 +1301,50 @@ blockquote {
 	}
 }
 
+// Decision copy beside its impact/effort chart on desktop, so the section fits
+// one screen. Stacks in source order (copy, chart, result) below desktop.
+.decision-split {
+	@media (min-width: $breakForDesktop) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		grid-template-rows: auto 1fr;
+		column-gap: var(--ds-space-prose-block);
+
+		.decision-split__text {
+			grid-column: 1;
+		}
+		.graph-priority--side {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--ds-space-prose-paragraph);
+			margin-block: 0;
+		}
+		.graph-chart {
+			width: 100%;
+		}
+		.graph-key {
+			padding-bottom: 0;
+		}
+		// small chart: same marker size as mobile, so A and B don't touch
+		.point {
+			width: 28px;
+			height: 28px;
+			font-size: var(--ds-typography-component-graph-point-size-mobile);
+			line-height: var(--ds-typography-component-graph-point-line-height-mobile);
+
+			i {
+				width: 16px;
+				height: 16px;
+				top: -12px;
+				left: -16px;
+				font-size: var(--ds-typography-scale-body-small-size);
+			}
+		}
+	}
+}
+
 // One object in several component views (Aprimo OOUX): labeled, framed screenshots.
 // Card + grid share a row on desktop (columns in proportion to the images, so both
 // render at the same scale); everything stacks on mobile.
