@@ -783,6 +783,22 @@ section.bg-dark-3 {
 			}
 		}
 	}
+	&.battlemage {
+		background: #7A2B35; // the app's maroon; not in the Figma token set yet
+
+		.preview {
+			background: url("../images/battlemage/battlemage-wordmark.png") no-repeat center center;
+			background-size: 80% auto;
+		}
+		&.project--back {
+			background: var(--ds-color-surface-card-back);
+
+			.preview {
+				background: url("../images/battlemage/desktop.jpg") no-repeat left top;
+				background-size: cover;
+			}
+		}
+	}
 	&.aquent {
 
 		background: var(--ds-color-surface-card-aquent);

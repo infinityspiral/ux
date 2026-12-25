@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232" width="680" height="232" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="41" font-size="14" fill="#55545a">Spell list</text>
+<rect x="0" y="80" width="680" height="72" rx="6" fill="#efeeeb"/><text x="14" y="121" font-size="14" fill="#55545a">Character menu</text>
+<rect x="0" y="160" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="201" font-size="14" fill="#55545a">Character form</text>
+<polyline points="190,46 295,126 400,186 505,186 610,46" fill="none" stroke="#B3261E" stroke-width="3"/>
+<text x="190" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Tap header</text><circle cx="190" cy="46" r="14" fill="#121212"/><text x="190" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="317" y="122" font-size="13" font-weight="600" text-anchor="start" fill="#121212">Add new</text><circle cx="295" cy="126" r="14" fill="#121212"/><text x="295" y="131" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="400" y="217" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Type a name</text><circle cx="400" cy="186" r="14" fill="#121212"/><text x="400" y="191" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="505" y="217" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Add character</text><circle cx="505" cy="186" r="14" fill="#121212"/><text x="505" y="191" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="610" y="25" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Tap +</text><circle cx="610" cy="46" r="14" fill="#121212"/><text x="610" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 152" width="680" height="152" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="72" rx="6" fill="#fff"/><text x="14" y="41" font-size="14" fill="#55545a">Spell list</text>
+<rect x="0" y="80" width="680" height="72" rx="6" fill="#efeeeb"/><text x="14" y="121" font-size="14" fill="#55545a">Character setup</text>
+<text x="190" y="121" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Not needed</text>
+<circle cx="190" cy="46" r="18" fill="none" stroke="#1E7A4A" stroke-width="3"/>
+<text x="190" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#121212">Tap a spell</text><circle cx="190" cy="46" r="14" fill="#121212"/><text x="190" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+</svg>

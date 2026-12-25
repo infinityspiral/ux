@@ -2350,6 +2350,52 @@ section.bg-dark-3::before {
   background: url("../images/colorcompare/06-hsl-face1.jpg") no-repeat left top;
   background-size: cover;
 }
+.project.battlemage,
+.bg-neutral a.project.battlemage,
+.bg-light-1 a.project.battlemage,
+.bg-light-2 a.project.battlemage,
+.bg-light-3 a.project.battlemage,
+.bg-light-4 a.project.battlemage,
+.bg-dark-2 a.project.battlemage,
+.bg-dark-3 a.project.battlemage,
+.project-flip .project.battlemage {
+  background: #7A2B35;
+}
+.project.battlemage .preview,
+.bg-neutral a.project.battlemage .preview,
+.bg-light-1 a.project.battlemage .preview,
+.bg-light-2 a.project.battlemage .preview,
+.bg-light-3 a.project.battlemage .preview,
+.bg-light-4 a.project.battlemage .preview,
+.bg-dark-2 a.project.battlemage .preview,
+.bg-dark-3 a.project.battlemage .preview,
+.project-flip .project.battlemage .preview {
+  background: url("../images/battlemage/battlemage-wordmark.png") no-repeat center center;
+  background-size: 80% auto;
+}
+.project.battlemage.project--back,
+.bg-neutral a.project.battlemage.project--back,
+.bg-light-1 a.project.battlemage.project--back,
+.bg-light-2 a.project.battlemage.project--back,
+.bg-light-3 a.project.battlemage.project--back,
+.bg-light-4 a.project.battlemage.project--back,
+.bg-dark-2 a.project.battlemage.project--back,
+.bg-dark-3 a.project.battlemage.project--back,
+.project-flip .project.battlemage.project--back {
+  background: var(--ds-color-surface-card-back);
+}
+.project.battlemage.project--back .preview,
+.bg-neutral a.project.battlemage.project--back .preview,
+.bg-light-1 a.project.battlemage.project--back .preview,
+.bg-light-2 a.project.battlemage.project--back .preview,
+.bg-light-3 a.project.battlemage.project--back .preview,
+.bg-light-4 a.project.battlemage.project--back .preview,
+.bg-dark-2 a.project.battlemage.project--back .preview,
+.bg-dark-3 a.project.battlemage.project--back .preview,
+.project-flip .project.battlemage.project--back .preview {
+  background: url("../images/battlemage/desktop.jpg") no-repeat left top;
+  background-size: cover;
+}
 .project.aquent,
 .bg-neutral a.project.aquent,
 .bg-light-1 a.project.aquent,
@@ -5381,6 +5427,86 @@ html.is-lightbox-open {
 }
 .cc-timeline--tradeoffs .cc-timeline__stage li > i {
   line-height: inherit;
+}
+
+.split-figure__row--phones .badged-img,
+.split-figure__row--phones .ui-shot,
+.split-figure__row--panels .badged-img,
+.split-figure__row--panels .ui-shot {
+  max-width: 375px;
+}
+.split-figure__row--phones .split-figure__title,
+.split-figure__row--panels .split-figure__title {
+  margin-bottom: var(--ds-space-prose-label);
+}
+.split-figure__row--phones .cc-legend,
+.split-figure__row--panels .cc-legend {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-prose-paragraph);
+  margin-top: var(--ds-space-prose-paragraph);
+}
+
+.split-figure__row--phones,
+.split-figure__row--delight {
+  gap: var(--ds-space-xl);
+}
+
+.split-figure__row--delight img + :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
+  margin-top: var(--ds-space-xl);
+}
+
+@media (min-width: 992px) {
+  .split-figure__row--panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cc-timeline--thirds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ds-space-md);
+  }
+}
+.split-figure ul.swatch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-md);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.split-figure ul.swatch-list li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.split-figure ul.swatch-list li::before {
+  content: none;
+}
+@media (min-width: 992px) {
+  .split-figure ul.swatch-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.swatch-list__chip {
+  height: var(--ds-space-3xl);
+  margin-bottom: var(--ds-space-prose-label);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+  border-radius: var(--ds-radius-sm);
+}
+
+.swatch-list__name {
+  font-weight: var(--ds-typography-weight-bold);
+}
+
+.swatch-list__use {
+  color: var(--ds-color-text-emphasis-low);
+  font-size: var(--ds-typography-scale-body-size);
+  line-height: var(--ds-typography-scale-body-line-height);
+}
+
+.split-figure__row > div > .split-figure__title {
+  margin-bottom: var(--ds-space-prose-label);
 }
 
 .sweden {

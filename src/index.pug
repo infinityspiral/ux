@@ -234,8 +234,18 @@ body
                         //
 
                     h3.looks-h4.projects-heading AI-assisted design process
-                    p.projects-intro No Figma on these two. I prototyped in working code with Claude, so I could test real interactions from the first version.
+                    p.projects-intro No Figma on these three. I prototyped in working code with Claude, so I could test real interactions from the first version.
                     .projects
+                        +flipCard('battlemage.html', 'battlemage')
+                            .preview
+                            .title <span class="company">InfinitySpiral</span> Battle Mage <span class="card-subtitle">D&amp;D Spell Finder</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Built a spell finder in 2 days that 5+ other players have used in real games. Saving your first spell takes 1 step instead of 5.
+                            p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
                         +flipCard('colorcompare.html', 'colorcompare')
                             .preview
                             .title <span class="company">InfinitySpiral</span> Color Compare <span class="card-subtitle">Windows Software</span>

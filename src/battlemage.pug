@@ -1,0 +1,287 @@
+include _header.pug
+//- One flow: chart on desktop, numbered list on phones, with its count beside it.
+mixin flow(title, cls, img, height, alt, steps, n, label, note)
+    .split-figure__group(class=cls)
+        p.split-figure__title= title
+        .cc-flow
+            .cc-flow__chart
+                img(src='images/battlemage/flows/' + img + '?v=2' width='680' height=height alt=alt loading='lazy')
+            ol.cc-flow__steps
+                each s in steps
+                    li
+                        span.cc-flow__lane= s[0]
+                        |  
+                        span= s[1]
+            .cc-flow__stat
+                p.cc-flow__n= n
+                p.cc-flow__label= label
+                p.cc-flow__note= note
+
+//- A phone screen with numbered badges on it and the matching legend underneath.
+mixin phone(title, img, alt, marks, h)
+    div
+        p.split-figure__title= title
+        span.badged-img
+            img.ui-shot(src='images/battlemage/' + img width='780' height=(h || 1688) alt=alt loading='lazy')
+            each m, i in marks
+                span.cc-badge(aria-hidden='true' style=`left: ${m[0]}%; top: ${m[1]}%;`)= i + 1
+        ol.cc-legend
+            each m, i in marks
+                li
+                    span.cc-badge(aria-hidden='true')= i + 1
+                    span.cc-legend__title= m[2]
+                    span.cc-legend__text= m[3]
+
+mixin card(status, title, works, costs, result)
+    li.cc-timeline__stage
+        p.cc-timeline__pivot= status
+        p.cc-timeline__title= title
+        ul
+            each w in works
+                li
+                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                    span= w
+            each c in costs
+                li
+                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                    span= c
+        p.cc-timeline__result #[strong Result:] #{result}
+
+body
+    .wrapper.bg-light-1
+        .page
+            include _navigation.pug
+            section.bubble(data-title="Overview")
+                .content
+                    h1.looks-h2.overline Battle Mage
+                    p.overline D&D Spell Finder
+                    p.overline.overline--subtitle Web Application
+                    .tags
+                        .tag.ux UX
+                        .tag.ui UI
+                        .tag.fd Dev
+                        .tag.ai AI
+                    .split-figure
+                        div
+                            p.split-figure__title(style='margin-bottom: var(--ds-space-prose-label);') Before · Initial Claude Output
+                            img.ui-shot(src='images/battlemage/wizard-tracker-desktop.jpg' alt="The first version, Wizard Tracker, on desktop: dark gray panels, filters on the left, plain spell cards, and Spells and Slots tabs along the bottom." width='1280' height='900')
+                        div
+                            p.split-figure__title(style='margin-bottom: var(--ds-space-prose-label);') After · Battle Mage, renamed when the focus narrowed to combat
+                            img.ui-shot(src='images/battlemage/desktop.jpg' alt="Battle Mage on desktop: six chosen spells in a list on the left, spell cards with level, casting time and range on the right." width='1280' height='900' )
+                            small.caption Your shortlist on the left, every spell on the right.
+                        img.ui-shot(src='images/battlemage/add-desktop.gif' alt="Battle Mage: tapping the Acid Splash card gives it a red ribbon, and a quill writes its name into My spells." width='960' height='330' style='margin-top: var(--ds-space-prose-paragraph);')
+                        small.caption New in Battle Mage: tap a spell and a quill writes it into your list.
+
+                    h2.looks-h3 Overview
+                    p
+                        a(href="https://infinityspiral.com/battlemage/" target="_blank") Live Application <i class="fa fa-external-link"></i>
+                    p It’s your turn, the whole table is looking at you, and you’re still flipping through a book for the right spell. Battle Mage fixes that moment. Search, filter and shortlist spells on one screen, on whatever phone is already in your hand.
+                    p I started out building something much bigger, then cut it down to the one job that mattered.
+                    ul
+                        li #[strong Role:] I decided what it should do, designed it, directed the build and tested it in play.
+                        li #[strong Team:] Just me, with Claude writing the code from my direction. Spell data comes from two open sources, Open5e and the D&D 5e API.
+                        li #[strong Timeline:] 2 days from first build to a finished version.
+                        li #[strong Constraints:] It had to work on a phone, mid-game, with no login. It could only include the spells that are free to republish, not the ones in paid books.
+
+                    h2.looks-h3(data-title="Impact") Impact
+                    p Turns feel faster. Finding a spell is noticeably quicker than paging through the book or the tools we used before. That’s from playing with it. I haven’t timed it.
+                    .stat-row
+                        .stat-cell
+                            .stat-n 5+
+                            .stat-l Other players who told me they’ve used it in real games
+                        .stat-cell
+                            .stat-n 5 #[span.stat-n__sym.stat-n__sym--arrow →] 1
+                            .stat-l Steps to save your first spell, counted from the two builds
+                        .stat-cell
+                            .stat-n 2 days
+                            .stat-l From first build to finished version
+                        .stat-cell
+                            .stat-n 339
+                            .stat-l Spells on one screen (2024 rules)
+
+            section.bg-dark-3(data-title="Problem")
+                .content
+                    h2.looks-h3 Problem
+                    h3.looks-h6 Who had the problem?
+                    p D&D players who cast spells, starting with the ones at my own table.
+
+                    h3.looks-h6 Where & when
+                    p At the game table, mostly on a phone. Mid-combat, when it’s their turn and they need a spell now.
+
+                    h3.looks-h6 What was going wrong?
+                    p Picking a spell means juggling casting time, range, area, damage, concentration and what you prepared, all at once. The book holds all of that, but not in a form you can compare quickly.
+                    p There’s no business behind this one. The cost is the group’s time: every minute one player spends searching, everyone else spends waiting, and the fight loses its momentum.
+
+            section.bg-white(data-title="What I got wrong")
+                .content
+                    h2.looks-h3 What I got wrong
+                    h3.looks-h6 Initial assumption
+                    p A spellcaster needs a full tracker, with characters, spell slots and spells each in their own place.
+                    p So I built that, and called it Wizard Tracker. Then I used it myself, and the problem was obvious. You couldn’t save a single spell until you’d created a character. And the character and slot tracking repeated what’s already on the character sheet in front of you.
+                    h3.looks-h6 Insight
+                    p Players already had somewhere to track their character. What they didn’t have was a fast way to find the right spell. I caught this by using it, not through research.
+
+            section.bg-light-1(data-title="Key decisions")
+                .content
+                    h2.looks-h3 Decision 1 · Do one job instead of three
+                    p The initial Claude output, Wizard Tracker, split one task across a character menu, a form and two tabs. I could keep the full tracker, cut down to a spell finder, or bring slots back in a friendlier form. For that last one I built a working abacus where you slide beads to spend slots.
+                    p I went with the spell finder. Characters and slots went, and saved spells moved into a My spells list that’s always on screen. What I gave up: players still have to track spell slots somewhere else.
+                    p The name changed with it. Wizard Tracker described keeping track of a character. Battle Mage says when you use it: in the middle of a fight.
+                    h3.looks-h6 Same task, two flows
+                    p Save your first spell, starting from the spell list with nothing set up. Every change of row is a change of screen. Counted from the steps in each build, not measured with users.
+                    .split-figure.split-figure--options
+                        +flow('Prototype A · Initial Claude Output', 'is-worst', 'wizard-tracker.svg', 232, 'Prototype A, Initial Claude Output: 5 steps, 3 screen changes', [['Spell list', 'Tap the header'], ['Character menu', 'Tap Add new'], ['Character form', 'Type a name'], ['Character form', 'Tap Add character'], ['Spell list', 'Tap + on a spell']], 5, 'Steps', 'You had to make a character before the + even appeared.')
+                        +flow('Prototype B · Battle Mage (picked)', 'is-picked', 'battle-mage.svg', 152, 'Prototype B, Battle Mage (picked): 1 step, no screen changes', [['Spell list', 'Tap a spell']], 1, 'Step', 'Nothing to set up.')
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Before and after
+                    .split-figure
+                        .split-figure__row.split-figure__row--phones
+                            +phone('Prototype A · Initial Claude Output', 'wizard-tracker-phone.jpg', 'Wizard Tracker on a phone: a dark screen with search, two folded groups, two dropdowns and a Filters button above the results, and Spells and Slots tabs at the bottom.', [[53, 2.9, 'Character menu', 'Saving a spell starts here, not on the spell.'], [50, 28.4, 'Five separate controls', 'Search, Situation, Class, Sort and Group, plus a Filters button.'], [84, 96.5, 'Slots tab', 'A second job with its own screen.'], [88, 69, 'The friction', 'No way to save a spell from its card, and nothing saying why.']])
+                            +phone('Prototype B · Battle Mage (picked)', 'phone.jpg', 'Battle Mage on a phone: a parchment screen with one search bar, spell cards and a My spells bar at the bottom.', [[45, 16.8, 'One search bar', 'Search, filters and sort share a single field.'], [13.5, 42.5, 'Level first', 'A big number replaces the old level headings.'], [93.5, 36.5, 'Facts that decide a turn', 'Casting time and range sit in the same spot on every card.'], [60, 97, 'My spells', 'Your shortlist stays within thumb reach.']])
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Tradeoffs
+                    ol.cc-timeline.cc-timeline--tradeoffs.cc-timeline--thirds(aria-label='Decision 1 tradeoffs')
+                        +card('Not picked', 'Prototype A · Initial Claude Output', ['Everything in one app', 'Slots worked out for you'], ['Setup before your first spell', 'Three jobs competing for space', 'Generic look, with nothing that hints at D&D', 'Poor visual hierarchy'], 'I dropped it after using it myself.')
+                        +card('Picked', 'Prototype B · Battle Mage', ['Save a spell in one tap', 'One screen to learn', 'More immersive: it looks like part of the game', 'Clearer what you can tap'], ['Slots tracked somewhere else', 'No separate list per character'], '5+ other players have used it in real games.')
+                        +card('Not picked', 'Prototype C · Bead slot tracker', ['Slots worked out from class and level', 'Big beads, easy to tap'], ['Repeats the character sheet', 'Brings back the scope I’d just cut'], 'Built as a preview and discarded. Never tested with players.')
+
+            section.bg-light-2(data-title="Look and theme")
+                .content
+                    h2.looks-h3 Look and theme · From generic tool to spellbook
+                    p The initial Claude output worked, but it could have been any app: gray panels, a standard system font and the same weight on almost everything. Nothing hinted at D&D, and nothing told your eye where to start.
+                    p Most of the visual work between Prototype A and Prototype B was me making choices about theme, hierarchy and what looks tappable. Here are three of them.
+
+                    h3.looks-h5 1. Give it a world
+                    p Prototype A felt like an admin tool. Players already have books and paper character sheets in front of them, so I wanted the app to sit naturally beside those: aged paper, brown ink and a maroon accent.
+                    .split-figure
+                        .split-figure__row
+                            div
+                                p.split-figure__title Prototype A · Initial Claude Output
+                                img.ui-shot(src='images/battlemage/wizard-tracker-desktop.jpg' alt="Prototype A on desktop: dark gray panels with white text, and Spells and Slots tabs along the bottom." width='1280' height='900' loading='lazy')
+                            div
+                                p.split-figure__title Prototype B · Battle Mage (picked)
+                                img.ui-shot(src='images/battlemage/desktop.jpg' alt="Prototype B on desktop: parchment background, brown ink and maroon panel headers." width='1280' height='900' loading='lazy')
+                        ul.swatch-list(aria-label='Battle Mage colors')
+                            li
+                                span.swatch-list__chip(style='background: #E9DCC3;')
+                                span.swatch-list__name Paper
+                                span.swatch-list__use The page
+                            li
+                                span.swatch-list__chip(style='background: #2B2119;')
+                                span.swatch-list__name Ink
+                                span.swatch-list__use Spell names
+                            li
+                                span.swatch-list__chip(style='background: #5A4A3A;')
+                                span.swatch-list__name Faded ink
+                                span.swatch-list__use Labels and descriptions
+                            li
+                                span.swatch-list__chip(style='background: #7A2B35;')
+                                span.swatch-list__name Maroon
+                                span.swatch-list__use Panel headers, casting time
+
+                    h3.looks-h5 2. Show your eye where to start
+                    p This is the same spell in both versions. In Prototype A, the facts you need on your turn ran together in one gray line. In Prototype B, each one has its own place, size and weight.
+                    .split-figure
+                        .split-figure__row.split-figure__row--phones
+                            +phone('Prototype A · Initial Claude Output', 'look-card-a.jpg', 'Prototype A spell card: Acid Splash in white, one gray line with level, school, casting time, range and components, then damage and a Damage tag.', [[78, 42, 'One gray line', 'Level, school, casting time and range all look the same.'], [93, 18, 'Flat card', 'The whole card opened the details, but nothing showed it.'], [30, 79, 'Leftover tag', 'Repeats what the damage line just said.']], 256)
+                            +phone('Prototype B · Battle Mage (picked)', 'look-card-b.jpg', 'Prototype B spell card: a large level letter on the left, the underlined name Acid Splash, casting time in maroon at the top right, and the description below.', [[13.5, 48, 'Level number', 'Big enough to scan down the list.'], [55, 33, 'Name', 'The boldest line, underlined so it looks tappable.'], [94, 18, 'Casting time', 'First in its column and in maroon, because it decides your turn.'], [94, 57, 'Description', 'A bookish serif for reading, kept apart from the labels.']], 410)
+
+                    h3.looks-h5 3. Make it clear what you can tap
+                    p The filters got the same treatment. I swapped the pills for paper tiles in an even grid, and the selected one looks pressed in.
+                    .split-figure
+                        .split-figure__row.split-figure__row--phones
+                            +phone('Prototype A · Initial Claude Output', 'look-filters-a.jpg', 'Prototype A filters on a phone: rounded outline buttons of different widths, with Clear filters and Show spells buttons at the bottom.', [[80, 52.6, 'Uneven pills', 'Every button is a different width, so nothing lines up.'], [50, 95.5, 'Extra buttons', 'Results already updated live, so Show spells had nothing to do.']])
+                            +phone('Prototype B · Battle Mage (picked)', 'look-filters-b.jpg', 'Prototype B filters on a phone: parchment tiles in two even columns, with the selected Damage tile in dark brown.', [[80, 77.8, 'Even grid', 'Two columns, so you can scan straight down.'], [93, 47, 'Paper tiles', 'Soft edges and a slight shadow make them look pressable.'], [42, 47, 'Pressed in ink', 'The selected tile goes dark, like ink on the page.']])
+
+                    h3.looks-h6 What I tried and took out
+                    p I pushed the paper further at first, with stains, fibers and worn edges. In the darker patches the small text got hard to read, and I ended up taking all of it out. The paper is there to set the mood, not to compete with the spells.
+
+            section.bg-white
+                .content
+                    h2.looks-h3 Decision 2 · Make the whole card the button
+                    p Adding a spell is the main thing you do here, but it lived in a narrow + column. That column took about 14% of every card’s width on a phone.
+                    p So I made the whole card tappable. Tap it to add or remove the spell, and tap the underlined name to read the full text. Added cards get a red ribbon, like a bookmarked page. What I gave up: the full text used to open from anywhere on the card. Now you have to hit the name.
+                    .split-figure
+                        .split-figure__row.split-figure__row--phones
+                            +phone('Prototype A · + column', 'plus-column-phone.jpg', 'Earlier phone version: a My spells panel at the top, then search, sort and filters, then cards with a + column on the right.', [[13.6, 75, 'Card opens the details', 'The biggest target did the less common job.'], [50, 14.2, 'My spells on top', 'An empty panel pushed the results down.'], [78, 45, 'Controls stacked up', 'Search, sort and filters each took their own space.'], [90, 64, 'The friction', 'The main action, squeezed into a thin strip.']])
+                            +phone('Prototype B · Whole card (picked)', 'whole-card-phone.jpg', 'Current phone version: two added spells with a maroon frame and red ribbon, above one that hasn’t been added.', [[62, 34, 'Tap anywhere', 'The card is the add button.'], [54, 61.8, 'Underlined name', 'Opens the full spell.'], [11.4, 47.5, 'Ribbon', 'Shows it’s already in your list.'], [96, 67, 'Maroon frame', 'Makes your picks easy to spot while scrolling.']])
+                    p On phones I also moved My spells into a bar at the bottom and merged search, sort and filters into one field. The first spell now starts about 30% of the way down the screen instead of 60%.
+
+            section.bg-white.section--continued
+                .content
+                    h3 Tradeoffs
+                    ol.cc-timeline.cc-timeline--tradeoffs(aria-label='Decision 2 tradeoffs')
+                        +card('Not picked', 'Prototype A · + column', ['The + is a familiar sign for “add”', 'Details open from anywhere on the card'], ['Takes about 14% of each card on a phone', 'Repeats the same button on every card'], 'Replaced after my own use.')
+                        +card('Picked', 'Prototype B · Whole card', ['The biggest target does the main job', 'More room for the spell itself'], ['Only the name opens the details', 'No + to signal it, so the empty list has to explain'], 'This is the version players use. I didn’t test it side by side with the + column.')
+
+            section.bg-light-1
+                .content
+                    h2.looks-h3 Decision 3 · Only show Clear when there’s something to clear
+                    p I’d put Clear in each panel’s header, right beside the arrow that folds the panel. Miss the arrow and you could wipe your filters, with no “are you sure?” to catch it.
+                    p I moved Clear to the end of the panel. First I grayed it out when there was nothing to clear, then I hid it completely. An empty panel stays quiet, and seeing Clear appear tells you something is switched on. What I gave up: Clear is farther away. With a lot of filters open, you scroll to reach it.
+                    .split-figure
+                        .split-figure__row.split-figure__row--panels
+                            div
+                                p.split-figure__title Prototype A · In the header
+                                img.ui-shot(src='images/battlemage/clear-header.jpg' alt="Prototype A: Clear spells sits beside the fold arrow in the My spells header, and Clear filters in the Filters header." width='384' height='942' loading='lazy')
+                            div
+                                p.split-figure__title Prototype C · Something to clear
+                                img.ui-shot(src='images/battlemage/clear-shown.jpg' alt="Prototype C with a filter on and two spells added: each panel ends with a Clear button under a thin line." width='384' height='942' loading='lazy')
+                            div
+                                p.split-figure__title Prototype C · Nothing to clear
+                                img.ui-shot(src='images/battlemage/clear-hidden.jpg' alt="Prototype C with nothing set: neither panel has a Clear button." width='384' height='741' loading='lazy')
+
+            section.bg-light-1.section--continued
+                .content
+                    h3 Tradeoffs
+                    ol.cc-timeline.cc-timeline--tradeoffs.cc-timeline--thirds(aria-label='Decision 3 tradeoffs')
+                        +card('Not picked', 'Prototype A · In the header', ['Always within reach', 'Same place in every panel'], ['Right beside the fold arrow', 'No safety net on Clear filters'], 'Replaced.')
+                        +card('Not picked', 'Prototype B · End of panel, grayed out', ['Can’t be hit while folding a panel', 'Always in the same place'], ['A dead button in an empty panel', 'Farther to reach'], 'I tried it, and it was still clutter.')
+                        +card('Picked', 'Prototype C · End of panel, hidden', ['Can’t be hit while folding a panel', 'Only there when it’s useful'], ['Farther to reach', 'You can’t see it until you need it'], 'In the live version.')
+
+            section.bg-white(data-title="Moments of delight")
+                .content
+                    h2.looks-h3 Moments of delight
+                    p The paper look sets the scene. The small animations carry it further, and each one tells you something.
+                    h3.looks-h6 A quill writes it in
+                    p Add a spell and a quill writes its name into My spells, so you see exactly where it went.
+                    p
+                        img.ui-shot(src='images/battlemage/add-desktop.gif' alt="Adding a spell on desktop: a quill writes the name into My spells." width='960' height='330' loading='lazy' style='width: 100%;')
+                    .split-figure
+                        .split-figure__row.split-figure__row--delight
+                            div
+                                h3.looks-h6 On a phone, it gets out of the way
+                                p The bar opens, the quill writes, and the bar folds back down.
+                                img.ui-shot(src='images/battlemage/add-phone.gif' alt="Adding a spell on a phone: the My spells bar opens, the name is written, and the bar closes." width='312' height='675' loading='lazy' style='max-width: 312px;')
+                            div
+                                h3.looks-h6 Crossing it off
+                                p Hover over the × and a line runs through the name. You see what’s about to go before you commit.
+                                img.ui-shot(src='images/battlemage/cross-off.gif' alt="Hovering over the remove button draws a line through the spell’s name." width='552' height='320' loading='lazy')
+                                h3.looks-h6 Knowing when to stop
+                                p I also had every letter glow like an ember behind the quill. It looked great once and felt slow by the third spell, so I cut it.
+
+            section.bg-light-1(data-title="Validation")
+                .content
+                    h2.looks-h3 Validation
+                    p Real use during real games: me, plus 5 or more other players who told me they’ve used it in theirs. No formal usability test, and no timed comparison.
+                    ul.checkmark-list
+                        li It held up mid-combat.
+                        li Other players took it up.
+                        li Finding a spell was noticeably faster than using the book.
+                    h3.looks-h6 What still doesn’t work
+                    ul
+                        li #[strong Missing spells.] Only the free rules are included, so a spell from a paid book won’t show up.
+                        li #[strong No sync.] My spells stays on one device. Build your list on a laptop and it isn’t on your phone.
+                    h3.looks-h6 Insight
+                    p Working with AI, adding a feature is so cheap that it’s easy to end up with three jobs on one screen. The hard part was deciding what to take out.
+
+            section.bg-light-2(data-title="What I’d do next")
+                .content
+                    h2.looks-h3 What I’d do next
+                    p I’d start with the missing spells, because a finder that doesn’t have your spell sends you straight back to the book. My plan is to license the paid content and offer it as a pro tier subscription. After that comes keeping My spells the same across devices. I haven’t settled how yet.
+
+include _footer.pug

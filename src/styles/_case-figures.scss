@@ -500,3 +500,61 @@
 	&::before { content: none; }
 	> i { line-height: inherit; }
 }
+
+// Battle Mage: phone screens and panel crops. The images keep their real size, so they stay sharp
+// when the row stacks; each legend runs in one column under its own screen.
+.split-figure__row--phones,
+.split-figure__row--panels {
+	.badged-img,
+	.ui-shot { max-width: 375px; }
+	.split-figure__title { margin-bottom: var(--ds-space-prose-label); }
+	.cc-legend {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ds-space-prose-paragraph);
+		margin-top: var(--ds-space-prose-paragraph);
+	}
+}
+.split-figure__row--phones,
+.split-figure__row--delight {
+	gap: var(--ds-space-xl);
+}
+.split-figure__row--delight img + #{$look-h6} { margin-top: var(--ds-space-xl); }
+@media (min-width: $breakForDesktop) {
+	.split-figure__row--panels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	// Three options side by side.
+	.cc-timeline--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-md); }
+}
+
+// A project's palette: color chip, name and where it's used. Two per row on phones, four on desktop.
+.split-figure ul.swatch-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ds-space-md);
+	max-width: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		&::before { content: none; }
+	}
+	@media (min-width: $breakForDesktop) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.swatch-list__chip {
+	height: var(--ds-space-3xl);
+	margin-bottom: var(--ds-space-prose-label);
+	border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
+	border-radius: var(--ds-radius-sm);
+}
+.swatch-list__name { font-weight: var(--ds-typography-weight-bold); }
+.swatch-list__use {
+	color: var(--ds-color-text-emphasis-low);
+	font-size: var(--ds-typography-scale-body-size);
+	line-height: var(--ds-typography-scale-body-line-height);
+}
+// A title above an image in a row: 8px, like the phone and panel rows.
+.split-figure__row > div > .split-figure__title { margin-bottom: var(--ds-space-prose-label); }
