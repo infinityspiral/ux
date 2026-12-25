@@ -180,7 +180,19 @@ window.addEventListener('load', () => {
       // out of the content. Hover or focus opens it again.
       // Scrolling collapses it straight away, so it never sits over the
       // content someone has started reading.
-      sectionNavEl.classList.add('is-visible', 'is-expanded')
+      // Only where the open list fits beside the content: on narrower windows
+      // it would cover the text, so there it starts as dots.
+      const introFits = () => {
+        const labels = Array.from(sectionNavEl.querySelectorAll('.ds-section-nav__label'))
+        const labelWidth = Math.max(...labels.map(el => el.scrollWidth)) // full text width, even while clipped
+        const openRight = sectionNavEl.getBoundingClientRect().right + labelWidth + 24 // extra gap and padding when open, plus clearance
+        return Array.from(document.querySelectorAll('section :is(h1, h2, h3, h4, p, li, small, img)')).every(el => {
+          const r = el.getBoundingClientRect()
+          return r.width === 0 || r.right <= 0 || r.left >= openRight
+        })
+      }
+      sectionNavEl.classList.add('is-visible')
+      if (introFits()) sectionNavEl.classList.add('is-expanded')
       const collapseIntro = () => {
         clearTimeout(introTimer)
         window.removeEventListener('scroll', collapseIntro)
