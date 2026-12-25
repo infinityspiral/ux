@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 72" width="680" height="72" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif">
+<rect width="680" height="72" rx="6" fill="#efeeeb"/>
+<text x="14" y="41" font-size="14" fill="#55545a">Stages</text>
+<line x1="132" y1="36" x2="636" y2="36" stroke="#B3261E" stroke-width="3"/>
+<circle cx="132" cy="36" r="14" fill="#121212"/><text x="132" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<circle cx="216" cy="36" r="14" fill="#121212"/><text x="216" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<circle cx="300" cy="36" r="14" fill="#121212"/><text x="300" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<circle cx="384" cy="36" r="14" fill="#121212"/><text x="384" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<circle cx="468" cy="36" r="14" fill="#121212"/><text x="468" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<circle cx="552" cy="36" r="14" fill="#121212"/><text x="552" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<circle cx="636" cy="36" r="14" fill="#121212"/><text x="636" y="41" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+</svg>
