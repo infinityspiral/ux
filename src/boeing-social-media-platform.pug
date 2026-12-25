@@ -2,90 +2,184 @@ include _header.pug
 body
     .wrapper.bg-light-1
         .page
-            header
-                h1 Christopher Norton
-                nav
-                    a(href='#') Home
-                    a(href='#projects') Projects
-                    a(href='#contactForm') Contact
-                    a(href='https://www.linkedin.com/in/christopher-p-norton/', target='_blank', class='linkedin')
-                        img(src='images/logos/icons8-linkedin-50.png', class='icon-linkedin', style='height: 40px; position:relative; top:-13px; ')
-
-
-
-            section.bubble
+            include _navigation.pug
+            section.bubble(data-title="Overview: Limited")
                 .content
-                    h2.has-subtitle Boeing inSite
-                    p Social Media Platform
+                    h1.looks-h2.overline Boeing
+                    p.overline inSite
+                    p.overline.overline--subtitle Internal Social Platform
                     .tags
                         .tag.ux UX
                         .tag.ui UI
                         .tag.uxr UXR
                         .tag.redacted Limited
 
+                    h2.looks-h3 Overview
+                    p inSite is Boeing’s internal social platform. Think Facebook, but for finding the coworker who knows composites, asking a question, sharing news, or running a group. It held decades of knowledge shared between departments, and it was showing its age.
+                    p I was asked to “throw some UX on it” so it would work on phones. It turned out several flows were broken on desktop too, so copying them to a smaller screen would have given people the same problems twice.
                     p
-                        img(src='images/boeing/insite/miro1.png')
-                    h3.looks-h4 Impact
-                    p Improved communication between teams and preserved existing knowledge libraries.
+                        img.ui-shot(src='images/boeing/boeing-insite.jpg' alt="inSite people search on desktop and phone, mocked up in Miro: results with photos and contact details, and facets that narrow the search, with a sticky note explaining how they work." width='1965' height='900' style='width: 100%;')
+                    small.caption People search on desktop and phone, mocked up in Miro.
+                    ul
+                        li #[strong Role:] UX, UI and user research. I was the only designer. I did the flows, wireframes, prototypes and usability testing.
+                        li #[strong Team:] A product owner and a dev team, who built it.
+                        li #[strong Timeline:] 6 to 12 months. I left shortly after the new flows were released.
+                        li #[strong Constraints:] Tight security, phones many employees couldn’t use for work, and a legacy product people already relied on.
 
-                    div
-                        h3.looks-h4 Problem Solving Summary
-                        ul.timeline-horizontal
-                            li Review current process
-                            li Examine personas, journey and context
-                            li User permissions and feature prioritization
-                            li Whiteboarding flows and wireframing
-                            li Prototyping
-                            li Usability testing
-                            li Development
-                            li Quantitative and Qualitative
+                    h2.looks-h3 Impact
+                    ul
+                        li #[strong Very few people switched back to the old interface] after opting in to the new one. The team told me this from the rollout. I don’t have the exact number.
+                        li #[strong Moved the team off a page-by-page parity checklist.] We cut mobile down to the features that needed it. That’s a change I saw in how the team worked, not a metric.
+                        li #[strong Released flows with fewer steps,] using new components based on Material UI. That comes from the designs, not from timing anyone.
+                        li #[strong Gave users a direct line to the team.] They could try the update and send feedback before it rolled out to everyone, and the new report flow told us why some of them switched back.
 
-                        div
+            section.bg-light-1(data-title="Problem")
+                .content
+                    h2.looks-h3 Problem
+                    p People were struggling to finish tasks in the system, and some tasks had no flow at all. If someone posted something inappropriate, there was no way to flag it.
+                    h3.looks-h6 Who had the problem?
+                    p Boeing employees in different departments who needed to find people, ask questions, share news, form groups and organize events.
+                    h3.looks-h6 Where & when
+                    p Mostly on a work computer, during the workday, when they needed an answer or the person who had it. Using it on a phone meant having a company phone, or letting Boeing install its security policies on your own.
+                    h3.looks-h6 Why it mattered
+                    p inSite was where departments shared what they knew. If people can’t use it, that knowledge gets harder to find.
 
-                            figure
-                                img(src='images/john-deere/translations/usability-testing-scorecard.jpg', width='100%')
-                                figcaption Example from another project, but same the same format was used.
+            section.bg-white(data-title="What the brief got wrong")
+                .content
+                    h2.looks-h3 What the brief got wrong
+                    p The assumption was that desktop worked fine and phones just needed to catch up. When I joined, the team was moving through a list of pages and checking off each one that could be viewed on mobile. The hope was that I’d convert the existing screens. This was not going well.
+                    p I took a step back and looked at who was using inSite, what they were allowed to access, and where. Two things didn’t hold up:
+                    ul
+                        li #[strong Desktop wasn’t fine.] Several flows were fundamentally broken, so parity would have copied the problems.
+                        li #[strong Many people couldn’t use it on a phone.] Boeing’s security is baked in deep. At one point I had 3 different laptops just to work with different teams. A lot of the people we were designing for were limited to desktop unless they put company policies on their personal phones. Obviously that wasn’t going to fly.
 
-                        .section
-                            h3 Project Goal
-                            p Create feature parity for mobile and modernize look and feel of the UI. Also  improve flows for finding team members, forming groups, posting news, asking questions, and organizing team events.
-                            h3 Project Results
-                            p My involvement ended shortly after releasing the new flows but we saw very few users switching back to the old interface once they elected for the update. The update included new components based on Material UI as well as workflows with fewer steps.
-                            p <strong>Impact: </strong> Improved communication between teams and preserved existing knowledge libraries.
-                            h3 What Was Fixed
-                            p We updated the inline styles to use the Boeing design system based on Material Design suggestions and added new mobile equivalent examples to the pattern library. We built in a feedback loop with tools that allowed the user to elect the UI update and send feedback to the team.
-                            h3 What was Learned
-                            p The expectation from above was to just, "throw some UX on it,"  to make it work in mobile but several flows were fundamentally broken on desktop. Things like being able to flag/report inappropriate posts for example were non-existent.  Also not all mobile features needed parity. The level of security needed to be installed on phones was a blocker for large portions of intended personas which were limited by permissions to desktop use without installing company policies on personal phones. Obviously that wasn't going to fly.
+            section.bg-light-1(data-title="Key decisions")
+                .content
+                    h2.looks-h3 Decision 1 · Stop chasing full parity
+                    p The team was spending its time making every page work on mobile, including broken ones. Why build 2 things that don’t work?
+                    p We fixed the desktop flows and built mobile alongside them, but only for the features that needed it. I compared permissions with the user journey to help the team decide what came first.
+                    p #[strong What we gave up:] Some mobile features. Not everything on desktop made it to phones.
+                    //- Three options: as many columns as fit, one on phones.
+                    ol.cc-timeline.cc-timeline--tradeoffs(aria-label='Tradeoffs of each option' style='grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));')
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Picked
+                            p.cc-timeline__title Fewer features, both screens
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Effort goes to the features that matter most
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Phones get repaired flows, not copies of broken ones
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Some mobile features dropped
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Still two versions to design and build
+                            p.cc-timeline__result #[strong Result:] Released. Very few people switched back, according to the team.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Not picked
+                            p.cc-timeline__title Desktop first
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Faster to release
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Shows whether the fix helps before building it twice
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Phone users wait
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Leaves the mobile goal for later
+                            p.cc-timeline__result #[strong Result:] Discussed, not tried.
+                        li.cc-timeline__stage
+                            p.cc-timeline__pivot Not picked
+                            p.cc-timeline__title Full parity
+                            ul
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Easy to track as a checklist
+                                li
+                                    i.fa-solid.fa-thumbs-up(role='img' aria-label='Works')
+                                    span Everything is available on a phone
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Copies broken flows to a second screen
+                                li
+                                    i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
+                                    span Builds for people who can’t use it on a phone
+                            p.cc-timeline__result #[strong Result:] It was the plan when I joined, and people were still struggling.
 
+            section.bg-light-2
+                .content
+                    h2.looks-h3 Decision 2 · Add a way to report a post
+                    p Testing and feedback showed that reporting was a gap. Nobody could flag an inappropriate post, on any screen. A parity checklist would never catch that, because you can’t check off a page that doesn’t exist.
+                    p So we treated it as a missing flow and I designed it, instead of only converting what was already there. It was released with the new version, and it did a second job: people used it to tell us why they were switching back to the old interface.
 
-                    h3 What I Did
-                    .project-content-grid
-                        .section
-                            h4 Review current process
-                            p When I joined development was driven by full feature parity of desktop to mobile so just a list of pages the team was moving through and checking off that it could be viewed on mobile. So the hope for me was to just convert existing desktop screens into mobile equivalents. This was not going well. Users were still struggling to complete tasks in the system.
-                            h4 Examine personas, journey and context
-                            p I took a step back to look at things holistically because Boeing has a lot of security baked deep into their process.  At one point I had 3 different laptops to be able to work with different teams around the org because everything as so roped off. Working with applications via mobile required a company phone or installing invasive company policies on personal devices which created a huge amount of friction and made feature adoption on mobile very unlikely.
-                            p
-                                img(src='images/boeing/insite/posts.png')
-                            h4 User permissions and feature prioritization
-                            p I examined permissions in context with the journey it really helped give the team perspective on prioritizing features.  Do we fix a broken flow in the desktop app and also spend time creating parity on the mobile app or do we release faster and just fix the broken desktop flow first to see if that even moves the needle?  Why build 2 things that don't work?  This new lens allowed the team to be more focused and intentional with a better chance at having a real impact- or at least learn faster.
+            section.bg-white
+                .content
+                    h2.looks-h3 Decision 3 · Let people opt in, and let them go back
+                    p People already relied on the old interface, and a redesign can break habits even when it fixes problems.
+                    p We let users turn on the new version themselves, send feedback, and switch back if it didn’t work for them. We paired that with an A/B rollout. Switching back became our danger metric: if people were leaving, we’d know something was wrong, and the report flow told us why.
 
-                        .section
-                            h4 Whiteboarding flows and wireframing
-                            p I collaborated with the product owner and the dev team using Miro to draw out some initial flows and verify that ideas were even possible.  It also helped balance the effort from the dev team to be able to walk through some of their technical limitations and compromise on trade-offs and design alternatives. The comment system was also really helpful in resolving a visual to-do list for design using existing problem screenshots.
-                            p
-                                img(src='images/boeing/insite/miro2.png')
-                            h4 Prototyping
-                            p I built out interactive high-fidelity prototypes using Sketch and Figma pulling in styles from the new design system and updating library components as needed.
-                            p
-                                img(src='images/boeing/insite/inSite_D_FP_Results_Facet_Filter_CN.jpg')
-                        .section
-                            p
-                                img(src='images/boeing/insite/inSite_FP_AdvResults_CN.png')
-                        .section
-                            h4 Usability testing
-                            p I wrote and conducted remote usability testing with internal users.  I converted all the squishy feedback into metrics by charting feedback based on how much or how many times the user needed help to complete various tasks. I had done similar things for a Translations app for John Deere.
-                            h4 Quantitative and Qualitative
-                            p I also established a feedback loop allowing existing users to self-select and opt-in to upcoming releases to be able to provide feedback before rollouts would begin.  Rolling out with A/B testing also allowed us some danger metrics by seeing which users set their UI back after trying out the new system.
-                            p
-                                img(src='images/john-deere/translations/usability-testing-scorecard.jpg')
+            section.bg-light-1(data-title="Validation")
+                .content
+                    h2.looks-h3 Validation
+                    ul.checkmark-list
+                        li Before design: I mapped flows in Miro with the product owner and devs, to check that ideas were possible before I polished them. Color-coded notes kept to-dos, open questions and decisions apart.
+                        li Usability testing: Remote sessions with 6 to 10 internal users, on interactive prototypes made in Sketch and Figma. I scored each task by how much help the person needed, which turned squishy feedback into something we could compare.
+                        li After release: Opt-in feedback, plus watching who switched back. Very few did, and the report flow collected their reasons.
+                    p #[strong What still didn’t work:] Mobile was still out of reach for anyone who couldn’t, or wouldn’t, put company policies on their phone. Design couldn’t fix that. I also left soon after release, so I never saw long-term usage.
+                    p
+                        img.ui-shot(src='images/boeing/insite/miro-video-pages.jpg' alt="Miro board with old inSite pages on the left and wireframes for a video discussion page on the right, in theater and regular views, covered in sticky notes and crossed-out links." width='1800' height='1092' loading='lazy' style='width: 100%;')
+                    small.caption Working through video and discussion pages with the team in Miro.
+                    p
+                        img.ui-shot(src='images/boeing/insite/usability-score-key.jpg' alt="Usability score key from 1, unable to complete task, to 5, completed task easily with no help, above a bar chart of average scores by role rising over five rounds." width='522' height='575' loading='lazy')
+                    small.caption The scoring format I used, shown here from a John Deere project.
+
+            section.bg-light-2(data-title="What I’d do next")
+                .content
+                    h2.looks-h3 What I’d do next
+                    p I’d take the top reason people gave for switching back, fix it, and test that flow again. There weren’t many of them, but they tried the new version and chose the old one, so they’d know exactly what we missed. Then I’d watch whether the next group to opt in stays.
+
+            section.bg-white(data-title="More screens")
+                .content
+                    h2.looks-h3 More screens
+                    .full-img
+                        h3.looks-h6 Choosing what shows in search results
+                        img.ui-shot(src='images/boeing/insite/inSite_D_FP_Results_Facet_Filter_CN.jpg' alt="Select Result Columns dialog over people search: categories such as expertise, location and job on the left, checkboxes for each field on the right." width='1440' height='1971' loading='lazy' style='width: 100%;')
+                    .full-img
+                        h3.looks-h6 People search on a phone
+                        img.ui-shot(src='images/boeing/insite/inSite_FP_AdvResults_CN.png' alt="People search results on a phone, with sort and tools menus and an Edit Search Criteria link in place of the desktop facets." width='375' height='1695' loading='lazy')
+
+            section.bg-light-1(data-title="More Context")
+                .content
+                    h2.looks-h3 A few more things I did during my time
+                    ul
+                        li Designed a mix of enterprise-level internal web and mobile applications such as a zero to production predictive sales application and upgrading a legacy community social platform similar to Facebook.
+                        li Designed flows managing <strong>billions</strong> in sales, expanding new business, creating quotes, managing inventory, monitoring future trends, and pushing predictive intelligence to sales leaders.
+                        li Designed landing pages and one-off sites for various departments and program initiatives like safety training or automating actions. For example, submitting and pre-classifying artifacts of historical significance to the Boeing historical department.
+                        li Designed responsive-design flows for a social platform similar to Facebook, allowing Boeing to preserve decades of interdepartmental knowledge sharing.
+                    h3.looks-h6 Specifically
+                    ul
+                        li Validated stakeholders across a range of concerns and access privileges to CTAs and content.
+                        li Used Figma to create high-fidelity, interactive prototypes for web and mobile applications as well as external interactions like email notifications and augmented reality to scan objects.
+                        li Established usability metrics and testing from 0 to 1, with feedback forms on new features, and live usability testing and scoring on prototypes.
+                        li Prioritized features so teams could update the most impactful features first vs just feature-parity of legacy products.
+                        li Provided markup instructions to dev teams to execute flows.
+                        li Utilized IBM's <strong>Carbon</strong> Design System as Well as Google's <strong>Material</strong> Design System
+                    h3.looks-h6 Sample initial questions
+                    p Design always depends on context. Before starting on any design I'm always looking to understand what the solution is supposed to achieve and for who and under what constraints for both the business and the user.
+                    ul.checkmark-list
+                        li What problem does this solve or what result are we aiming for?
+                        li Who is the audience?
+                        li When and where are they using our solution?
+                        li What facts and behaviors will likely affect the solution needed?
+                        li Do we need to validate any data?
+                        li How will we know it worked/how can it be measured?
+                        li What's the timeline to production?
+
+include _footer.pug
