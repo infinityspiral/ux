@@ -47,7 +47,7 @@ body
                         +stat('Information architecture', 1, '1 unified system object replaced 10 one-off objects', 'fewer objects')
                         +stat('Components', 4, '4 cross-platform components replaced 10 one-off components', 'fewer components')
                     ul
-                        li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions.
+                        li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions. Legacy DAM was no longer getting updates or fixes, so it kept its old version.
                         li #[strong People recognized it anywhere.] In prototype testing with 5 to 10 customers, they knew it was the same item from one view to the next, and they found actions faster. That's what I observed; I didn't time it.
                         li #[strong Teams stopped reopening the same question.] With the order and rules written down, a new property or CTA had an obvious place to go. This is what I saw working with the teams, not a measurement.
                         li #[strong Development teams joined design conversations earlier.] The object maps gave us something concrete to discuss, so edge cases came up before they were expensive. Also observed, not measured.
@@ -58,7 +58,7 @@ body
                     h3.looks-h6 Who had the problem?
                     p Customers who use Aprimo to manage their content, and the 5 internal dev teams building it.
                     h3.looks-h6 Where & when
-                    p Across Aprimo DAM, Marketing Ops and the Chrome extension, any time someone finds, checks, reviews or reuses a piece of content. For the teams, any time a property or CTA was added.
+                    p Across Aprimo's apps and extensions, any time someone finds, checks, reviews or reuses a piece of content. For the teams, any time a property or CTA was added.
 
                     //- One card, one continuous list; the audience sits in a left column, validation in a third.
                     h3.looks-h4.problem-groups__label What was going wrong
@@ -90,15 +90,15 @@ body
                                 li
                                     .problem-table__problem
                                         strong.problem-group__lead 5 teams, 10 implementations.
-                                        p 5 dev teams each used their own information architecture and components to represent the same content item across 2 enterprise applications and a browser extension.
+                                        p 5 dev teams each used their own information architecture and components to represent the same content item across 3 enterprise applications and 2 extensions.
                                     .problem-table__validation
                                         small.problem-table__validation-label Validated by
                                         div(style="display: grid; grid-template-columns: auto 1fr; column-gap: 1.6rem; row-gap: 0.4rem;")
                                             p(style="grid-column: 1 / -1; margin: 0;"): strong Content item audit:
-                                            strong 2 applications
-                                            span Aprimo DAM, Marketing Ops
-                                            strong 1 extension
-                                            span Chrome
+                                            strong 3 applications
+                                            span DAM (Legacy), Aprimo DAM, Marketing Ops
+                                            strong 2 extensions
+                                            span Chrome, Adobe Creative Cloud
                                 li
                                     .problem-table__problem
                                         strong.problem-group__lead Duplicated dev effort.
@@ -237,7 +237,7 @@ body
                 .content
                     h2.looks-h3 Decision 2 · Keep the order, change the amount
                     p A content item might be a small card or a full page. It can't look identical in both, but it has to feel like the same thing.
-                    p So every property has a fixed place in line: thumbnail, type, title, state, general details, type-specific details, custom fields, status. A view can skip a property, but it can't move one. The Marketing Ops card leaves out the type-specific and custom details, and the DAM card shows them. What they share is always in the same order.
+                    p So every property has a fixed place in line: thumbnail, type, title, usage stats (how often it was opened or downloaded), general details, type-specific details, custom fields, status. A view can skip a property, but it can't move one. The Marketing Ops card leaves out the type-specific and custom details, and the DAM card shows them. What they share is always in the same order.
                     //- attribute comparison, cut from images/aprimo/ooux/ci-comp.jpg
                     .fidelity-views
                         .fidelity-views__row.fidelity-views__row--thirds
@@ -272,7 +272,7 @@ body
                         li Customer testing: 5 to 10 customers worked through tasks in a clickable prototype. They recognized the content item in different views and found its actions faster. I was watching, not timing.
                         li Internal reviews: Product managers, owners and engineers reviewed it against their own apps. They caught properties I was missing, which is exactly what those reviews were for.
                         li Adoption: The shared component is live in two apps and both extensions.
-                    p #[strong What still didn't work:] Legacy DAM never got the shared version. The test was also small. I expected shorter training and fewer support tickets, but I don't have before and after numbers, so I can't say how much easier it made things.
+                    p #[strong What still didn't work:] Legacy DAM stayed on its old version. The test was also small. I expected shorter training and fewer support tickets, but I don't have before and after numbers, so I can't say how much easier it made things.
 
             section.bg-light-2(data-title="What I'd do next")
                 .content
