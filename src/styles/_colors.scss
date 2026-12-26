@@ -69,6 +69,9 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 .bg-light-1 {
   background: $color-bg-1;
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-1) h s 95%);
+  // Icon tiles keep the sage hue too, at the 12% saturation the band shows under its paper texture.
+  --ds-color-surface-icon-tile: hsl(from var(--ds-color-surface-band-1) h 12% 77%);
+  --ds-color-icon-tile: hsl(from var(--ds-color-surface-band-1) h 12% 28%);
   color: $color-text-dark;
 
   a {
@@ -81,6 +84,9 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 .bg-light-2 {
   background: $color-bg-2;
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-2) h s 95%);
+  // Set again here: the page wrapper is .bg-light-1, so its sage tiles would be inherited.
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: $color-text-dark;
 
   a {
@@ -93,6 +99,8 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 .bg-light-3 {
   background: $color-bg-3;
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-3) h s 95%);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: $color-text-dark;
 
   a {
@@ -104,6 +112,8 @@ $color-bg-6:var(--ds-color-surface-inverse-2);
 .bg-light-4 {
   background: $color-bg-4;
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-4) h s 95%);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: $color-text-dark;
 
   a {

@@ -161,7 +161,7 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
 }
 // Body lists space like a paragraph: no extra padding above/below, 16 after
 // (collapses into the 40 a following heading or media block brings).
-.content > :is(ul, ol):not(.bubble-list, .user-list) {
+.content > :is(ul, ol):not(.bubble-list, .icon-list, .user-list) {
     padding-block: 0;
     margin-bottom: var(--ds-space-prose-paragraph);
 
@@ -169,15 +169,15 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
 }
 // Body list markers line up with the headings above them: no list indent,
 // the marker sits at the left edge and wrapped lines hang under the text.
-.content > :is(ul, ol):not(.bubble-list, .user-list) {
+.content > :is(ul, ol):not(.bubble-list, .icon-list, .user-list) {
     padding-inline-start: 0;
 }
-.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li,
+.content > ul:not(.bubble-list, .icon-list, .user-list, .checkmark-list) > li,
 .content > ol > li {
     list-style: none;
     position: relative;
 }
-.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li {
+.content > ul:not(.bubble-list, .icon-list, .user-list, .checkmark-list) > li {
     padding-left: var(--ds-space-md); // 6px marker + 8px gap, like the List Item component
     &::before {
         content: '';

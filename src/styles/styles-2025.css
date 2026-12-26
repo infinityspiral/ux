@@ -836,6 +836,8 @@ body {
 .bg-light-1 {
   background: var(--ds-color-surface-band-1);
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-1) h s 95%);
+  --ds-color-surface-icon-tile: hsl(from var(--ds-color-surface-band-1) h 12% 77%);
+  --ds-color-icon-tile: hsl(from var(--ds-color-surface-band-1) h 12% 28%);
   color: var(--ds-color-text-emphasis-normal);
 }
 .bg-light-1 a {
@@ -846,6 +848,8 @@ body {
 .bg-light-2 {
   background: var(--ds-color-surface-band-2);
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-2) h s 95%);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: var(--ds-color-text-emphasis-normal);
 }
 .bg-light-2 a {
@@ -856,6 +860,8 @@ body {
 .bg-light-3 {
   background: var(--ds-color-surface-band-3);
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-3) h s 95%);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: var(--ds-color-text-emphasis-normal);
 }
 .bg-light-3 a {
@@ -866,6 +872,8 @@ body {
 .bg-light-4 {
   background: var(--ds-color-surface-band-4);
   --ds-color-surface-cta-card: hsl(from var(--ds-color-surface-band-4) h s 95%);
+  --ds-color-surface-icon-tile: var(--ds-p-color-teal-100);
+  --ds-color-icon-tile: var(--ds-p-color-teal-800);
   color: var(--ds-color-text-emphasis-normal);
 }
 .bg-light-4 a {
@@ -1087,28 +1095,28 @@ ol + :is(h1, h2, h3, h4, h5, h6), ol + p {
   }
 }
 
-.content > :is(ul, ol):not(.bubble-list, .user-list) {
+.content > :is(ul, ol):not(.bubble-list, .icon-list, .user-list) {
   padding-block: 0;
   margin-bottom: var(--ds-space-prose-paragraph);
 }
-.content > :is(ul, ol):not(.bubble-list, .user-list) > li:last-child {
+.content > :is(ul, ol):not(.bubble-list, .icon-list, .user-list) > li:last-child {
   margin-bottom: 0;
 }
 
-.content > :is(ul, ol):not(.bubble-list, .user-list) {
+.content > :is(ul, ol):not(.bubble-list, .icon-list, .user-list) {
   padding-inline-start: 0;
 }
 
-.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li,
+.content > ul:not(.bubble-list, .icon-list, .user-list, .checkmark-list) > li,
 .content > ol > li {
   list-style: none;
   position: relative;
 }
 
-.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li {
+.content > ul:not(.bubble-list, .icon-list, .user-list, .checkmark-list) > li {
   padding-left: var(--ds-space-md);
 }
-.content > ul:not(.bubble-list, .user-list, .checkmark-list) > li::before {
+.content > ul:not(.bubble-list, .icon-list, .user-list, .checkmark-list) > li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -3373,6 +3381,44 @@ blockquote {
   color: var(--ds-color-icon-tile);
   border-radius: var(--ds-radius-sm);
   font-size: var(--ds-size-icon-tile-glyph);
+}
+
+.icon-list {
+  max-width: none;
+  margin: var(--ds-space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-lg);
+}
+@media (min-width: 767px) {
+  .icon-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--ds-space-xl);
+  }
+}
+.icon-list li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ds-space-md);
+  align-items: center;
+  align-content: start;
+}
+.icon-list p {
+  grid-column: 2;
+  margin: var(--ds-space-2xs) 0 0;
+  padding: 0;
+  color: var(--ds-p-color-neutral-700);
+}
+
+.icon-list :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
+  margin: 0;
+  padding: 0;
+  font-size: var(--ds-typography-scale-lead-size);
+  line-height: 1.2;
 }
 
 .impact-cards {

@@ -1745,6 +1745,44 @@ blockquote {
 	font-size: var(--ds-size-icon-tile-glyph);
 }
 
+// Icon list with headings: icon left, centered on the heading line; description starts at the
+// heading's left edge. Plain text, no boxes. One column on mobile, two from tablet up.
+.icon-list {
+	max-width: none;
+	margin: var(--ds-space-lg) 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--ds-space-lg);
+
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--ds-space-xl);
+	}
+	li {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--ds-space-md);
+		align-items: center;
+		align-content: start;
+	}
+	p {
+		grid-column: 2;
+		margin: var(--ds-space-2xs) 0 0;
+		padding: 0;
+		color: var(--ds-p-color-neutral-700);
+	}
+}
+.icon-list #{$look-h6} {
+	margin: 0;
+	padding: 0;
+	font-size: var(--ds-typography-scale-lead-size);
+	line-height: 1.2;
+}
+
 // Impact cards (case studies): each result in its own container.
 // One column on mobile, side by side from tablet up; cards in a row share a height.
 .impact-cards {
