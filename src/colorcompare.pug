@@ -39,8 +39,7 @@ body
                     small.caption The blue outline marks where the reading is. It moved from the tool window to the photo.
 
                     h2.looks-h3 Overview
-                    p Capture One gives you a histogram and color readout markers, but the readouts are in RGB, and each marker sits at a fixed position that's the same on every image. That makes it hard to tell whether the skin tone in one frame matches the next, since the face is rarely in the same spot twice. I built Color Compare, a small always-on-top Windows app that reads the screen live and shows color right where I'm working. It started as a vectorscope. After two pivots it became a set of eyedropper markers that sit on the image and show live HSL values right at the point I'm looking at.
-                    p I built it with Claude as a coding partner. It went from first commit to a shipped single-file app over four working sessions.
+                    p Capture One's color markers read RGB and stay in one spot, so when the face moves between frames, it's hard to tell whether skin tones match. Color Compare is a small Windows app that fixes that: I lock an HSL reading on the skin in one frame, then match the next frame to it. I built it with Claude as a coding partner.
 
                     h2.looks-h3(data-title="Impact") Impact
                     ul
