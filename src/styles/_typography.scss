@@ -62,7 +62,8 @@ $mobileTypeRatio:1.1;
 
 
 // Headings are mobile-first: below $breakForDesktop each level sits two
-// steps lower on the same scale (Figma: Scale/Heading Mobile/H1–H5).
+// steps lower on the same scale (Figma: Scale/Heading Mobile/H1–H5;
+// H6 follows the same rule but has no Figma token yet).
 $mobileHeadingStepDown: 2;
 
 @mixin headingScale($step) {
@@ -92,7 +93,7 @@ $mobileHeadingStepDown: 2;
 }
 
 #{$look-h6} {
-	@include typeScale($typeRatio,3);
+	@include headingScale(3);
 	margin-bottom: var(--ds-space-xs); // 8px — was $padding-xs (16px) from mixin; tighter below overline labels
 }
 

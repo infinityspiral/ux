@@ -1026,9 +1026,18 @@ p + :is(h1, h2, h3, h4, h5, h6), ul + :is(h1, h2, h3, h4, h5, h6), ul + p, ul + 
 }
 
 :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
-  font-size: 2.7648rem;
-  line-height: 3.31776rem;
+  font-size: 1.92rem;
+  line-height: 2.304rem;
   margin-bottom: var(--ds-space-md);
+}
+@media (min-width: 992px) {
+  :is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
+    font-size: 2.7648rem;
+    line-height: 3.31776rem;
+    margin-bottom: var(--ds-space-md);
+  }
+}
+:is(h1, h2, h3, h4, h5, h6):where(.looks-h6, h6:not([class*=looks-h])) {
   margin-bottom: var(--ds-space-xs);
 }
 
