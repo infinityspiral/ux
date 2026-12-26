@@ -126,9 +126,8 @@ body
             section.bg-light-1(data-title="Key decisions")
                 .content
                     h2.looks-h3 Decision 1 · Do one job instead of three
-                    p The initial Claude output, Wizard Tracker, split one task across a character menu, a form and two tabs. I could keep the full tracker, cut down to a spell finder, or bring slots back in a friendlier form. For that last one I built a working abacus where you slide beads to spend slots.
-                    p I went with the spell finder. Characters and slots went, and saved spells moved into a My spells list that’s always on screen. What I gave up: players still have to track spell slots somewhere else.
-                    p The name changed with it. Wizard Tracker described keeping track of a character. Battle Mage says when you use it: in the middle of a fight.
+                    p The first version, Wizard Tracker, split one task across a character menu, a form and two tabs. I cut it down to a spell finder, with a My spells list that’s always on screen. What I gave up: players track spell slots somewhere else.
+                    p The new name says when you use it: in the middle of a fight.
                     h3.looks-h6 Same task, two flows
                     p Save your first spell, starting from the spell list with nothing set up. Every change of row is a change of screen. Counted from the steps in each build, not measured with users.
                     .split-figure.split-figure--options
@@ -205,8 +204,7 @@ body
             section.bg-white
                 .content
                     h2.looks-h3 Decision 2 · Make the whole card the button
-                    p Adding a spell is the main thing you do here, but it lived in a narrow + column. That column took about 14% of every card’s width on a phone.
-                    p So I made the whole card tappable. Tap it to add or remove the spell, and tap the underlined name to read the full text. Added cards get a red ribbon, like a bookmarked page. What I gave up: the full text used to open from anywhere on the card. Now you have to hit the name.
+                    p Adding a spell is the main thing you do here, but it lived in a narrow + column. So I made the whole card the button: tap it to add or remove the spell. What I gave up: the full text used to open from anywhere on the card. Now you have to hit the name.
                     .split-figure
                         .split-figure__row.split-figure__row--phones
                             +phone('Prototype A · + column', 'plus-column-phone.jpg', 'Earlier phone version: a My spells panel at the top, then search, sort and filters, then cards with a + column on the right.', [[13.6, 75, 'Card opens the details', 'The biggest target did the less common job.'], [50, 14.2, 'My spells on top', 'An empty panel pushed the results down.'], [78, 45, 'Controls stacked up', 'Search, sort and filters each took their own space.'], [90, 64, 'The friction', 'The main action, squeezed into a thin strip.']])
@@ -223,8 +221,7 @@ body
             section.bg-light-1
                 .content
                     h2.looks-h3 Decision 3 · Only show Clear when there’s something to clear
-                    p I’d put Clear in each panel’s header, right beside the arrow that folds the panel. Miss the arrow and you could wipe your filters, with no “are you sure?” to catch it.
-                    p I moved Clear to the end of the panel. First I grayed it out when there was nothing to clear, then I hid it completely. An empty panel stays quiet, and seeing Clear appear tells you something is switched on. What I gave up: Clear is farther away. With a lot of filters open, you scroll to reach it.
+                    p Clear sat right beside the arrow that folds each panel, so one missed tap could wipe your filters. I moved it to the end of the panel and hid it until there’s something to clear. What I gave up: with a lot of filters open, you scroll to reach it.
                     .split-figure
                         .split-figure__row.split-figure__row--panels
                             div
@@ -284,6 +281,8 @@ body
             section.bg-light-2(data-title="What I’d do next")
                 .content
                     h2.looks-h3 What I’d do next
-                    p I’d start with the missing spells, because a finder that doesn’t have your spell sends you straight back to the book. My plan is to license the paid content and offer it as a pro tier subscription. After that comes keeping My spells the same across devices. I haven’t settled how yet.
+                    ul
+                        li #[strong Missing spells first.] License the paid content and offer it as a pro tier subscription, so the finder doesn’t send you back to the book.
+                        li #[strong Then sync.] Keep My spells the same across devices. I haven’t settled how yet.
 
 include _footer.pug
