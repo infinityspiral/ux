@@ -345,7 +345,7 @@ body
                             li
                                 span.cc-badge(aria-hidden="true") 2
                                 span.cc-legend__title Readout at the point
-                                span.cc-legend__text Each marker shows live HSL (5×5 average) right next to its tip.
+                                span.cc-legend__text Each marker shows live HSL right next to its tip, averaged over 5×5 pixels to smooth out grain.
                             li
                                 span.cc-badge(aria-hidden="true") 3
                                 span.cc-legend__title Lock
@@ -359,19 +359,12 @@ body
                                 span.cc-legend__title No footer
                                 span.cc-legend__text The scope just shows where each marker’s pixels land.
 
-                    h4.looks-h6 Decisions
+                    h4.looks-h6 Smaller decisions
                     ul
-                        li <strong>Replaced the slots, the pin and the footer with an eyedropper that drops markers on the image.</strong> The modal "switch slot, pin, switch back" flow became one direct action: point and click. The eyedropper stays in hand until you dock it, right- or middle-click, or press Esc, so dropping several markers is fast.
-                        li <strong>Many colors at once, not bound to fixed coordinates.</strong> Markers aren't tied to slots or to one pinned position. Drop them anywhere on screen, across different images side by side, and drag them to new spots as your focus shifts. Every marker stays live, so you can weigh a whole set of colors together.
-                        li <strong>Each marker is its own live readout.</strong> The tip of its triangle points at the pixel, and the tag next to it shows HSL from a 5×5 average, which smooths out noise and grain. The marker's pixels also light up on the scope. This is the direct-manipulation shift: the value lives where I'm looking.
-                        li <strong>Lock instead of pin.</strong> The padlock on a marker freezes its reading. If the live color drifts from the frozen one, a second row shows both, so before-and-after is visible at the spot itself. Values on the live row that still match the frozen reading are bold.
-                        li <strong>Direct handling.</strong> You drag a marker to move it. You delete it with the × that appears on hover, or with Alt+click.
-                        li <strong>Markers are invisible to the capture.</strong> The readouts never contaminate the scope or their own values.
-                        li <strong>Region is now optional.</strong> By default it reads the whole display and skips its own window. That's one less setup step before the tool is useful.
-                    h4.looks-h6 Polish
-                    ul
-                        li At first the marker window resized whenever its digits changed or a second row appeared, which made the tip jump off the pixel. I fixed the window size and anchored the readout to the tip, so the tag grows away from the point and the point never moves.
-                        li At first the scan area stayed outlined while the eyedropper was in hand. I took that out because it added clutter while placing markers. The outline now shows only when you hover the region button.
+                        li <strong>Move and delete in place.</strong> Drag a marker to move it. Delete it with the × on hover, or Alt+click.
+                        li <strong>Readings stay clean.</strong> Markers are invisible to the screen capture, so they never affect the scope or their own values.
+                        li <strong>No setup.</strong> It reads the whole display by default, so picking a region is optional.
+                        li <strong>Less clutter.</strong> The scan area used to stay outlined while placing markers. Now the outline shows only when you hover the region button.
 
                     h3.looks-h5(data-title="Refinements") Refinements
                     p.stage-question “Can I tell what changed, and what the scope is reading?”
