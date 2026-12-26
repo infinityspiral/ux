@@ -52,12 +52,10 @@ body
             section.bg-white(data-title="What the brief got wrong")
                 .content
                     h2.looks-h3 What the brief got wrong
-                    p The project was going in circles. Department heads and developers were pitching features and reasons people didn’t like the site, but nobody had said what the site was supposed to do. The assumption was that it looked dated and needed to be “more modern.”
-                    p So I surveyed more than 25 employees about why they chose Aquent, turned the answers into a persona, and mapped the candidate journey with a VP. Two bigger problems came up:
+                    p The assumption was that the site looked dated and needed to be “more modern,” but nobody had said what it was supposed to do. I surveyed more than 25 employees about why they chose Aquent, mapped the candidate journey with a VP, and talked with the C-suite to lock in priorities for the site. Two bigger problems came up:
                     ul
-                        li #[strong The hiring process was too slow.] The number of interview and vetting stages was getting in the way of hiring on time.
+                        li #[strong The hiring process was too slow.] Too many interview and vetting stages.
                         li #[strong The message didn’t match the job.] People described burnout, and a gap between the stated values and the daily work.
-                    p A new coat of paint wasn’t going to fix either one.
                     p
                         img.ui-shot(src='images/aquent/aquent-funnel.jpg' alt="Whiteboard sketch mapping the candidate journey and how recruiting feeds the business." width='479' height='209' style='width: 100%; max-width: 479px;')
                     small.caption Mapping the candidate journey and how recruiting feeds the business.
@@ -100,11 +98,12 @@ body
                     h2.looks-h3 Decision 3 · Write the content before designing the pages
                     p The old site was one long page of dense text and bullet lists. I mapped the content and information architecture first, then rewrote all the copy around the problems and goals from the survey.
                     p The question in reviews changed from “Do you like this page?” to “Does this section make it easier to understand what we do?” That made it much easier to get buy-in.
+                    h3.looks-h6 Technology section
                     .column-2
-                        div
-                            h3.looks-h6 Technology section
+                        div(style='margin-top: 0;')
                             img.ui-shot(src='images/aquent/aquent-full.jpg' alt="Technology page of the new site: a short intro, the tech stack grouped into front-end, back-end, cloud and DevOps, and links to work, success stories and careers." width='479' height='443' style='width: 100%; margin-top: 0;')
-                        .video-container.video-container--phone
+                        //- -5px: the phone's top border is clipped by 5px, so this puts its visible top level with the screenshot
+                        .video-container.video-container--phone(style='margin-top: -5px;')
                             img(src='video/aquent/aquent-home-static.jpg' alt="The technology section on a phone, with its four stack groups stacked in two columns." width='230' height='480')
                             <video id="aquent-home" width="223" height="470" poster="video/aquent/aquent-home.jpg">
                                 <source src="video/aquent/aquent-home.mp4" type="video/mp4">
@@ -122,7 +121,9 @@ body
             section.bg-light-2(data-title="What I’d do next")
                 .content
                     h2.looks-h3 What I’d do next
-                    p I’d survey real candidates, especially the ones who left partway through. Employees could tell me why people join, but only those candidates could tell me why they quit. I’d ask at which stage they dropped out and whether the site or the process was the reason.
+                    ul
+                        li Survey real candidates, especially the ones who left partway through.
+                        li Ask at which stage they dropped out, and whether the site or the process was the reason.
 
             section.bg-white(data-title="More Examples")
                 .content
