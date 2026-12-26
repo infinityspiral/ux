@@ -218,17 +218,10 @@ body
                                 span.cc-legend__title Footer readout
                                 span.cc-legend__text HSL of the probe sits below the scope, far from where you’re looking.
 
-                    h4.looks-h6 What I built
+                    h4.looks-h6 Smaller decisions
                     ul
-                        li An always-on-top window that captures a screen region with Windows desktop duplication and draws a vectorscope at 16 fps. I chose screen capture over a plugin so it would work on top of Capture One with no integration.
-                        li A select-region tool so I could drag a box over Capture One's viewer.
-                        li A hover probe: the pixels under the cursor light up on the scope, and a footer shows their HSL.
-                        li A toggle between true pixel color and chroma-only display.
-                    h4.looks-h6 Problems
-                    ul
-                        li The graph didn't update at first (fixed in the next half hour).
-                        li The region button gave no feedback about <em>which</em> region it was reading. I added an on-screen outline of the region when you hover the button, so the hidden state became visible.
-                        li A debug footer was still in the UI. I removed it so only the readout stayed.
+                        li <strong>Screen capture, not a plugin.</strong> It works on top of Capture One with no integration.
+                        li <strong>Outline on hover.</strong> The region button gave no clue about what it was reading, so I made that visible.
 
                     h3.looks-h5(data-title="Stage 2: Two-Slot Compare") Stage 2 · Two-slot compare
                     p.stage-question “Do these two colors match?”
@@ -258,14 +251,10 @@ body
                                 span.cc-legend__title The friction
                                 span.cc-legend__text Switch, hover, pin, switch back: attention goes to running the tool, not to the color.
 
-                    h4.looks-h6 Decisions
+                    h4.looks-h6 Smaller decisions
                     ul
-                        li <strong>Two color slots.</strong> You click a slot or press Ctrl+X to switch, and only the active slot updates. That gave me an A/B comparison.
-                        li <strong>Pin (Ctrl+P)</strong> freezes the sample point, so a reading holds still while I adjust.
-                        li <strong>Cut the chroma-only mode.</strong> It was a scope feature that didn't help the comparison job, so I removed it along with its button.
-                        li <strong>Renamed the app from Vectorscope to Color Compare</strong> so the name described the job, not the chart. Existing settings carry over.
-                        li Gave it its own icon, moved the tools to the right of the header, and made it remember window position and size, so it acts like a tool that lives on my desktop.
-                    p A few days later I came back to polish the active state of the region selector and the icons.
+                        li <strong>Cut the chroma-only mode.</strong> It was a scope feature that didn't help me compare.
+                        li <strong>Renamed it from Vectorscope to Color Compare.</strong> The name now describes the job, not the chart.
 
                     h3.looks-h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers
                     p.stage-question “How do all these colors compare, right where I’m looking?”
