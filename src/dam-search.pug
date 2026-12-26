@@ -112,7 +112,11 @@ body
                     h2.looks-h3 Decision 1 · Fix the system problems first
                     .decision-split
                         .decision-split__text
-                            p Two of the three causes weren’t choices at all. The system was sending people backwards, and I didn’t want to design around a misconfiguration. I flagged both as high impact and low effort: redirect the forms, and reach out directly to the clients with the most API traffic. Both could ship while the tracking was being added, which bought time to diagnose the real behavior problem properly.
+                            p Two of the three causes weren’t choices at all. The system was sending people backwards.
+                            ul
+                                li #[strong A. Forms:] Redirect them to the new pages.
+                                li #[strong B. API:] Reach out to the clients with the most traffic.
+                            p Both were high impact and low effort, and could ship while the tracking was being added.
                         figure.graph-priority.graph-priority--side
                             .graph-chart
                                 img(src='images/impact-effort-sans.svg' alt="Impact versus effort grid" width='609' height='606')
@@ -373,72 +377,6 @@ body
 
                     h3.looks-h6 What I took away from it
                     p “Feature parity” is a checklist, and users don’t work from a checklist. The new app could do everything the old one did and still be worse at the one thing people did all day. I wouldn’t have found that by comparing feature lists. I had to go look at where people were going and why.
-
-            section.bg-dark-2(data-title="More Context")
-                .content
-                    h2.looks-h3 Digital asset management (DAM) & Marketing Ops applications
-                    p During my time at Aprimo I designed and built prototypes for many features and zero to one projects. To give you a sense of scale and complexity, the full video training alone for DAM and Marketing Ops took close to 6 weeks to complete so this in no way covers the full extent of any single application.
-
-                    h3.looks-h6 Aprimo ecosystem
-                    ul
-                        li Multiple enterprise-level web and mobile applications
-                        li Legacy versions of similar products
-                        li Spin-off integration apps like plugins for Adobe Suite and Chrome extensions
-
-            section.bg-light-3
-                .content
-                    h2.looks-h3 Aprimo DAM
-                    p Helps companies store, organize, collaborate, and generate a wide range of content items.
-
-                    h3.looks-h6 Sample CTAs
-                    ul.bubble-list
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-file-pen
-                            | CRUD (Create, read, update and delete) content items
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-magnifying-glass
-                            | Organize, search, and download existing content and branding
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-plug
-                            | Integrate content changes within external applications like Adobe to update back to the server
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-lock
-                            | Manage usage rights and govern access and permissions
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-clock-rotate-left
-                            | Track and audit content status through revision history and duplication detection
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-bolt
-                            | Dynamically generate new content via CDN functions
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-wand-magic-sparkles
-                            | Leverage existing content libraries to build LLMs and generate new on-brand content
-
-            section.bg-light-2
-                .content
-                    h2.looks-h3 Marketing Ops
-                    p Helps companies manage marketing efforts including strategy, campaigns and collaboration with team members across managed timelines.
-                    h3.looks-h6 Sample CTAs
-                    ul.bubble-list
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-user-plus
-                            | Assign team members to tasks
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-calendar-days
-                            | Plot out release dates and checkpoints
-                        li
-                            span.bubble-list__icon(aria-hidden='true')
-                                i.fa-solid.fa-clipboard-check
-                            | Audit and govern content releases
 
             include _aprimo-first-months.pug
 
