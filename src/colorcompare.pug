@@ -43,10 +43,10 @@ body
 
                     h2.looks-h3(data-title="Impact") Impact
                     ul
-                        li <strong>Comparisons in HSL, not just RGB.</strong> I can compare colors by hue, saturation and luminosity, so when skin looks off I can tell whether it's a saturation problem or a luminosity problem. With RGB alone, all three channels move together and the cause is hard to see.
-                        li <strong>Faster edits.</strong> Color matching across a set takes fewer back-and-forth passes, because I can see the numbers instead of guessing.
-                        li <strong>Direct manipulation.</strong> The readouts change right where my mouse and eyes already are. I don't have to look away at a panel to read a value.
-                        li <strong>No plugin, no round trip.</strong> It reads the screen, so it works on top of Capture One (or anything else) without exporting or integrating.
+                        li <strong>Comparisons in HSL, not just RGB.</strong> I can tell a saturation problem from a luminosity problem.
+                        li <strong>Faster edits.</strong> I match each frame to a locked reading instead of guessing, so it takes fewer passes.
+                        li <strong>Direct manipulation.</strong> Readouts change where my mouse and eyes already are.
+                        li <strong>No plugin, no round trip.</strong> It reads the screen, so it works on top of Capture One or anything else.
 
                     .stat-row
                         .stat-cell
@@ -115,18 +115,13 @@ body
                     p Video editors use vectorscopes for this. I wanted something like that for stills.
 
                     h2.looks-h3 Who, where, when
-                    h3.looks-h6 Who
-                    p Me, as a working photographer doing my own color correction and retouching.
-                    h3.looks-h6 Where
-                    p On my Windows editing machine, floating on top of Capture One's viewer.
-                    h3.looks-h6 When
-                    p During color correction. I use it when I'm matching skin tones and key colors across a set of images, and when I'm checking one adjustment against another.
+                    p Me, a working photographer who does my own color correction and retouching. Color Compare runs on my Windows editing machine, floating on top of Capture One's viewer. I use it during color correction, when I'm matching skin tones and key colors across a set of images, or checking one adjustment against another.
 
                     h3.looks-h6 Initial assumption
-                    p I needed a vectorscope. If I could see where the image's colors landed on the hue wheel, the way you can in DaVinci Resolve, I'd be able to judge consistency.
+                    p I needed a vectorscope, like the one in DaVinci Resolve, to see where the image's colors landed on the hue wheel.
 
                     h3.looks-h6 What using it revealed
-                    p A vectorscope tells you what's in the image. It doesn't easily tell you whether <em>this</em> cheek matches <em>that</em> cheek. My real question was always a comparison between specific points, not a distribution. And with the scope and its readout in a separate window, every check meant looking away from the image.
+                    p A vectorscope shows what's in the image, not whether <em>this</em> cheek matches <em>that</em> cheek. I needed to compare specific points, without looking away to a separate window.
 
                     h2.looks-h3(data-title="Solutioning") Solutioning
                     ol.cc-timeline(aria-label="Design timeline")
@@ -370,22 +365,33 @@ body
                         li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc cancel both the eyedropper and region selection.
 
                     h2.looks-h3(data-title="Process") Process: Designing in the working app
-                    p I didn't use Figma on this project, and I didn't need it. What mattered was how it felt to hover, drag and lock a point over a live photo, and a static screen can't show that. So each version was a working app, built with Claude as a coding partner and tested on real edits.
+                    p I skipped Figma here. A static screen can't show how it feels to hover, drag and lock a point over a live photo, so every version was a working app, tested on real edits.
                     h3.looks-h6 What live prototypes caught
-                    ul
-                        li <strong>Hidden state:</strong> I couldn't tell which part of the screen the scope was reading, so I added an outline.
-                        li <strong>Too much tool, not enough color:</strong> Switching slots and pinning pulled my attention off the photo, so markers replaced both.
-                        li <strong>Moving targets:</strong> The marker's tip jumped off its pixel when the digits changed, so I fixed its size and anchored it to the tip.
-                        li <strong>Clicks falling through:</strong> A right-click could open Capture One's menu underneath, so cancelling now happens on release.
-                    p I'd still use Figma for shared components and libraries that several teams rely on, and to catch design drift, where the built product slips away from the design. A plugin like Impeccable can also catch drift by checking the code itself.
+                    .comp-table.comp-table--pair
+                        .comp-head
+                            .comp-cell Problem
+                            .comp-cell.hl Fix
+                        .comp-row
+                            .comp-cell Couldn't tell what the scope was reading
+                            .comp-cell.hl Outline the region
+                        .comp-row
+                            .comp-cell Slots and pinning pulled my attention off the photo
+                            .comp-cell.hl Markers replaced both
+                        .comp-row
+                            .comp-cell Marker tip jumped when the digits changed
+                            .comp-cell.hl Fixed size, anchored to the tip
+                        .comp-row
+                            .comp-cell Right-click opened Capture One's menu underneath
+                            .comp-cell.hl Cancel on release
+                    p I'd still use Figma for shared libraries and to catch design drift.
 
                     h2.looks-h3(data-title="Validation") Validation
                     ul
-                        li <strong>Real editing projects.</strong> I've used it to match skin tones across two real editing projects, and matching color across images is faster. I make fewer adjust-and-check passes because I'm reading numbers, not guessing after my eyes have adapted.
-                        li <strong>Direct manipulation held up.</strong> Putting the readouts at the point of focus removed the look-away loop of earlier versions. The colors and values change right under the mouse as I adjust, so cause and effect sit in the same place.
-                        li <strong>Usage drove each pivot.</strong> Both changes (scope → compare, slots → markers) came from hitting limits in real use, not from a feature list. The second pivot came straight from the friction of the pin flow: once the comparison sat at the cursor, the separate mode-switching steps were gone.
+                        li <strong>Real editing projects.</strong> I've matched skin tones across two, with fewer adjust-and-check passes.
+                        li <strong>Direct manipulation held up.</strong> Values change under the mouse as I adjust, so I no longer look away.
+                        li <strong>Usage drove each pivot.</strong> Both came from hitting limits in real use, not from a feature list.
 
                     h2.looks-h3(data-title="Insight") Insight
-                    p The first version answered the question the tool category usually answers ("what's the color distribution?"), not the question I actually had ("do these match?"). Building in working code meant I found that out in hours, not after a spec-and-handoff cycle. The biggest gain came from moving information to where attention already is, not from adding features.
+                    p The first version showed color distribution, but my real question was “do these match?” The biggest gain came from moving information to where attention already is, not from adding features.
 
     include _footer.pug

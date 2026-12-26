@@ -4028,6 +4028,20 @@ blockquote {
   color: var(--ds-color-text-emphasis-high);
 }
 
+.comp-table--pair .comp-head,
+.comp-table--pair .comp-row {
+  grid-template-columns: 1.4fr 1fr;
+}
+@media (max-width: 767px) {
+  .comp-table--pair .comp-head .comp-cell:nth-child(2),
+  .comp-table--pair .comp-row .comp-cell:nth-child(2) {
+    display: block;
+  }
+}
+.comp-table--pair .comp-head .comp-cell.hl {
+  color: var(--ds-color-text-emphasis-high);
+}
+
 .comp-head .comp-cell {
   padding: var(--ds-space-xs) var(--ds-space-cell-x);
   background: var(--ds-color-surface-table-header);

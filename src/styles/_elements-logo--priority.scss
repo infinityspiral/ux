@@ -2386,6 +2386,20 @@ blockquote {
 	.comp-head .comp-cell.hl { color: var(--ds-color-text-emphasis-high); }
 }
 
+// Two columns (problem · fix). Both stay visible on mobile.
+.comp-table--pair {
+	.comp-head,
+	.comp-row {
+		grid-template-columns: 1.4fr 1fr;
+
+		@media (max-width: $breakForTablet) {
+			.comp-cell:nth-child(2) { display: block; }
+		}
+	}
+	// Same as --refs: the blue accent is for actions only.
+	.comp-head .comp-cell.hl { color: var(--ds-color-text-emphasis-high); }
+}
+
 .comp-head .comp-cell {
 	padding: var(--ds-space-xs) var(--ds-space-cell-x);
 	background: var(--ds-color-surface-table-header);
