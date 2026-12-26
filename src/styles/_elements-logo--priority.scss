@@ -1318,8 +1318,8 @@ blockquote {
 		// not the boxed, centered figcaption used elsewhere
 		border: 0;
 		padding: 0;
-		text-align: center; // stacked under the chart on mobile
-		align-items: center;
+		text-align: left; // same left edge as the copy above
+		align-items: flex-start;
 
 		.graph-key__title {
 			@include ds-text-scale-label-overline;
@@ -1359,8 +1359,6 @@ blockquote {
 		}
 		.graph-key {
 			margin-top: 0;
-			text-align: left;
-			align-items: flex-start;
 			padding-bottom: var(--ds-space-graph-axis-offset); // level with the bottom of the chart box, above the Effort axis
 		}
 	}

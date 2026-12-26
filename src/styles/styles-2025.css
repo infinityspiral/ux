@@ -3012,8 +3012,8 @@ blockquote {
   margin-top: var(--ds-space-prose-paragraph);
   border: 0;
   padding: 0;
-  text-align: center;
-  align-items: center;
+  text-align: left;
+  align-items: flex-start;
 }
 .graph-priority--side .graph-key .graph-key__title {
   font-family: var(--ds-typography-family-body);
@@ -3055,8 +3055,6 @@ blockquote {
   }
   .graph-priority--side .graph-key {
     margin-top: 0;
-    text-align: left;
-    align-items: flex-start;
     padding-bottom: var(--ds-space-graph-axis-offset);
   }
 }
