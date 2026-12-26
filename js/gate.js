@@ -18,31 +18,51 @@
     if (saved && saved.hash === PASSWORD_HASH && saved.expires > Date.now()) return
   } catch (e) {}
 
+  var pageTitle = ''
   var root = document.documentElement
   root.classList.add('gate-locked')
 
   var style = document.createElement('style')
   style.textContent = [
     '.gate-locked body > :not(#gate) { display: none !important; }',
-    '#gate { position: fixed; inset: 0; z-index: 9999; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: var(--ds-color-surface-page, #F1F5E9); color: #000; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; text-align: left; }',
+    '#gate { position: fixed; inset: 0; z-index: 9999; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #1A1A1A; color: #EDEDED; color-scheme: dark; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; text-align: left; }',
+    '.gate-locked, .gate-locked body { background: #1A1A1A !important; }',
     '#gate * { box-sizing: border-box; }',
-    '#gate form { width: 100%; max-width: 400px; margin: auto; padding: 32px; background: #FFF; border-radius: 16px; }',
-    '#gate h1 { margin: 0 0 24px; padding: 0; color: #000; font: 700 28px/1.2 Arimo, Arial, sans-serif; letter-spacing: -0.02em; text-align: left; }',
-    '#gate label { display: block; margin: 0 0 8px; padding: 0; color: #000; font: 700 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
-    '#gate input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid #555; border-radius: 8px; background: #FFF; color: #000; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
-    '#gate input[aria-invalid="true"] { border-color: #B3261E; }',
-    '#gate button { display: block; width: 100%; height: 48px; margin: 24px 0 0; padding: 0 16px; border: 0; border-radius: 8px; background: #1F5C66; color: #FFF; font: 700 16px/1.5 "Source Sans 3", Arial, sans-serif; cursor: pointer; }',
-    '#gate button:hover { background: #17464E; }',
-    '#gate input:focus-visible, #gate button:focus-visible { outline: 3px solid #1F5C66; outline-offset: 2px; }',
-    '#gate-error { display: flex; gap: 8px; margin: 8px 0 0; padding: 0; color: #B3261E; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
+    '#gate form { width: 100%; max-width: 336px; margin: auto; }',
+    '#gate h1 { margin: 0 0 32px; padding: 0; color: #EDEDED; font: 400 24px/1.3 "Uncial Antiqua", Georgia, serif; letter-spacing: normal; text-transform: none; text-align: left; }',
+    '#gate label { display: block; margin: 0 0 8px; padding: 0; color: #B8B8B8; font: 700 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
+    '#gate input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: transparent; color: #EDEDED; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
+    '#gate input[aria-invalid="true"] { border-color: #EDEDED; }',
+    // Replaces the blue fill browsers put on saved passwords.
+    '#gate input:-webkit-autofill { -webkit-text-fill-color: #EDEDED; caret-color: #EDEDED; box-shadow: inset 0 0 0 48px #1A1A1A; }',
+    '#gate button { display: block; width: 100%; height: 48px; margin: 24px 0 0; padding: 0 16px; border: 0; border-radius: 8px; background: #D6D6D6; color: #1A1A1A; font: 700 16px/1.5 "Source Sans 3", Arial, sans-serif; cursor: pointer; transition: opacity 150ms ease-out; }',
+    // Hidden until something is typed. Works through the blank placeholder on the input, and keeps its space so nothing jumps.
+    '#gate input:placeholder-shown ~ button { visibility: hidden; opacity: 0; }',
+    '#gate button:hover { background: #EDEDED; }',
+    '#gate input:focus-visible, #gate button:focus-visible { outline: 3px solid #B8B8B8; outline-offset: 2px; }',
+    '#gate-error { display: flex; gap: 8px; margin: 8px 0 0; padding: 0; color: #EDEDED; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
     '#gate-error:empty { display: none; }',
     '#gate-error svg { flex: none; width: 16px; height: 24px; }',
-    // Phones: dock the card at the bottom so the button is in thumb reach.
-    '@media (max-width: 600px) { #gate { padding: 0; } #gate form { max-width: none; margin: auto 0 0; padding: 24px 24px 32px; border-radius: 16px 16px 0 0; } }'
+    // Flies above the form, in the empty part of the screen.
+    '#gate-rv { position: fixed; top: 8vh; left: 0; width: min(60vw, 560px); max-width: none; height: auto; margin: 0; pointer-events: none; }',
+    '@media (max-width: 600px) { #gate form { max-width: none; } }'
   ].join('\n')
   document.head.appendChild(style)
 
-  var ERROR_ICON = '<svg viewBox="0 0 16 24" aria-hidden="true"><circle cx="8" cy="12" r="8" fill="#B3261E"/><path d="M8 7.5v5.5M8 15v2" stroke="#FFF" stroke-width="2"/></svg>'
+  var font = document.createElement('link')
+  font.rel = 'stylesheet'
+  font.href = 'https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap'
+  document.head.appendChild(font)
+
+  var ERROR_ICON = '<svg viewBox="0 0 16 24" aria-hidden="true"><circle cx="8" cy="12" r="8" fill="#EDEDED"/><path d="M8 7.5v5.5M8 15v2" stroke="#1A1A1A" stroke-width="2"/></svg>'
+
+  function wrongMessage (guess) {
+    if (guess === 'friend') return 'Nice try Gandalf.'
+    if (guess === '1234' || guess === '12345') return 'It\'s what an idiot would put on his luggage.'
+    if (/^valley ?forge$/.test(guess)) return 'Are you trying to steal the Declaration of Independence?'
+    if (guess === 'trustno1') return 'Welcome Mulder.'
+    return 'Wrong password. Check it and try again.'
+  }
 
   function hash (password) {
     var bytes = new TextEncoder()
@@ -64,6 +84,7 @@
       // Storage is blocked: open this page only.
       root.classList.remove('gate-locked')
       document.getElementById('gate').remove()
+      document.title = pageTitle
       window.dispatchEvent(new Event('resize'))
     }
   }
@@ -72,13 +93,15 @@
     var gate = document.createElement('div')
     gate.id = 'gate'
     gate.innerHTML = '<form novalidate>' +
-      '<h1>Christopher Norton</h1>' +
+      '<h1>Speak friend and enter!</h1>' +
       '<label for="gate-password">Password</label>' +
-      '<input id="gate-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="gate-error">' +
+      '<input id="gate-password" type="password" placeholder=" " autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="gate-error">' +
       '<p id="gate-error" role="alert"></p>' +
-      '<button type="submit">View portfolio</button>' +
+      '<button type="submit">Submit</button>' +
       '</form>'
     document.body.appendChild(gate)
+    pageTitle = document.title
+    document.title = 'Password'
 
     var input = gate.querySelector('input')
     var error = gate.querySelector('#gate-error')
@@ -88,6 +111,34 @@
       input.setAttribute('aria-invalid', 'true')
       input.focus()
       input.select()
+    }
+
+    function shake () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      var steps = [0, -8, 8, -4, 4, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' } })
+      gate.querySelectorAll('label, input').forEach(function (el) { el.animate(steps, { duration: 320, easing: 'ease-out' }) })
+    }
+
+    // The RV crosses the screen 3 seconds after someone tries "friend".
+    var rvTimer
+    function flyRv () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      var rv = new Image()
+      rv.id = 'gate-rv'
+      rv.alt = ''
+      rv.src = 'images/rv.webp'
+      clearTimeout(rvTimer)
+      rvTimer = setTimeout(function () {
+        rv.decode().then(function () {
+          gate.appendChild(rv)
+          // Shorter trip on a phone, so less time: otherwise it crawls into view.
+          var duration = Math.min(2800, Math.max(1300, (innerWidth + rv.offsetWidth) * 1.5))
+          rv.animate([
+            { transform: 'translate(-100%, 6vh) rotate(-3deg)' },
+            { transform: 'translate(100vw, -2vh) rotate(-3deg)' }
+          ], { duration: duration, easing: 'linear', fill: 'both' }).onfinish = function () { rv.remove() }
+        }).catch(function () {})
+      }, 3000)
     }
 
     input.addEventListener('input', function () {
@@ -102,7 +153,11 @@
       if (!window.crypto || !crypto.subtle) return fail('Open this site with https:// to enter the password.')
       hash(password).then(function (result) {
         if (result === PASSWORD_HASH) unlock()
-        else fail('Wrong password. Check it and try again.')
+        else {
+          fail(wrongMessage(password.toLowerCase()))
+          shake()
+          if (password.toLowerCase() === 'friend') flyRv()
+        }
       })
     })
 
