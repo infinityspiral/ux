@@ -270,8 +270,12 @@ body
 
                     h3.looks-h5(data-title="Stage 3: Eyedropper Markers") Stage 3 · Eyedropper markers
                     p.stage-question “How do all these colors compare, right where I’m looking?”
-                    p <strong>What using it revealed:</strong> The slot-and-pin flow was confusing and pulled me away from the color itself. To compare two colors I had to pick a slot, hover, pin the mouse position with Ctrl+P, switch slots and do it again. My attention went to managing the tool instead of the color. The result of the comparison was also down in a footer, far from the cursor. And each reading was tied to one pinned point, so it was hard to consider more than two colors at once, let alone across several images. That repeated the same limit I'd had with Capture One's fixed-position markers.
-                    p <strong>Insight:</strong> The comparison should live where the cursor is. Manipulate the color point directly, read the result right there, and don't limit how many points you can hold at once.
+                    p <strong>What using it revealed:</strong> Comparing took my attention off the color.
+                    ul
+                        li <strong>Too many steps.</strong> Switch slots, hover, pin, then do it again.
+                        li <strong>Results far from the cursor.</strong> The comparison sat down in the footer.
+                        li <strong>Two colors at most.</strong> The same kind of limit I'd had with Capture One's fixed markers.
+                    p <strong>Insight:</strong> Put the comparison where the cursor is, and don't limit how many points it can hold.
                     .split-figure
                         p.split-figure__lede Where your attention has to go at each step. Every change of row is a jump.
                         .split-figure__group.is-worst
@@ -371,11 +375,11 @@ body
                     p <strong>What using it revealed:</strong> The core flow held up. What was left were small gaps in feedback and consistency.
                     h4.looks-h6 Decisions
                     ul
-                        li <strong>Partial matches show at a glance.</strong> When a locked marker drifts, the live row now bolds the values that still match the frozen reading. If only saturation moved, H and L are bold and S isn't, so I can see which value changed without comparing every number. When all three match again, the second row goes away.
-                        li <strong>One marker can hold several readings.</strong> Locking used to keep a single frozen reading. Now I can lock the live row again each time the color changes, and the readings stack on the marker, up to 10 rows with the live one at the bottom. Clicking a locked row's padlock removes just that reading.
-                        li <strong>The region is visible on the scope.</strong> With the outline showing only on hover, nothing on the panel said a region was active. Now a dashed ring around the scope shows whenever a region limits it. It uses the same dash pattern as the on-screen outline so the two read as related. I tried the same gold first, but it was too much contrast on the dark panel, so the ring uses a muted orange.
-                        li <strong>Instructions where you need them.</strong> Choosing a region now shows two short lines in the middle of the screen: drag to limit the scope, or click to reset to the whole screen. The text hides as soon as you start dragging so it doesn't cover the box.
-                        li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc now cancel both the eyedropper and region selection. Cancelling happens when the button is released, not pressed. Otherwise the release would fall through to Capture One underneath and could open its context menu.
+                        li <strong>Partial matches show at a glance.</strong> When a locked color drifts, the values that still match stay bold.
+                        li <strong>One marker holds several readings.</strong> Lock again after each change and the readings stack, up to 10 rows.
+                        li <strong>The scope shows when a region is active.</strong> A dashed ring matches the on-screen outline. Gold was too strong on the dark panel, so it's a muted orange.
+                        li <strong>Instructions where you need them.</strong> Two short lines appear mid-screen, then hide once you start dragging.
+                        li <strong>The same ways out everywhere.</strong> Right-click, middle-click and Esc cancel both the eyedropper and region selection.
 
                     h2.looks-h3(data-title="Process") Process: Designing in the working app
                     p I didn't use Figma on this project, and I didn't need it. What mattered was how it felt to hover, drag and lock a point over a live photo, and a static screen can't show that. So each version was a working app, built with Claude as a coding partner and tested on real edits.
