@@ -4693,6 +4693,7 @@ blockquote {
   padding: var(--ds-space-xs) var(--ds-space-md) var(--ds-space-lg);
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: var(--ds-space-2xs);
   background: none;
 }
@@ -4724,6 +4725,7 @@ blockquote {
 .ds-nav__drawer-back {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--ds-space-xs);
   padding: var(--ds-space-xs) var(--ds-space-md);
   border-radius: 8px;
