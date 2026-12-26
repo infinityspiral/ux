@@ -33,8 +33,8 @@ body
                     small.caption The same item as a card and as grid rows, with its properties in the same order.
 
                     h2.looks-h3 Overview
-                    p An asset is the thing Aprimo's customers work with all day: an image, a video, a PDF. Aprimo calls it a <strong>content item</strong>, and it shows up nearly everywhere in the platform. The trouble was that it kept changing shape. Five dev teams had built it 10 different ways, so the same image looked and behaved differently depending on where you opened it.
-                    p I audited all 10, worked out what a content item actually is, and designed one shared version: a single object with a set order of properties and actions, shown in four views.
+                    p Aprimo's customers work with <strong>content items</strong> all day: images, videos, PDFs. Five dev teams had built the content item 10 different ways, so the same image looked and behaved differently depending on where you opened it.
+                    p I audited all 10 and designed one shared version: a single object with a set order of properties and actions, shown in four views.
                     ul
                         li #[strong Role:] Sole designer. I did the audit, information architecture, component design and guidelines.
                         li #[strong Team:] Product managers and owners helped me understand where each app was headed. Engineers from 5 dev teams explained how things worked and built the component.
@@ -47,10 +47,11 @@ body
                         +stat('Information architecture', 1, '1 unified system object replaced 10 one-off objects', 'fewer objects')
                         +stat('Components', 4, '4 cross-platform components replaced 10 one-off components', 'fewer components')
                     ul
-                        li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions. Legacy DAM was no longer getting updates or fixes, so it kept its old version.
-                        li #[strong People recognized it anywhere.] In prototype testing with 5 to 10 customers, they knew it was the same item from one view to the next, and they found actions faster. That's what I observed; I didn't time it.
-                        li #[strong Teams stopped reopening the same question.] With the order and rules written down, a new property or CTA had an obvious place to go. This is what I saw working with the teams, not a measurement.
-                        li #[strong Development teams joined design conversations earlier.] The object maps gave us something concrete to discuss, so edge cases came up before they were expensive. Also observed, not measured.
+                        li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions.
+                        li #[strong People recognized it anywhere.] 5 to 10 customers knew it was the same item in every view.
+                        li #[strong Teams stopped reopening the same question.] New properties and CTAs had an obvious place to go.
+                        li #[strong Dev teams joined design conversations earlier,] so edge cases came up before they were expensive.
+                    p The last three are what I observed, not measured.
 
             section.bg-light-1
                 .content
@@ -236,8 +237,7 @@ body
             section.bg-light-2
                 .content
                     h2.looks-h3 Decision 2 · Keep the order, change the amount
-                    p A content item might be a small card or a full page. It can't look identical in both, but it has to feel like the same thing.
-                    p So every property has a fixed place in line: thumbnail, type, title, usage stats (how often it was opened or downloaded), general details, type-specific details, custom fields, status. A view can skip a property, but it can't move one. The Marketing Ops card leaves out the type-specific and custom details, and the DAM card shows them. What they share is always in the same order.
+                    p A content item can be a small card or a full page, but it has to feel like the same thing. So every property has a fixed place in line, from thumbnail to status. A view can skip a property, but it can't move one.
                     //- attribute comparison, cut from images/aprimo/ooux/ci-comp.jpg
                     .fidelity-views
                         .fidelity-views__row.fidelity-views__row--thirds
