@@ -1622,7 +1622,7 @@ section.section--continued > .content:first-child {
   opacity: var(--overcast, 1);
   pointer-events: none;
 }
-.hero .hero-snow {
+.hero .hero-weather {
   position: absolute;
   inset: 0;
   width: 100%;
