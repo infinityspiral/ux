@@ -11,38 +11,124 @@ html.page-enter body {
 	animation: pageEnter 0.5s ease-out both;
 }
 
-@keyframes heroAnimation {
-	from {
-		opacity: 1;
-		transform: scale(1) translateY(150px);
+// Home hero entrance: the avatar starts as a tiny face in the crowd, leaps toward the viewer in an
+// arc, lands beside the card, and the "Hello!" card pops out of it like a speech bubble.
+// The arc comes from splitting the move: the wrapper goes sideways, the image goes up and over.
+$hero-leap: 900ms;
+$hero-pop: 600ms;
+
+@keyframes avatarAcross {
+	from { transform: translateX(var(--crowd-x)); }
+	to { transform: none; }
+}
+// "translate", not "transform", so avatarApproach's scale does not shrink the distance.
+@keyframes avatarLeap {
+	0% {
+		translate: 0 var(--crowd-y);
+		animation-timing-function: cubic-bezier(0.3, 0, 0.35, 1);
 	}
-	to {
+	68% {
+		translate: 0 var(--leap-peak);
+		animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+	}
+	100% { translate: 0 0; }
+}
+// First the face glides to the middle of the crosswalk first.
+// It runs a little into the leap, so the glide bends into the curve instead of stopping.
+@keyframes crosswalkGlide {
+	from { translate: var(--walk-x) 0; }
+	to { translate: 0 0; }
+}
+// Slow, then fast: things grow most in the last stretch as they come close to the camera.
+@keyframes avatarApproach {
+	0% {
+		scale: var(--crowd-scale);
+		animation-timing-function: cubic-bezier(0.6, 0.05, 0.75, 0.6);
+	}
+	72% {
+		scale: 1.18;
+		animation-timing-function: ease-in-out;
+	}
+	86% {
+		scale: 0.95;
+		animation-timing-function: ease-in-out;
+	}
+	100% { scale: 1; }
+}
+@keyframes helloPop {
+	0% {
+		opacity: 0;
+		transform: scale(0);
+		animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+	}
+	15% { opacity: 1; }
+	48% {
+		transform: scale(1.04);
+		animation-timing-function: ease-in-out;
+	}
+	70% {
+		transform: scale(0.98);
+		animation-timing-function: ease-in-out;
+	}
+	87% {
+		transform: scale(1.008);
+		animation-timing-function: ease-in-out;
+	}
+	100% {
 		opacity: 1;
-		transform: scale(1) translateY(0px);
+		transform: none;
 	}
 }
-.hero .content {
-	animation-name: heroAnimation;
-	animation-duration: 350ms;
-	animation-delay: 0s;
-	animation-timing-function: ease-in;
+
+// Where the leap starts: a crosswalk in the background image (1408x768, "cover", centered). --px is the
+// size of one image pixel on screen, worked out the way the browser scales the image, so the avatar
+// stays on the crosswalk at every hero size. --street is how far the near crosswalk's walkers are below the
+// middle, in image px. If that spot is below the fold, --far moves up 100 image px to the far crosswalk instead.
+.hero {
+	--hold: 1950ms; // before the leap: time to notice the face in the crowd and cross the street
+}
+.hero .avatar-path {
+	--street: 254;
+	--px: max(100cqw / 1408, 100cqh / 768);
+	--room: calc(100svh - 76px - 50cqh - var(--street) * var(--px)); // 76px: the nav plus half the tiny avatar
+	--far: calc(100 * var(--px) - clamp(0px, var(--room) * 9999, 100 * var(--px)));
+	--walk-x: calc(0.24 * var(--far) - 72 * var(--px)); // from the left curb; the far crosswalk is shorter
+	// Distance from the avatar's resting center to the middle of the crosswalk.
+	--crowd-x: calc(50cqw + 0.13 * var(--far) - var(--rest-x));
+	--crowd-y: calc(50cqh + var(--street) * var(--px) - var(--far) - var(--rest-y));
+	--crowd-scale: 0.2;
+	--leap-peak: -16px; // small, so the avatar does not go behind the nav
+
+	@media (min-width: $breakForTablet) {
+		--leap-peak: -72px;
+	}
+	@media (min-width: $breakForDesktop) {
+		--street: 274; // lower, because the avatar is smaller next to the walkers here
+		--crowd-scale: 0.14;
+	}
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	.hero .content {
+		// The avatar's center, so the card comes out of it.
+		transform-origin: calc(100% - 80px) 20px;
+		animation: helloPop $hero-pop calc(var(--hold) + #{$hero-leap - 60ms}) both;
 
-@keyframes avatarAnimation {
-	from {
-		opacity: 0.5;
-		transform: scale(0.25, 0.25) rotate(45deg) translateX(350px);
+		@media (min-width: $breakForTablet) {
+			transform-origin: calc(100% - 24px) 10px;
+		}
+		@media (min-width: $breakForDesktop) {
+			transform-origin: 0 156px;
+		}
 	}
-	to {
-		opacity: 1;
-		transform: scale(1, 1) translateX(0);
+	.hero .avatar-path {
+		animation:
+			avatarAcross $hero-leap var(--hold) cubic-bezier(0.55, 0, 0.6, 1) both,
+			crosswalkGlide 1800ms 350ms linear both;
 	}
-}
-
-.hero .avatar{
-	opacity: 0;
-	animation: avatarAnimation ease-out 550ms forwards;
-	//animation-duration: 350ms;
-	animation-delay: 350ms;
+	.hero .avatar {
+		animation:
+			avatarLeap $hero-leap var(--hold) both,
+			avatarApproach ($hero-leap + 250ms) var(--hold) both;
+	}
 }

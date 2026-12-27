@@ -349,6 +349,8 @@ section.section--continued {
 	background-size: cover;
 	width: 100%;
 	padding: var(--ds-space-hero-mobile);
+	position: relative;
+	overflow-x: clip; // the avatar's overshoot must not cause sideways scrolling
 
 	@media (min-width: $breakForTablet) {
 		min-height: 75vh;
@@ -358,15 +360,56 @@ section.section--continued {
 	@media (min-width: $breakForDesktop) {
 	}
 
-	.avatar {
-		display: none;
+	.hero-intro {
+		position: relative;
 
-		@media (min-width: $breakForDesktop) {
-			display: block;
-			position: absolute;
-			left: -150px;
-			top: 24px;
+		@media (min-width: $breakForTablet) {
+			max-width: 600px;
 		}
+		@media (min-width: $breakForDesktop) {
+			margin: 0 auto;
+			left: 64px; // half the avatar's overhang, so card + avatar are centered as a pair
+		}
+	}
+
+	// Covers the hero without blocking it. As a size container it gives the avatar the hero's real
+	// size (100cqw x 100cqh), which is what the background image is scaled from.
+	.hero-stage {
+		position: absolute;
+		inset: 0;
+		container-type: size;
+		pointer-events: none;
+	}
+
+	// --rest-x/-y: where the avatar's center ends up, measured from the hero's top left corner.
+	// Phones and tablets: over the card's top right corner. Desktop: to the left of the card.
+	.avatar-path {
+		position: absolute;
+		inset: 0;
+		--card-top: calc(var(--ds-space-hero-mobile) + var(--ds-space-xl));
+		--avatar-w: 128px;
+		--rest-x: calc(100cqw - 96px); // the circle ends about 6px past the text edge, so its curve looks lined up
+		--rest-y: calc(var(--card-top) + 19px);
+
+		@media (min-width: $breakForTablet) {
+			--card-top: calc(var(--ds-space-hero-top) + var(--ds-space-xl));
+			--avatar-w: 160px;
+			--rest-x: calc(min(600px, 100cqw - 256px) + 104px);
+			--rest-y: calc(var(--card-top) + 10px);
+		}
+		@media (min-width: $breakForDesktop) {
+			--avatar-w: 197px;
+			--rest-x: calc(50cqw - 288px);
+			--rest-y: calc(var(--card-top) + 155px);
+		}
+	}
+
+	.avatar {
+		display: block;
+		position: absolute;
+		width: var(--avatar-w);
+		left: calc(var(--rest-x) - var(--avatar-w) / 2);
+		top: calc(var(--rest-y) - var(--avatar-w) * 0.4645); // half its height (197x183)
 	}
 
 	.content {
