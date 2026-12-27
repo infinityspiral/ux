@@ -139,7 +139,7 @@ $hero-pop: 600ms;
 
 // Scrolled down: the avatar and card fade out quickly, frozen where they are if the entrance is still
 // playing. Back at the top, .is-reset drops the animations for a moment so they start over.
-// Classes are set by hero-rain.js, never with reduced motion.
+// Classes are set by hero-snow.js, never with reduced motion.
 .hero .hero-intro,
 .hero .hero-stage {
 	transition: opacity 180ms ease-out;

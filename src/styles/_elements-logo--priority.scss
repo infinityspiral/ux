@@ -360,7 +360,7 @@ section.section--continued {
 	@media (min-width: $breakForDesktop) {
 	}
 
-	// Turns the sunny image overcast while it rains. hero-rain.js lowers --overcast to 0 as the rain stops.
+	// Turns the sunny image overcast while it snows. hero-snow.js lowers --overcast to 0 as the snow stops.
 	&::before {
 		content: "";
 		position: absolute;
@@ -371,8 +371,8 @@ section.section--continued {
 		pointer-events: none;
 	}
 
-	// Rain (hero-rain.js): over the city, under the card and avatar.
-	.hero-rain {
+	// Snow (hero-snow.js): over the city, under the card and avatar.
+	.hero-snow {
 		position: absolute;
 		inset: 0;
 		width: 100%;
