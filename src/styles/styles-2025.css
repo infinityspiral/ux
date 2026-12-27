@@ -2721,7 +2721,7 @@ section.logo-strip .logo {
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-flip.is-waiting {
+  .project-flip.is-waiting, .project-flip.is-held {
     opacity: 0;
     pointer-events: none;
   }

@@ -1,8 +1,9 @@
 /* ================================================================
-   Homepage project cards: dealt onto the page like playing cards. As
-   cards scroll into view they fly in one after another from a deck
-   just above the middle of the screen, spin into place, and turn over
-   to their front. Plays once per card. Desktop only: on phones and
+   Homepage project cards: the first row is dealt onto the page like
+   playing cards. As it scrolls into view its cards fly in one after
+   another from a deck just above the middle of the screen, spin into
+   place, and turn over to their front. All the other cards then simply
+   appear, with no motion of their own. Plays once. Desktop only: on phones and
    tablets, without JS or with reduced motion the cards simply sit on
    their front side.
    ================================================================ */
@@ -18,7 +19,12 @@
   if (!desktop.matches || reducedMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return
 
   const cards = Array.prototype.slice.call(document.querySelectorAll('a.project-flip'))
+  if (!cards.length) return
+  const top = cards[0].getBoundingClientRect().top
+  const firstRow = cards.filter(card => Math.abs(card.getBoundingClientRect().top - top) < 2)
+  const rest = cards.filter(card => firstRow.indexOf(card) === -1)
   let nextStart = 0
+  let dealt = 0
 
   function fly (card) {
     // Measured at the moment of the deal, so scrolling while cards wait doesn't move the deck.
@@ -34,6 +40,13 @@
     ], { duration: FLY_MS })
   }
 
+  function showAll () {
+    observer.disconnect()
+    restObserver.disconnect()
+    firstRow.forEach(card => card.classList.remove('is-waiting'))
+    rest.forEach(card => card.classList.remove('is-held'))
+  }
+
   function deal (card) {
     // Queue behind any card still waiting its turn, so rows that arrive together stay in order.
     const now = Date.now()
@@ -47,6 +60,8 @@
       card.classList.remove('is-waiting')
       setTimeout(() => card.classList.remove('is-dealing'), DEAL_MS)
     }, start - now)
+    dealt++
+    if (dealt === firstRow.length) setTimeout(showAll, start - now + DEAL_MS)
   }
 
   const observer = new window.IntersectionObserver(entries => {
@@ -59,13 +74,22 @@
       })
   }, { threshold: 0.4 })
 
-  cards.forEach(card => {
+  // Someone who lands further down the page never sees the first row dealt: show everything.
+  const restObserver = new window.IntersectionObserver(entries => {
+    const passed = firstRow[0].getBoundingClientRect().top < 0
+    if (!dealt && passed && entries.some(entry => entry.isIntersecting)) showAll()
+  })
+
+  firstRow.forEach(card => {
     card.classList.add('is-waiting')
     observer.observe(card)
-    // Never leave keyboard focus on a card that can't be seen yet.
-    card.addEventListener('focus', () => {
-      observer.unobserve(card)
-      card.classList.remove('is-waiting')
-    })
   })
+  rest.forEach(card => {
+    card.classList.add('is-held')
+    restObserver.observe(card)
+  })
+  // Never leave keyboard focus on a card that can't be seen yet.
+  cards.forEach(card => card.addEventListener('focus', () => {
+    if (card.matches('.is-waiting, .is-held')) showAll()
+  }))
 })()

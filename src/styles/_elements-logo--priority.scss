@@ -998,10 +998,12 @@ section.logo-strip {
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
 	}
-	// Scroll-in deal (js/card-reveal.js): a card waits unseen on its back side, flies in from a
-	// deck above the screen, and turns to its front as it lands.
+	// Scroll-in deal (js/card-reveal.js): a first-row card waits unseen on its back side, flies in
+	// from a deck above the screen, and turns to its front as it lands. The other cards are held
+	// unseen, front side up, and appear once the first row has landed.
 	@media (prefers-reduced-motion: no-preference) {
-		&.is-waiting {
+		&.is-waiting,
+		&.is-held {
 			opacity: 0;
 			pointer-events: none;
 		}

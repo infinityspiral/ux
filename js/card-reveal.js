@@ -1,14 +1,16 @@
 "use strict";/* ================================================================
-   Homepage project cards: dealt onto the page like playing cards. As
-   cards scroll into view they fly in one after another from a deck
-   just above the middle of the screen, spin into place, and turn over
-   to their front. Plays once per card. Desktop only: on phones and
+   Homepage project cards: the first row is dealt onto the page like
+   playing cards. As it scrolls into view its cards fly in one after
+   another from a deck just above the middle of the screen, spin into
+   place, and turn over to their front. All the other cards then simply
+   appear, with no motion of their own. Plays once. Desktop only: on phones and
    tablets, without JS or with reduced motion the cards simply sit on
    their front side.
    ================================================================ */(function(){function a(a){// Measured at the moment of the deal, so scrolling while cards wait doesn't move the deck.
 var b=a.getBoundingClientRect(),c=document.documentElement.clientWidth/2-(b.left+b.width/2),d=-b.bottom-40,e=-1>c?-50:1<c?50:24;// Cards bound for the left spin one way, cards for the right the other.
-a.animate([{transform:"translate(".concat(c,"px, ").concat(d,"px) rotate(").concat(e,"deg) scale(1.08)"),easing:"cubic-bezier(0.15, 0.7, 0.3, 1)"},{transform:"translate(0, 0) rotate(".concat(-e/20,"deg) scale(1.02)"),offset:.8,easing:"ease-out"},{transform:"none"}],{duration:600})}function b(b){// Queue behind any card still waiting its turn, so rows that arrive together stay in order.
-var c=Date.now(),d=Math.max(c,f);f=d+130,setTimeout(function(){// Keyboard focus may already have shown this card.
-b.classList.contains("is-waiting")&&(a(b),b.classList.add("is-dealing"),b.classList.remove("is-waiting"),setTimeout(function(){return b.classList.remove("is-dealing")},750))},d-c)}var c=window.matchMedia("(hover: hover) and (min-width: 992px)"),d=window.matchMedia("(prefers-reduced-motion: reduce)");// Fly-in plus the end of the turn (0.25s delay + 0.5s) in _elements-logo--priority.scss.
+a.animate([{transform:"translate(".concat(c,"px, ").concat(d,"px) rotate(").concat(e,"deg) scale(1.08)"),easing:"cubic-bezier(0.15, 0.7, 0.3, 1)"},{transform:"translate(0, 0) rotate(".concat(-e/20,"deg) scale(1.02)"),offset:.8,easing:"ease-out"},{transform:"none"}],{duration:600})}function b(){l.disconnect(),m.disconnect(),h.forEach(function(a){return a.classList.remove("is-waiting")}),i.forEach(function(a){return a.classList.remove("is-held")})}function c(c){// Queue behind any card still waiting its turn, so rows that arrive together stay in order.
+var d=Date.now(),e=Math.max(d,j);j=e+130,setTimeout(function(){// Keyboard focus may already have shown this card.
+c.classList.contains("is-waiting")&&(a(c),c.classList.add("is-dealing"),c.classList.remove("is-waiting"),setTimeout(function(){return c.classList.remove("is-dealing")},750))},e-d),k++,k===h.length&&setTimeout(b,e-d+750)}var d=window.matchMedia("(hover: hover) and (min-width: 992px)"),e=window.matchMedia("(prefers-reduced-motion: reduce)");// Fly-in plus the end of the turn (0.25s delay + 0.5s) in _elements-logo--priority.scss.
 // Same desktop test as card-zoom.js.
-if(c.matches&&!d.matches&&"IntersectionObserver"in window&&Element.prototype.animate){var e=Array.prototype.slice.call(document.querySelectorAll("a.project-flip")),f=0,g=new window.IntersectionObserver(function(a){a.filter(function(a){return a.isIntersecting}).sort(function(c,a){return e.indexOf(c.target)-e.indexOf(a.target)}).forEach(function(a){g.unobserve(a.target),b(a.target)})},{threshold:.4});e.forEach(function(a){a.classList.add("is-waiting"),g.observe(a),a.addEventListener("focus",function(){g.unobserve(a),a.classList.remove("is-waiting")})})}})();
+if(d.matches&&!e.matches&&"IntersectionObserver"in window&&Element.prototype.animate){var f=Array.prototype.slice.call(document.querySelectorAll("a.project-flip"));if(f.length){// Someone who lands further down the page never sees the first row dealt: show everything.
+var g=f[0].getBoundingClientRect().top,h=f.filter(function(a){var b=Math.abs;return 2>b(a.getBoundingClientRect().top-g)}),i=f.filter(function(a){return-1===h.indexOf(a)}),j=0,k=0,l=new window.IntersectionObserver(function(a){a.filter(function(a){return a.isIntersecting}).sort(function(c,a){return f.indexOf(c.target)-f.indexOf(a.target)}).forEach(function(a){l.unobserve(a.target),c(a.target)})},{threshold:.4}),m=new window.IntersectionObserver(function(a){var c=0>h[0].getBoundingClientRect().top;c&&a.some(function(a){return a.isIntersecting})&&b()});h.forEach(function(a){a.classList.add("is-waiting"),l.observe(a)}),i.forEach(function(a){a.classList.add("is-held"),m.observe(a)}),f.forEach(function(a){return a.addEventListener("focus",function(){a.matches(".is-waiting, .is-held")&&b()})})}}})();
