@@ -394,8 +394,8 @@ section.section--continued {
 		@media (min-width: $breakForTablet) {
 			--card-top: calc(var(--ds-space-hero-top) + var(--ds-space-xl));
 			--avatar-w: 160px;
-			--rest-x: calc(min(600px, 100cqw - 256px) + 104px);
-			--rest-y: calc(var(--card-top) + 10px);
+			--rest-x: calc(min(600px, 100cqw - 256px) + 3px); // same alignment to the text edge as phones
+			--rest-y: calc(var(--card-top) + 24px);
 		}
 		@media (min-width: $breakForDesktop) {
 			--avatar-w: 197px;

@@ -83,28 +83,32 @@ $hero-pop: 600ms;
 // Where the leap starts: a crosswalk in the background image (1408x768, "cover", centered). --px is the
 // size of one image pixel on screen, worked out the way the browser scales the image, so the avatar
 // stays on the crosswalk at every hero size. --street is how far the near crosswalk's walkers are below the
-// middle, in image px. If that spot is below the fold, --far moves up 100 image px to the far crosswalk instead.
+// middle, in image px. If that spot is below the fold, or cropped off the bottom of the
+// image on wide screens, --far moves up 100 image px to the far crosswalk instead.
 .hero {
-	--hold: 1950ms; // before the leap: time to notice the face in the crowd and cross the street
+	--hold: 1800ms; // before the leap: time to cross the street (the glide runs 200ms into the leap)
 }
 .hero .avatar-path {
 	--street: 254;
 	--px: max(100cqw / 1408, 100cqh / 768);
-	--room: calc(100svh - 76px - 50cqh - var(--street) * var(--px)); // 76px: the nav plus half the tiny avatar
+	// Space left under the avatar (14 is half its size in image px), down to the fold (the nav is 60px) or the hero's bottom.
+	--room: calc(min(100svh - 60px, 100cqh) - 50cqh - (var(--street) + 14) * var(--px));
 	--far: calc(100 * var(--px) - clamp(0px, var(--room) * 9999, 100 * var(--px)));
 	--walk-x: calc(0.24 * var(--far) - 72 * var(--px)); // from the left curb; the far crosswalk is shorter
 	// Distance from the avatar's resting center to the middle of the crosswalk.
 	--crowd-x: calc(50cqw + 0.13 * var(--far) - var(--rest-x));
-	--crowd-y: calc(50cqh + var(--street) * var(--px) - var(--far) - var(--rest-y));
-	--crowd-scale: 0.2;
+	// On ultrawide screens the far one can be cropped too, so never go lower than the hero's bottom.
+	--crowd-y: calc(min(50cqh + var(--street) * var(--px) - var(--far), 100cqh - 14 * var(--px)) - var(--rest-y));
+	--crowd-scale: 0.2; // the tiny avatar is 26px wide on every screen: 26 / --avatar-w
 	--leap-peak: -16px; // small, so the avatar does not go behind the nav
 
 	@media (min-width: $breakForTablet) {
+		--street: 290; // lower, because the avatar is smaller next to the walkers here
+		--crowd-scale: 0.16;
 		--leap-peak: -72px;
 	}
 	@media (min-width: $breakForDesktop) {
-		--street: 274; // lower, because the avatar is smaller next to the walkers here
-		--crowd-scale: 0.14;
+		--crowd-scale: 0.13;
 	}
 }
 
@@ -115,7 +119,7 @@ $hero-pop: 600ms;
 		animation: helloPop $hero-pop calc(var(--hold) + #{$hero-leap - 60ms}) both;
 
 		@media (min-width: $breakForTablet) {
-			transform-origin: calc(100% - 24px) 10px;
+			transform-origin: calc(100% - 125px) 24px;
 		}
 		@media (min-width: $breakForDesktop) {
 			transform-origin: 0 156px;
@@ -124,7 +128,7 @@ $hero-pop: 600ms;
 	.hero .avatar-path {
 		animation:
 			avatarAcross $hero-leap var(--hold) cubic-bezier(0.55, 0, 0.6, 1) both,
-			crosswalkGlide 1800ms 350ms linear both;
+			crosswalkGlide 2000ms linear both;
 	}
 	.hero .avatar {
 		animation:
