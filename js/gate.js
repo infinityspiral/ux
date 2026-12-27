@@ -29,7 +29,7 @@
     '.gate-locked, .gate-locked body { background: #1A1A1A !important; }',
     '#gate * { box-sizing: border-box; }',
     '#gate form { width: 100%; max-width: 336px; margin: auto; }',
-    '#gate h1 { margin: 0 0 32px; padding: 0; color: #EDEDED; font: 400 24px/1.3 "Uncial Antiqua", Georgia, serif; letter-spacing: normal; text-transform: none; text-align: left; }',
+    '#gate h1 { margin: 0 0 32px; padding: 0; color: #EDEDED; font: 400 24px/1.3 "Uncial Antiqua", Georgia, serif; letter-spacing: normal; text-transform: none; text-align: center; }',
     '#gate label { display: block; margin: 0 0 8px; padding: 0; color: #B8B8B8; font: 700 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
     '#gate input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; background: transparent; color: #EDEDED; font: 400 16px/1.5 "Source Sans 3", Arial, sans-serif; }',
     '#gate input[aria-invalid="true"] { border-color: #EDEDED; }',
@@ -45,7 +45,7 @@
     '#gate-error svg { flex: none; width: 16px; height: 24px; }',
     // Flies above the form, in the empty part of the screen.
     '#gate-rv { position: fixed; top: 8vh; left: 0; width: min(60vw, 560px); max-width: none; height: auto; margin: 0; pointer-events: none; }',
-    '@media (max-width: 600px) { #gate form { max-width: none; } }'
+    '@media (max-width: 600px) { #gate form { max-width: none; padding: 0 24px; } #gate h1 { margin: 0 -24px 32px; } }'
   ].join('\n')
   document.head.appendChild(style)
 
@@ -56,8 +56,13 @@
 
   var ERROR_ICON = '<svg viewBox="0 0 16 24" aria-hidden="true"><circle cx="8" cy="12" r="8" fill="#EDEDED"/><path d="M8 7.5v5.5M8 15v2" stroke="#1A1A1A" stroke-width="2"/></svg>'
 
+  // "Mellon" is Elvish for friend.
+  function isFriend (guess) {
+    return guess === 'friend' || guess === 'mellon'
+  }
+
   function wrongMessage (guess) {
-    if (guess === 'friend') return 'Nice try Gandalf.'
+    if (isFriend(guess)) return 'Nice try Gandalf.'
     if (guess === '1234' || guess === '12345') return 'It\'s what an idiot would put on his luggage.'
     if (/^valley ?forge$/.test(guess)) return 'Are you trying to steal the Declaration of Independence?'
     if (guess === 'trustno1') return 'Welcome Mulder.'
@@ -119,7 +124,7 @@
       gate.querySelectorAll('label, input').forEach(function (el) { el.animate(steps, { duration: 320, easing: 'ease-out' }) })
     }
 
-    // The RV crosses the screen 3 seconds after someone tries "friend".
+    // The RV crosses the screen 3 seconds after someone tries "friend" or "mellon".
     var rvTimer
     function flyRv () {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -156,7 +161,7 @@
         else {
           fail(wrongMessage(password.toLowerCase()))
           shake()
-          if (password.toLowerCase() === 'friend') flyRv()
+          if (isFriend(password.toLowerCase())) flyRv()
         }
       })
     })
