@@ -4,6 +4,8 @@
    It opens fitted to the window; a click on the image (or Z) toggles
    actual size, scrollable. Esc, the close button or a click on the
    backdrop closes it, and focus returns to the image.
+   Images inside one [data-lightbox-group] are a set: the left and right
+   arrow keys switch between them, keeping the zoom and scroll position.
    ================================================================ */
 (function () {
   const desktop = window.matchMedia('(hover: hover) and (min-width: 992px)')
@@ -32,7 +34,19 @@
   const caption = dialog.querySelector('.lightbox__caption')
   const closeBtn = dialog.querySelector('.lightbox__close')
 
+  let current = null
+
+  function groupOf (img) {
+    const box = img && img.closest('[data-lightbox-group]')
+    return box ? images.filter(other => box.contains(other)) : []
+  }
+
   function captionFor (img) {
+    // In a set, name the picture (its title, such as Before or After) and say how to switch.
+    const title = img.previousElementSibling
+    if (groupOf(img).length > 1 && title && title.matches('.split-figure__title')) {
+      return title.textContent.trim() + ' (press ← or → to switch)'
+    }
     // A caption under the image's block (small.caption) wins over the alt text.
     const block = img.closest('p, figure, div') || img
     const next = block.nextElementSibling
@@ -51,17 +65,44 @@
     return big.naturalWidth <= big.clientWidth * 1.02 && big.naturalHeight <= big.clientHeight * 1.02
   }
 
-  function open (img) {
+  function show (img, done) {
+    current = img
     big.src = img.currentSrc || img.src
     big.alt = img.getAttribute('alt') || ''
     const text = captionFor(img)
     caption.textContent = text
     caption.hidden = !text
+    const settle = () => {
+      if (current !== img) return // switched again before this one loaded
+      done()
+    }
+    if (big.complete) settle(); else big.addEventListener('load', settle, { once: true })
+  }
+
+  const setFitOnly = () => dialog.classList.toggle('is-fit-only', fitsAlready())
+
+  function step (by) {
+    const group = groupOf(current)
+    if (group.length < 2) return false
+    const next = group[(group.indexOf(current) + by + group.length) % group.length]
+    const left = stage.scrollLeft
+    const top = stage.scrollTop
+    show(next, () => {
+      // At actual size, stay on the same spot so the two can be compared.
+      if (dialog.classList.contains('is-actual')) stage.scrollTo(left, top)
+      else setFitOnly()
+    })
+    return true
+  }
+
+  function open (img) {
     setActual(false)
+    // Read out the new caption when the arrow keys switch images.
+    if (groupOf(img).length > 1) caption.setAttribute('aria-live', 'polite')
+    else caption.removeAttribute('aria-live')
     document.documentElement.classList.add('is-lightbox-open')
     dialog.showModal()
-    const settle = () => dialog.classList.toggle('is-fit-only', fitsAlready())
-    if (big.complete) settle(); else big.addEventListener('load', settle, { once: true })
+    show(img, setFitOnly)
   }
 
   function close () {
@@ -71,6 +112,7 @@
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('is-lightbox-open')
     big.removeAttribute('src')
+    current = null
   })
   closeBtn.addEventListener('click', close)
   // A click on the dark area around the image closes; a click on the image toggles size.
@@ -95,6 +137,8 @@
     if ((e.key === 'z' || e.key === 'Z') && !dialog.classList.contains('is-fit-only')) {
       setActual(!dialog.classList.contains('is-actual'))
     }
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+    if (by && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && step(by)) e.preventDefault()
   })
 
   // ---- triggers ------------------------------------------------------------

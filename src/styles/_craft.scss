@@ -1,0 +1,96 @@
+// Homepage "Craft" section: the AI's first draft beside the finished design, then the
+// choices that got it there, each in a quiet panel.
+.wrapper.home .craft > .content {
+	@media (min-width: 1280px) {
+		max-width: 1200px; // same width as the project cards
+	}
+}
+.craft__heading {
+	color: hsl(from var(--ds-color-surface-band-2) h s 20%); // the section's own teal, dark enough to read
+
+	// The forced break only suits wide screens; on phones the text wraps by itself.
+	br {
+		@media (max-width: #{$breakForTablet - 0.02px}) { display: none; }
+	}
+}
+.content > p.craft__intro {
+	max-width: 65ch;
+}
+.craft__shots,
+.craft__points {
+	display: grid;
+	gap: var(--ds-space-lg);
+	margin-top: var(--ds-space-xl);
+}
+.craft__shots {
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.split-figure__title {
+		margin-bottom: var(--ds-space-prose-label);
+	}
+	img {
+		display: block;
+		width: 100%;
+	}
+}
+.craft__points {
+	// Quiet panels, no border. A see-through dark teal, so the band's paper texture shows
+	// through and the panel is always a touch darker than the section.
+	> div {
+		padding: var(--ds-space-xl);
+
+		@media (min-width: $breakForTablet) { padding: var(--ds-space-2xl); }
+		@media (min-width: $breakForDesktop) { padding: var(--ds-space-4xl); }
+		border-radius: var(--ds-radius-sm); // same as the screenshots above
+		background: hsl(from var(--ds-color-surface-band-2) h s 20% / 0.07);
+	}
+
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: 1fr 1fr; // two by two, lined up with the screenshots above
+	}
+
+	h3 {
+		margin: 0 0 var(--ds-space-prose-label);
+		font-size: var(--ds-typography-scale-lead-size);
+		line-height: var(--ds-typography-scale-lead-line-height);
+	}
+	// Same markers as the body lists on the case study pages: marker under the heading's left edge.
+	ul {
+		max-width: 65ch;
+		padding: 0;
+	}
+	li {
+		position: relative;
+		padding-left: var(--ds-space-md);
+		list-style: none;
+
+		&:last-child { margin-bottom: 0; }
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: calc(0.75em - 3px);
+			width: var(--ds-size-dot);
+			height: var(--ds-size-dot);
+			background: currentColor;
+		}
+	}
+}
+// Under the intro: the link's own padding is the gap, on top of the paragraph's margin.
+.content > p.craft__intro {
+	margin-bottom: 0;
+
+	+ .craft__link { margin-top: var(--ds-space-2xs); }
+	+ .craft__link + .craft__shots { margin-top: var(--ds-space-md); }
+}
+.craft__link {
+	margin: var(--ds-space-lg) 0 0;
+
+	a {
+		display: inline-block;
+		padding-block: var(--ds-space-sm); // 44px+ tap target
+	}
+}
