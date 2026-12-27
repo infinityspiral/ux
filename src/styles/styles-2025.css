@@ -1612,6 +1612,22 @@ section.section--continued > .content:first-child {
     padding: var(--ds-space-hero-top) var(--ds-space-hero-x) var(--ds-space-hero-bottom) var(--ds-space-hero-x);
   }
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#8296ac, #a3b3c4);
+  mix-blend-mode: multiply;
+  opacity: var(--overcast, 1);
+  pointer-events: none;
+}
+.hero .hero-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .hero .hero-intro {
   position: relative;
 }
@@ -6116,7 +6132,7 @@ html.page-enter body {
   }
 }
 .hero {
-  --hold: 1800ms;
+  --hold: 300ms;
 }
 
 .hero .avatar-path {
@@ -6161,11 +6177,35 @@ html.page-enter body {
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero .avatar-path {
-    animation: avatarAcross 900ms var(--hold) cubic-bezier(0.55, 0, 0.6, 1) both, crosswalkGlide 2000ms linear both;
+    animation: avatarAcross 900ms var(--hold) cubic-bezier(0.55, 0, 0.6, 1) both, crosswalkGlide 500ms linear both;
   }
   .hero .avatar {
     animation: avatarLeap 900ms var(--hold) both, avatarApproach 1150ms var(--hold) both;
   }
+}
+.hero .hero-intro,
+.hero .hero-stage {
+  transition: opacity 180ms ease-out;
+}
+
+.hero.is-away .hero-intro,
+.hero.is-away .hero-stage {
+  opacity: 0;
+}
+.hero.is-away .content,
+.hero.is-away .avatar-path,
+.hero.is-away .avatar {
+  animation-play-state: paused;
+}
+
+.hero.is-reset .hero-intro,
+.hero.is-reset .hero-stage {
+  transition: none;
+}
+.hero.is-reset .content,
+.hero.is-reset .avatar-path,
+.hero.is-reset .avatar {
+  animation: none;
 }
 
 /*# sourceMappingURL=styles-2025.css.map */

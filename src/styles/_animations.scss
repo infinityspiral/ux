@@ -33,7 +33,7 @@ $hero-pop: 600ms;
 	}
 	100% { translate: 0 0; }
 }
-// First the face glides to the middle of the crosswalk first.
+// First the face glides to the middle of the crosswalk.
 // It runs a little into the leap, so the glide bends into the curve instead of stopping.
 @keyframes crosswalkGlide {
 	from { translate: var(--walk-x) 0; }
@@ -86,7 +86,7 @@ $hero-pop: 600ms;
 // middle, in image px. If that spot is below the fold, or cropped off the bottom of the
 // image on wide screens, --far moves up 100 image px to the far crosswalk instead.
 .hero {
-	--hold: 1800ms; // before the leap: time to cross the street (the glide runs 200ms into the leap)
+	--hold: 300ms; // before the leap: time to cross the street (the glide runs 200ms into the leap)
 }
 .hero .avatar-path {
 	--street: 254;
@@ -128,11 +128,45 @@ $hero-pop: 600ms;
 	.hero .avatar-path {
 		animation:
 			avatarAcross $hero-leap var(--hold) cubic-bezier(0.55, 0, 0.6, 1) both,
-			crosswalkGlide 2000ms linear both;
+			crosswalkGlide 500ms linear both;
 	}
 	.hero .avatar {
 		animation:
 			avatarLeap $hero-leap var(--hold) both,
 			avatarApproach ($hero-leap + 250ms) var(--hold) both;
+	}
+}
+
+// Scrolled down: the avatar and card fade out quickly, frozen where they are if the entrance is still
+// playing. Back at the top, .is-reset drops the animations for a moment so they start over.
+// Classes are set by hero-rain.js, never with reduced motion.
+.hero .hero-intro,
+.hero .hero-stage {
+	transition: opacity 180ms ease-out;
+}
+
+.hero.is-away {
+	.hero-intro,
+	.hero-stage {
+		opacity: 0;
+	}
+
+	.content,
+	.avatar-path,
+	.avatar {
+		animation-play-state: paused;
+	}
+}
+
+.hero.is-reset {
+	.hero-intro,
+	.hero-stage {
+		transition: none;
+	}
+
+	.content,
+	.avatar-path,
+	.avatar {
+		animation: none;
 	}
 }
