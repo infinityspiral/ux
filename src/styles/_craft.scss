@@ -1,4 +1,4 @@
-// Homepage "Craft" section: the AI's first draft beside the finished design, then the
+// "Craft" section (design-craft.pug, with a teaser on the homepage): the AI's first draft beside the finished design, then the
 // choices that got it there, each in a quiet panel.
 .wrapper.home .craft > .content {
 	@media (min-width: 1280px) {
@@ -16,16 +16,16 @@
 .content > p.craft__intro {
 	max-width: 65ch;
 }
-.craft__shots,
 .craft__points {
 	display: grid;
-	gap: var(--ds-space-lg);
-	margin-top: var(--ds-space-xl);
+	gap: var(--ds-p-space-48);
+	margin-top: var(--ds-space-5xl);
 }
+// Before and after, stacked at full width, each followed by its own two panels.
 .craft__shots {
-	@media (min-width: $breakForTablet) {
-		grid-template-columns: 1fr 1fr;
-	}
+	display: grid;
+	gap: var(--ds-p-space-48);
+	margin-top: var(--ds-space-xl);
 
 	.split-figure__title {
 		margin-bottom: var(--ds-space-prose-label);
@@ -33,16 +33,20 @@
 	img {
 		display: block;
 		width: 100%;
+		margin: 0;
 	}
+
+	// Added to the grid gap: 80px above the panels, 64px above the After heading.
+	.craft__points { margin-top: var(--ds-space-xl); }
+	.craft__after { margin-top: var(--ds-space-md); }
 }
 .craft__points {
 	// Quiet panels, no border. A see-through dark teal, so the band's paper texture shows
 	// through and the panel is always a touch darker than the section.
 	> div {
-		padding: var(--ds-space-xl);
+		padding: var(--ds-space-md);
 
-		@media (min-width: $breakForTablet) { padding: var(--ds-space-2xl); }
-		@media (min-width: $breakForDesktop) { padding: var(--ds-space-4xl); }
+		@media (min-width: $breakForTablet) { padding: var(--ds-space-lg); }
 		border-radius: var(--ds-radius-sm); // same as the screenshots above
 		background: hsl(from var(--ds-color-surface-band-2) h s 20% / 0.07);
 	}
@@ -51,6 +55,7 @@
 		grid-template-columns: 1fr 1fr; // two by two, lined up with the screenshots above
 	}
 
+	h2,
 	h3 {
 		margin: 0 0 var(--ds-space-prose-label);
 		font-size: var(--ds-typography-scale-lead-size);
@@ -89,8 +94,41 @@
 .craft__link {
 	margin: var(--ds-space-lg) 0 0;
 
+	.craft__points + & { margin-top: var(--ds-space-3xl); } // the one that closes the page
+
 	a {
 		display: inline-block;
 		padding-block: var(--ds-space-sm); // 44px+ tap target
 	}
+}
+// Homepage teaser: copy on the left, the first draft on the right. Stacked on phones.
+.craft__teaser {
+	display: grid;
+	gap: var(--ds-space-xl);
+	align-items: center;
+
+	@media (min-width: $breakForTablet) { grid-template-columns: 1fr 1fr; }
+
+	.craft__heading { text-wrap: balance; }
+	.craft__intro { margin-bottom: 0; }
+	.craft__link { margin-top: var(--ds-space-2xs); }
+	img {
+		display: block;
+		width: 100%;
+		margin: 0;
+	}
+}
+// Icon left, centered on the heading line; bullets start at the heading's left edge.
+.craft__points > div {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: var(--ds-space-sm);
+	row-gap: var(--ds-space-prose-label);
+	align-items: center;
+	align-content: start;
+
+	@media (min-width: $breakForTablet) { column-gap: var(--ds-space-md); }
+
+	h2 { margin: 0; }
+	ul { grid-column: 2; margin: 0; }
 }

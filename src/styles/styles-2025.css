@@ -5990,17 +5990,16 @@ li:last-child > .version-steps__arrow {
   max-width: 65ch;
 }
 
-.craft__shots,
 .craft__points {
   display: grid;
-  gap: var(--ds-space-lg);
-  margin-top: var(--ds-space-xl);
+  gap: var(--ds-p-space-48);
+  margin-top: var(--ds-space-5xl);
 }
 
-@media (min-width: 767px) {
-  .craft__shots {
-    grid-template-columns: 1fr 1fr;
-  }
+.craft__shots {
+  display: grid;
+  gap: var(--ds-p-space-48);
+  margin-top: var(--ds-space-xl);
 }
 .craft__shots .split-figure__title {
   margin-bottom: var(--ds-space-prose-label);
@@ -6008,19 +6007,21 @@ li:last-child > .version-steps__arrow {
 .craft__shots img {
   display: block;
   width: 100%;
+  margin: 0;
+}
+.craft__shots .craft__points {
+  margin-top: var(--ds-space-xl);
+}
+.craft__shots .craft__after {
+  margin-top: var(--ds-space-md);
 }
 
 .craft__points > div {
-  padding: var(--ds-space-xl);
+  padding: var(--ds-space-md);
 }
 @media (min-width: 767px) {
   .craft__points > div {
-    padding: var(--ds-space-2xl);
-  }
-}
-@media (min-width: 992px) {
-  .craft__points > div {
-    padding: var(--ds-space-4xl);
+    padding: var(--ds-space-lg);
   }
 }
 .craft__points > div {
@@ -6032,6 +6033,7 @@ li:last-child > .version-steps__arrow {
     grid-template-columns: 1fr 1fr;
   }
 }
+.craft__points h2,
 .craft__points h3 {
   margin: 0 0 var(--ds-space-prose-label);
   font-size: var(--ds-typography-scale-lead-size);
@@ -6072,9 +6074,58 @@ li:last-child > .version-steps__arrow {
 .craft__link {
   margin: var(--ds-space-lg) 0 0;
 }
+.craft__points + .craft__link {
+  margin-top: var(--ds-space-3xl);
+}
 .craft__link a {
   display: inline-block;
   padding-block: var(--ds-space-sm);
+}
+
+.craft__teaser {
+  display: grid;
+  gap: var(--ds-space-xl);
+  align-items: center;
+}
+@media (min-width: 767px) {
+  .craft__teaser {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.craft__teaser .craft__heading {
+  text-wrap: balance;
+}
+.craft__teaser .craft__intro {
+  margin-bottom: 0;
+}
+.craft__teaser .craft__link {
+  margin-top: var(--ds-space-2xs);
+}
+.craft__teaser img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.craft__points > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ds-space-sm);
+  row-gap: var(--ds-space-prose-label);
+  align-items: center;
+  align-content: start;
+}
+@media (min-width: 767px) {
+  .craft__points > div {
+    column-gap: var(--ds-space-md);
+  }
+}
+.craft__points > div h2 {
+  margin: 0;
+}
+.craft__points > div ul {
+  grid-column: 2;
+  margin: 0;
 }
 
 .sweden {

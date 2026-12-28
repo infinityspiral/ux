@@ -6,6 +6,8 @@
    backdrop closes it, and focus returns to the image.
    Images inside one [data-lightbox-group] are a set: the left and right
    arrow keys switch between them, keeping the zoom and scroll position.
+   Add data-lightbox-always to a block whose images should open even when
+   the page already shows them near their real size.
    ================================================================ */
 (function () {
   const desktop = window.matchMedia('(hover: hover) and (min-width: 992px)')
@@ -36,6 +38,8 @@
 
   let current = null
 
+  const always = img => Boolean(img.closest('[data-lightbox-always]'))
+
   function groupOf (img) {
     const box = img && img.closest('[data-lightbox-group]')
     return box ? images.filter(other => box.contains(other)) : []
@@ -43,8 +47,8 @@
 
   function captionFor (img) {
     // In a set, name the picture (its title, such as Before or After) and say how to switch.
-    const title = img.previousElementSibling
-    if (groupOf(img).length > 1 && title && title.matches('.split-figure__title')) {
+    const title = img.parentElement.querySelector('.split-figure__title')
+    if (groupOf(img).length > 1 && title) {
       return title.textContent.trim() + ' (press ← or → to switch)'
     }
     // A caption under the image's block (small.caption) wins over the alt text.
@@ -102,7 +106,12 @@
     else caption.removeAttribute('aria-live')
     document.documentElement.classList.add('is-lightbox-open')
     dialog.showModal()
-    show(img, setFitOnly)
+    show(img, () => {
+      setFitOnly()
+      // On a short window the fitted image can be no bigger than the one on the page: start at actual size.
+      const shown = img.getBoundingClientRect().width
+      if (always(img) && !fitsAlready() && big.clientWidth < shown * MIN_GAIN) setActual(true)
+    })
   }
 
   function close () {
@@ -145,7 +154,7 @@
   function update (img) {
     const shown = img.getBoundingClientRect().width
     const on = desktop.matches && img.naturalWidth > 0 && shown > 0 &&
-      img.naturalWidth > shown * MIN_GAIN
+      (always(img) || img.naturalWidth > shown * MIN_GAIN)
     img.classList.toggle('is-zoomable', on)
     if (on) {
       img.tabIndex = 0
