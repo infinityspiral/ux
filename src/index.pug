@@ -79,6 +79,40 @@ body
                     //    p <strong>Bridging the gap between design and engineering</strong>
                     //    p I previously developed this site from scratch using HTML5, CSS3, and JS using Node.js to run a local preview server which compiles and minifies Sass on the fly with Autoprefixer, CSS Lint and ES Lint. Version control is run through Github pages. I have a wide range of skills enabling me to bridge the communication gap between business stakeholders, designers and engineering teams.
 
+                    h3.looks-h4.projects-heading New AI-assisted prototyping
+                    p.projects-intro No Figma on these three. I prototyped in working code with Claude, so I could test real interactions from the first version.
+                    .projects.projects--compact
+                        +flipCard('battlemage.html', 'battlemage')
+                            .preview
+                            .title <span class="card-brand"><span class="company">Personal Project</span></span> <span class="card-project"><span class="card-project-icon"></span>Battle Mage</span> <span class="card-subtitle">D&amp;D Spell Finder</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Built a spell finder in 2 days that 5+ other players have used in real games. Saving your first spell takes 1 step instead of 5.
+                            p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
+                        +flipCard('colorcompare.html', 'colorcompare')
+                            .preview
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> <span class="card-project"><span class="card-project-icon"></span>Color Compare</span> <span class="card-subtitle">Windows Software</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Built a live HSL color readout that floats on top of Capture One, so I can match skin tones across a set where my eyes are already looking. Two pivots and four sessions from first commit to shipped app.
+                            p.overview <strong>Overview: </strong> Capture One's color readouts are RGB and sit in fixed spots, so matching skin tones across a set meant guessing. I designed and built, with Claude as a coding partner, an always-on-top Windows app that shows live HSL at markers I drop on the image.
+                        +flipCard('proofing-gallery.html', 'proofing-gallery')
+                            .preview
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Built a self-hosted photo proofing tool in 2 days. Clients compare similar shots side by side and send their picks without help, and other photographers have asked to buy it.
+                            p.overview <strong>Overview: </strong> Most proofing tools make clients star-rate thumbnails, but people choose by seeing similar shots side by side, as large as possible. I designed and built a self-hosted gallery for comparing, selecting and checking out, using AI-assisted prototyping.
+
                     h3.looks-h4.projects-heading Enterprise products
                     p.projects-intro Large systems with real customers, several teams and years of history to work around. Some of my highest-stakes work is confidential, but the case studies below show the same research, prioritization, and systems thinking I bring to every project.
                     .projects.projects--compact
@@ -163,40 +197,6 @@ body
                         //    small.description <strong>Context: </strong> Leveraging data-driven design to uncover unknown problems and frame solution strategy for teams across the organization alongside new feature development.
                         //    p.impact <strong>Impact: </strong> Helped the business turn a cyber security report into a format people might actually want to read by leveraging pop culture (The Walking Dead) and infographics.
                         //
-
-                    h3.looks-h4.projects-heading AI-assisted prototyping
-                    p.projects-intro No Figma on these three. I prototyped in working code with Claude, so I could test real interactions from the first version.
-                    .projects.projects--compact
-                        +flipCard('battlemage.html', 'battlemage')
-                            .preview
-                            .title <span class="card-brand"><span class="company">Personal Project</span></span> <span class="card-project"><span class="card-project-icon"></span>Battle Mage</span> <span class="card-subtitle">D&amp;D Spell Finder</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a spell finder in 2 days that 5+ other players have used in real games. Saving your first spell takes 1 step instead of 5.
-                            p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
-                        +flipCard('colorcompare.html', 'colorcompare')
-                            .preview
-                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> <span class="card-project"><span class="card-project-icon"></span>Color Compare</span> <span class="card-subtitle">Windows Software</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a live HSL color readout that floats on top of Capture One, so I can match skin tones across a set where my eyes are already looking. Two pivots and four sessions from first commit to shipped app.
-                            p.overview <strong>Overview: </strong> Capture One's color readouts are RGB and sit in fixed spots, so matching skin tones across a set meant guessing. I designed and built, with Claude as a coding partner, an always-on-top Windows app that shows live HSL at markers I drop on the image.
-                        +flipCard('proofing-gallery.html', 'proofing-gallery')
-                            .preview
-                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a self-hosted photo proofing tool in 2 days. Clients compare similar shots side by side and send their picks without help, and other photographers have asked to buy it.
-                            p.overview <strong>Overview: </strong> Most proofing tools make clients star-rate thumbnails, but people choose by seeing similar shots side by side, as large as possible. I designed and built a self-hosted gallery for comparing, selecting and checking out, using AI-assisted prototyping.
 
             section.bg-light-2
                 .content
