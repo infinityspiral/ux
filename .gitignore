@@ -12,3 +12,5 @@ coverage
 claude
 styles/*.css.map
 /todo/
+/.impeccable/
+/images/rv.jpg
