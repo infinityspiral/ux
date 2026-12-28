@@ -6068,7 +6068,7 @@ li:last-child > .version-steps__arrow {
   margin-top: var(--ds-space-2xs);
 }
 .content > p.craft__intro + .craft__link + .craft__shots {
-  margin-top: var(--ds-space-md);
+  margin-top: var(--ds-space-3xl);
 }
 
 .craft__link {
