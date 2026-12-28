@@ -1808,6 +1808,22 @@ section.logo-strip .logo-wall {
 section.logo-strip .logo {
   margin: 0;
 }
+@media (max-width: 766px) {
+  section.logo-strip > .content, .wrapper.home section.logo-strip > .content {
+    padding-block: var(--ds-space-md);
+  }
+  section.logo-strip .logo-wall {
+    gap: var(--ds-space-md);
+  }
+  section.logo-strip img {
+    width: 56px;
+    height: 32px;
+    object-fit: contain;
+  }
+  section.logo-strip img[src*=card-logo] {
+    object-fit: cover;
+  }
+}
 
 #project-content {
   max-width: 1400px;

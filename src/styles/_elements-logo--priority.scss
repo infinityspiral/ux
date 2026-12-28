@@ -581,6 +581,29 @@ section.logo-strip {
 	.logo {
 		margin: 0;
 	}
+
+	// Phones: a small, even-height band so the logos don't compete with the hero.
+	@media (max-width: #{$breakForTablet - 1px}) {
+		> .content,
+		.wrapper.home & > .content {
+			padding-block: var(--ds-space-md);
+		}
+
+		.logo-wall {
+			gap: var(--ds-space-md);
+		}
+
+		img {
+			width: 56px;
+			height: 32px;
+			object-fit: contain;
+		}
+
+		// These files have wide blank space above and below the mark: crop it.
+		img[src*="card-logo"] {
+			object-fit: cover;
+		}
+	}
 }
 
 #project-content {
