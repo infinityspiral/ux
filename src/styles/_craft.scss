@@ -50,6 +50,7 @@
 		margin: 0 0 var(--ds-space-prose-label);
 		font-size: var(--ds-typography-scale-lead-size);
 		line-height: var(--ds-typography-scale-lead-line-height);
+		color: var(--ds-color-text-emphasis-normal);
 	}
 	// Same markers as the body lists on the case study pages: marker under the icon's left edge.
 	li {
@@ -57,6 +58,7 @@
 		max-width: 65ch;
 		padding-left: var(--ds-space-md);
 		list-style: none;
+		color: var(--ds-color-text-emphasis-low);
 
 		&:last-child { margin-bottom: 0; }
 
@@ -67,7 +69,7 @@
 			top: calc(0.75em - 3px);
 			width: var(--ds-size-dot);
 			height: var(--ds-size-dot);
-			background: currentColor;
+			background: var(--ds-color-border-medium); // lighter than the text: solid squares read darker than letters
 		}
 	}
 }

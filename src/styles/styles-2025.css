@@ -6026,12 +6026,14 @@ li:last-child > .version-steps__arrow {
   margin: 0 0 var(--ds-space-prose-label);
   font-size: var(--ds-typography-scale-lead-size);
   line-height: var(--ds-typography-scale-lead-line-height);
+  color: var(--ds-color-text-emphasis-normal);
 }
 .craft__points li {
   position: relative;
   max-width: 65ch;
   padding-left: var(--ds-space-md);
   list-style: none;
+  color: var(--ds-color-text-emphasis-low);
 }
 .craft__points li:last-child {
   margin-bottom: 0;
@@ -6043,7 +6045,7 @@ li:last-child > .version-steps__arrow {
   top: calc(0.75em - 3px);
   width: var(--ds-size-dot);
   height: var(--ds-size-dot);
-  background: currentColor;
+  background: var(--ds-color-border-medium);
 }
 
 .content > p.craft__intro {
