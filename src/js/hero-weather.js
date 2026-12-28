@@ -20,7 +20,7 @@
   const intro = hero.querySelector('.hero-intro')
 
   // Time for the weather to stop and the sky to clear, and for both to come back.
-  const CLEAR_S = 7.5
+  const CLEAR_S = 4.5
   const RETURN_S = 1.5
   // Scroll positions (px) that count as leaving and as being back at the top.
   const LEAVE_AT = 24
