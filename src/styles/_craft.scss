@@ -101,6 +101,18 @@
 	.craft__heading { text-wrap: balance; }
 	.craft__intro { margin-bottom: 0; }
 	.craft__link { margin-top: var(--ds-space-2xs); }
+	.craft__teaser-shot { margin: 0; }
+	// Plain text, not the boxed figcaption used elsewhere.
+	figcaption {
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		a {
+			display: inline-block;
+			padding-block: var(--ds-space-sm); // 44px tap target, and the gap under the image
+		}
+	}
 	img {
 		display: block;
 		width: 100%;

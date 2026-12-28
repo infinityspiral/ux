@@ -6088,6 +6088,18 @@ li:last-child > .version-steps__arrow {
 .craft__teaser .craft__link {
   margin-top: var(--ds-space-2xs);
 }
+.craft__teaser .craft__teaser-shot {
+  margin: 0;
+}
+.craft__teaser figcaption {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.craft__teaser figcaption a {
+  display: inline-block;
+  padding-block: var(--ds-space-sm);
+}
 .craft__teaser img {
   display: block;
   width: 100%;
