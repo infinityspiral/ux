@@ -39,6 +39,16 @@
 	// Added to the grid gap: 80px above the text groups, 64px above the After heading.
 	.craft__points { margin-top: var(--ds-space-xl); }
 	.craft__after { margin-top: var(--ds-space-md); }
+	// the animation belongs to the After image above it
+	.craft__quill {
+		margin-top: var(--ds-space-lg);
+
+		small.caption {
+			display: block;
+			margin-top: var(--ds-space-prose-label);
+			line-height: var(--ds-typography-scale-body-small-line-height); // wraps to two lines on phones
+		}
+	}
 }
 .craft__points {
 	@media (min-width: $breakForTablet) {

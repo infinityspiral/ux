@@ -6015,6 +6015,14 @@ li:last-child > .version-steps__arrow {
 .craft__shots .craft__after {
   margin-top: var(--ds-space-md);
 }
+.craft__shots .craft__quill {
+  margin-top: var(--ds-space-lg);
+}
+.craft__shots .craft__quill small.caption {
+  display: block;
+  margin-top: var(--ds-space-prose-label);
+  line-height: var(--ds-typography-scale-body-small-line-height);
+}
 
 @media (min-width: 767px) {
   .craft__points {
