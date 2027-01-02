@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Step and timeline visuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400..700&amp;family=Caveat:wght@400..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+/* Page */
+*{box-sizing:border-box}
+body{margin:0;background:#C9ECE5;color:#121212;font:400 18px/1.5 "Source Sans 3",Arial,sans-serif}
+.page{max-width:860px;margin:auto;padding:24px 16px}
+section{padding:32px 0;border-top:1px solid rgba(0,0,0,.25)}
+h1,h2,h3{font-family:Arimo,Arial,sans-serif;line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:32px}h2{font-size:28px}h3{font-size:18px}
+p{margin:0}
+.idx{list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;margin:8px 0 24px;padding:0}
+.idx a{display:flex;align-items:center;min-height:44px;color:inherit}
+.option{display:flex;align-items:center;gap:16px;margin-top:32px}
+.number{font-size:28px;line-height:48px;padding:0 16px;background:#121212;color:#fff;border-radius:4px}
+.use{margin:16px 0 24px;max-width:65ch}
+.title{margin-bottom:16px;font-weight:600}
+.figure+.figure{margin-top:32px}
+
+/* Shared by every style. --c is the line and number color:
+   #1E7A4A green = better or picked, #B3261E red = being replaced, #121212 = neutral */
+.steps-notes,.steps-screens,.steps-rail{list-style:none;margin:0;padding:0}
+
+/* Handwritten notes (1 and 4): up to 4 across, two per row on phones. Needs the Caveat font. */
+.steps-notes{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;font:400 22px/1.05 Caveat,cursive}
+.steps-notes li{position:relative;display:flex}
+.note{flex:1;display:flex;flex-direction:column;gap:4px;min-height:120px;padding:8px 8px 16px 12px;background:#FFF3B0;box-shadow:0 2px 4px rgba(0,0,0,.2);rotate:-1deg}
+.steps-notes li:nth-child(even) .note{rotate:1.2deg}
+.steps-notes li:nth-child(3n) .note{rotate:-1.8deg}
+.note em{font-style:normal;font-weight:700;color:var(--c)}
+.note b{font-weight:700}
+.note span{margin-top:auto;font-size:20px;font-weight:500;color:rgba(0,0,0,.75)}
+.arrow{position:absolute;z-index:2;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.wide{display:none}
+.phone-right{width:40px;left:calc(100% + 4px);top:44px}
+.phone-back{width:110px;height:40px;left:-79px;top:100%}
+
+/* Screens (2 and 3): --n is the most columns to show, 4 or 5. Steps never get narrower than 136px:
+   extra steps move to the next row. Use &nbsp; to keep words together, as in "item&nbsp;1". */
+.steps-screens{display:grid;gap:16px;font-size:16px;line-height:1.3}
+.steps-screens li{position:relative;display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.win{border:1px solid #8A9096;border-radius:6px;overflow:hidden;background:#fff}
+.win svg{display:block;width:100%}
+.label{display:flex;flex-direction:column;gap:4px}
+.label b{font-weight:600}
+.steps-screens .label{display:grid;grid-template-columns:auto 1fr;align-content:start;min-width:0;overflow-wrap:break-word;text-wrap:pretty}
+.steps-screens em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.steps-screens .label span{grid-column:2}
+.label span{color:rgba(0,0,0,.7)}
+
+/* Rail (5): the same on every screen size */
+.steps-rail li{position:relative;display:flex;gap:16px;padding-bottom:16px;font-size:16px;line-height:1.4}
+.steps-rail li:last-child{padding:0}
+.steps-rail li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:32px;bottom:0;width:3px;background:var(--c)}
+.steps-rail .label{gap:0;padding-top:4px}
+.dot{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font:700 14px/1 Arimo,Arial,sans-serif}
+
+@media(min-width:768px){
+.steps-notes{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 52px;font-size:25px}
+.note{min-height:136px;padding:12px 12px 16px 16px}
+.note span{font-size:21px}
+.phone-right,.phone-back{display:none}
+.wide{display:block;width:40px;left:calc(100% + 6px);top:48px}
+.steps-screens{grid-template-columns:repeat(auto-fill,minmax(max(136px,(100% - (var(--n) - 1)*24px)/var(--n) - .1px),1fr));gap:24px;overflow-x:clip}
+.steps-screens li{display:block}
+.steps-screens .label{margin-top:8px}
+.steps-screens li:not(:last-child)::after{content:"";position:absolute;right:-15px;top:0;margin-top:calc(35% - 4px);width:8px;height:8px;border:solid var(--c);border-width:3px 3px 0 0;transform:rotate(45deg)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Step and timeline visuals</h1>
+<ul class="idx"><li><a href="#v1">1. Aquent, handwritten notes</a></li>
+<li><a href="#v2">2. DAM search, screens</a></li>
+<li><a href="#v3">3. Color Compare, screens</a></li>
+<li><a href="#v4">4. Color Compare, handwritten notes</a></li>
+<li><a href="#v5">5. Color Compare, rail</a></li>
+</ul>
+<section>
+<h2>Aquent: hiring stages</h2><h3 class="option" id="v1"><span class="number">1</span>Handwritten notes</h3>
+<p class="use"><b>Good for:</b> Steps that don’t happen on a screen: hiring stages, rules, workshops, a service process.</p>
+<div class="figure"><p class="title">New process: 4 stages, down from 7</p><ol class="steps-notes" style="--n:4;--c:#1E7A4A">
+<li><div class="note"><em>1</em><b>Qualify candidate</b></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 17C11 8 24 7 40 16"/><path d="M31 8C34 11 37 13 41 16C36 18 33 20 30 24"/></svg><svg class="arrow phone-right" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 17C11 8 24 7 40 16"/><path d="M31 8C34 11 37 13 41 16C36 18 33 20 30 24"/></svg></li>
+<li><div class="note"><em>2</em><b>Behavior interview</b></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 13C13 22 27 23 40 14"/><path d="M30 9C34 10 38 12 41 14C38 17 36 20 34 25"/></svg><svg class="arrow phone-back" viewBox="0 0 120 44" aria-hidden="true"><path d="M104 3C101 20 72 15 50 19C31 22 20 27 15 39"/><path d="M7 29C10 33 12 37 14 41C18 37 22 34 27 32"/></svg></li>
+<li><div class="note"><em>3</em><b>Tech interview</b></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 16C10 11 15 20 22 15C28 11 33 14 40 15"/><path d="M31 7C34 10 38 13 41 15C37 17 33 20 31 24"/></svg><svg class="arrow phone-right" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 16C10 11 15 20 22 15C28 11 33 14 40 15"/><path d="M31 7C34 10 38 13 41 15C37 17 33 20 31 24"/></svg></li>
+<li><div class="note"><em>4</em><b>Client interview</b></div></li>
+</ol>
+</div></section>
+<section>
+<h2>DAM search: previewing three items</h2><h3 class="option" id="v2"><span class="number">2</span>Screens</h3>
+<p class="use"><b>Good for:</b> App flows, especially before and after. Each step shows which screen the person is on.</p>
+<div class="figure"><p class="title">Old flow: 8 steps, 6 screen changes</p><ol class="steps-screens" style="--n:5;--c:#B3261E">
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="100" height="12" rx="6" fill="#fff" stroke="#8A9096" stroke-width="2"/><circle cx="102" cy="20" r="3" fill="#8A9096" /><rect x="10" y="38" width="100" height="4" rx="2" fill="#C9CDD1"/><rect x="10" y="48" width="70" height="4" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>1.</em><b>Search</b><span>Results page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="60" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>2.</em><b>See results</b><span>Results page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="66" height="58" rx="2" fill="#7CB8E8"/><rect x="82" y="14" width="28" height="6" rx="2" fill="#8A9096"/><rect x="82" y="26" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="34" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="42" width="20" height="4" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>3.</em><b>Open item&nbsp;1</b><span>Detail page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="60" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>4.</em><b>Back to results</b><span>Results page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="66" height="58" rx="2" fill="#7CB8E8"/><rect x="82" y="14" width="28" height="6" rx="2" fill="#8A9096"/><rect x="82" y="26" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="34" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="42" width="20" height="4" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>5.</em><b>Open item&nbsp;2</b><span>Detail page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="60" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>6.</em><b>Back to results</b><span>Results page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="66" height="58" rx="2" fill="#7CB8E8"/><rect x="82" y="14" width="28" height="6" rx="2" fill="#8A9096"/><rect x="82" y="26" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="34" width="28" height="4" rx="2" fill="#C9CDD1"/><rect x="82" y="42" width="20" height="4" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>7.</em><b>Open item&nbsp;3</b><span>Detail page</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="60" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="30" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="37" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="64" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/><rect x="91" y="52" width="21" height="18" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>8.</em><b>Back to results</b><span>Results page</span></div></li>
+</ol>
+</div><div class="figure"><p class="title">Side panel (picked): 5 steps, no screen changes</p><ol class="steps-screens" style="--n:5;--c:#1E7A4A">
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="100" height="12" rx="6" fill="#fff" stroke="#8A9096" stroke-width="2"/><circle cx="102" cy="20" r="3" fill="#8A9096" /><rect x="10" y="38" width="100" height="4" rx="2" fill="#C9CDD1"/><rect x="10" y="48" width="70" height="4" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>1.</em><b>Search</b><span>Results and side panel</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="40" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>2.</em><b>See results</b><span>Results and side panel</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="40" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="16" height="18" rx="2" fill="#7CB8E8"/><rect x="30" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="74" y="14" width="36" height="58" rx="2" fill="#7CB8E8"/></svg></div><div class="label"><em>3.</em><b>Click card&nbsp;1</b><span>Results and side panel</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="40" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="30" width="16" height="18" rx="2" fill="#7CB8E8"/><rect x="50" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="10" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="74" y="14" width="36" height="58" rx="2" fill="#7CB8E8"/></svg></div><div class="label"><em>4.</em><b>Arrow to item&nbsp;2</b><span>Results and side panel</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="10" y="14" width="40" height="8" rx="2" fill="#8A9096"/><rect x="10" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="30" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="30" width="16" height="18" rx="2" fill="#7CB8E8"/><rect x="10" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="30" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="50" y="52" width="16" height="18" rx="2" fill="#C9CDD1"/><rect x="74" y="14" width="36" height="58" rx="2" fill="#7CB8E8"/></svg></div><div class="label"><em>5.</em><b>Arrow to item&nbsp;3</b><span>Results and side panel</span></div></li>
+</ol>
+</div></section>
+<section>
+<h2>Color Compare: design timeline</h2><h3 class="option" id="v3"><span class="number">3</span>Screens</h3>
+<p class="use"><b>Good for:</b> Versions of a product over time. Swap the sketches for drawings of the real screens.</p>
+<div class="figure"><p class="title">From measuring color to comparing it</p><ol class="steps-screens" style="--n:4;--c:#121212">
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><circle cx="60" cy="43" r="28" fill="none" stroke="#8A9096" stroke-width="3"/><circle cx="60" cy="43" r="14" fill="none" stroke="#8A9096" stroke-width="3"/><path d="M60 43 76 27" stroke="#7CB8E8" stroke-width="5"/></svg></div><div class="label"><em>1.</em><b>Vectorscope</b><span>Showed the spread, not whether two spots match.</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="14" y="18" width="42" height="34" rx="2" fill="#7CB8E8"/><rect x="64" y="18" width="42" height="34" rx="2" fill="#8A9096"/><rect x="14" y="60" width="92" height="6" rx="2" fill="#C9CDD1"/></svg></div><div class="label"><em>2.</em><b>Two-slot compare</b><span>Slots and pins pulled attention off the color.</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="8" y="12" width="104" height="62" rx="2" fill="#C9CDD1"/><circle cx="36" cy="34" r="8" fill="#7CB8E8" stroke="#fff" stroke-width="3"/><circle cx="76" cy="52" r="8" fill="#7CB8E8" stroke="#fff" stroke-width="3"/></svg></div><div class="label"><em>3.</em><b>Eyedropper markers</b><span>Comparisons happen at the cursor.</span></div></li>
+<li><div class="win"><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fff"/><rect width="120" height="8" fill="#DfE2E5"/><rect x="8" y="12" width="104" height="62" rx="2" fill="#C9CDD1"/><circle cx="36" cy="34" r="8" fill="#7CB8E8" stroke="#fff" stroke-width="3"/><rect x="50" y="26" width="38" height="16" rx="3" fill="#fff"/><rect x="55" y="32" width="26" height="4" rx="2" fill="#8A9096"/></svg></div><div class="label"><em>4.</em><b>Refinements</b><span>What the tool is doing shows on the tool.</span></div></li>
+</ol>
+</div><h3 class="option" id="v4"><span class="number">4</span>Handwritten notes</h3>
+<p class="use"><b>Good for:</b> A design journey, where each stage has a short lesson. Keep the text to one sentence.</p>
+<div class="figure"><p class="title">From measuring color to comparing it</p><ol class="steps-notes" style="--n:4;--c:#121212">
+<li><div class="note"><em>1</em><b>Vectorscope</b><span>Showed the spread, not whether two spots match.</span></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 17C11 8 24 7 40 16"/><path d="M31 8C34 11 37 13 41 16C36 18 33 20 30 24"/></svg><svg class="arrow phone-right" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 17C11 8 24 7 40 16"/><path d="M31 8C34 11 37 13 41 16C36 18 33 20 30 24"/></svg></li>
+<li><div class="note"><em>2</em><b>Two-slot compare</b><span>Slots and pins pulled attention off the color.</span></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 13C13 22 27 23 40 14"/><path d="M30 9C34 10 38 12 41 14C38 17 36 20 34 25"/></svg><svg class="arrow phone-back" viewBox="0 0 120 44" aria-hidden="true"><path d="M104 3C101 20 72 15 50 19C31 22 20 27 15 39"/><path d="M7 29C10 33 12 37 14 41C18 37 22 34 27 32"/></svg></li>
+<li><div class="note"><em>3</em><b>Eyedropper markers</b><span>Comparisons happen at the cursor.</span></div><svg class="arrow wide" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 16C10 11 15 20 22 15C28 11 33 14 40 15"/><path d="M31 7C34 10 38 13 41 15C37 17 33 20 31 24"/></svg><svg class="arrow phone-right" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 16C10 11 15 20 22 15C28 11 33 14 40 15"/><path d="M31 7C34 10 38 13 41 15C37 17 33 20 31 24"/></svg></li>
+<li><div class="note"><em>4</em><b>Refinements</b><span>What the tool is doing shows on the tool.</span></div></li>
+</ol>
+</div><h3 class="option" id="v5"><span class="number">5</span>Rail</h3>
+<p class="use"><b>Good for:</b> Longer descriptions, or a page that should stay plain. It looks the same on a phone.</p>
+<div class="figure"><p class="title">From measuring color to comparing it</p><ol class="steps-rail" style="--c:#121212">
+<li><span class="dot">1</span><span class="label"><b>Vectorscope</b><span class="text">Showed the spread, not whether two spots match.</span></span></li>
+<li><span class="dot">2</span><span class="label"><b>Two-slot compare</b><span class="text">Slots and pins pulled attention off the color.</span></span></li>
+<li><span class="dot">3</span><span class="label"><b>Eyedropper markers</b><span class="text">Comparisons happen at the cursor.</span></span></li>
+<li><span class="dot">4</span><span class="label"><b>Refinements</b><span class="text">What the tool is doing shows on the tool.</span></span></li>
+</ol>
+</div></section>
+
+</div>
+</body>
+</html>
