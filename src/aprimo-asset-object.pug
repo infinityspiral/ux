@@ -1,18 +1,4 @@
 include _header.pug
-//- A row of 10 squares: the first `kept` are solid, the rest ghosted (retired).
-mixin statDots(kept, label)
-    .impact-stat__dots(role="img" aria-label=label)
-        - for (var i = 0; i < 10; i++)
-            span.impact-stat__dot(class=(i < kept ? 'is-kept' : 'is-retired'))
-mixin stat(title, after, label, fewer)
-    .impact-stat
-        h3.looks-h4.impact-stat__title= title
-        p.impact-stat__numbers
-            span.impact-stat__pct #{(10 - after) * 10}%
-            span.impact-stat__fewer= fewer
-        .impact-stat__row
-            +statDots(after, '10 reduced to ' + after)
-            span.impact-stat__tag= label
 body
     .wrapper.bg-light-1
         .page
@@ -42,17 +28,13 @@ body
                         li #[strong Constraints:] Live applications and extensions, 5 teams with their own ideas of how it should work, and edge cases that even a small change could break.
 
                     h2.looks-h3 Impact
-                    p Both numbers are counted from my audit.
-                    .impact-stats
-                        +stat('Information architecture', 1, '1 unified system object replaced 10 one-off objects', 'fewer objects')
-                        +stat('Components', 4, '4 cross-platform components replaced 10 one-off components', 'fewer components')
                     ul
                         li #[strong It's live] in Aprimo DAM, Marketing Ops, and the Chrome and Adobe Creative Cloud extensions.
+                        li #[strong New features are faster to build.] 4 shared components replaced 10 one-off ones (60% fewer), so teams make a change once instead of repeating it in each version.
+                        li #[strong New features are faster to design.] 1 system object replaced 10 one-off objects (90% fewer), so each feature starts from a set order of properties and actions.
                         li #[strong People recognized it anywhere.] 5 to 10 customers knew it was the same item in every view.
                         li #[strong Teams stopped reopening the same question.] New properties and CTAs had an obvious place to go. That meant fewer repeat meetings with stakeholders.
                         li #[strong Dev teams joined design conversations earlier,] so edge cases came up before they were expensive.
-                        li #[strong Less dev work.] Teams could make a change once instead of repeating it in each version.
-                    p The last four are what I observed, not measured.
 
             section.bg-light-1
                 .content
