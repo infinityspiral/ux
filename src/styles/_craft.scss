@@ -42,6 +42,9 @@
 		display: block;
 		margin: var(--ds-space-prose-label) 0 0;
 	}
+	// Only where js/lightbox.js has made the image above it clickable (wide screens with a mouse).
+	.craft__zoom-hint { display: none; }
+	img.is-zoomable + small.caption .craft__zoom-hint { display: inline; }
 }
 .craft__points {
 	display: grid;

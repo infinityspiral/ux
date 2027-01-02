@@ -6042,6 +6042,12 @@ li:last-child > .version-steps__arrow {
   display: block;
   margin: var(--ds-space-prose-label) 0 0;
 }
+.craft__compare .craft__zoom-hint {
+  display: none;
+}
+.craft__compare img.is-zoomable + small.caption .craft__zoom-hint {
+  display: inline;
+}
 
 .craft__points {
   display: grid;
