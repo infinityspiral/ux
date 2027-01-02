@@ -1,4 +1,5 @@
 include _header.pug
+include _steps.pug
 body
     .wrapper.bg-light-1.colorcompare(data-title="Overview")
         .page
@@ -110,6 +111,12 @@ body
                     p A vectorscope shows what's in the image, not whether <em>this</em> cheek matches <em>that</em> cheek. I needed to compare specific points, without looking away to a separate window.
 
                     h2.looks-h3(data-title="Solutioning") Solutioning
+                    +step-notes('Design overview', [
+                        ['Vectorscope', 'Showed the spread, not whether two spots match.'],
+                        ['Two-slot compare', 'Slots and pins pulled attention off the color.'],
+                        ['Eyedropper markers', 'Comparisons happen at the cursor.'],
+                        ['Refinements', 'What the tool is doing shows on the tool.'],
+                    ])
                     ol.cc-timeline(aria-label="Design timeline")
                         li.cc-timeline__stage
                             p.cc-timeline__pivot Start: distribution
@@ -245,61 +252,31 @@ body
                         li <strong>Results far from the cursor.</strong> The comparison sat down in the footer.
                         li <strong>Two colors at most.</strong> The same kind of limit I'd had with Capture One's fixed markers.
                     p <strong>Insight:</strong> Put the comparison where the cursor is, and don't limit how many points it can hold.
+                    +step-sketches
+                        +colorcompare-sketches
                     .split-figure
-                        p.split-figure__lede Where your attention has to go at each step. Every change of row is a jump.
+                        p.split-figure__lede Under each step is where your attention has to go. Every change of place is a jump.
                         .split-figure__group.is-worst
-                            p.split-figure__title Stage 2 · Slots + pin
-                            .cc-flow
-                                .cc-flow__chart
-                                    img.ui-shot(src='images/colorcompare/05-stage2.png?v=3' width='2400' height='540' alt="Stage 2 attention path across image, keyboard, tool panel and editor sliders: 7 steps, 6 jumps" loading='lazy')
-                                ol.cc-flow__steps
-                                    li
-                                        span.cc-flow__lane Image
-                                        span Hover point A
-                                    li
-                                        span.cc-flow__lane Keyboard
-                                        span Ctrl+X: switch slot
-                                    li
-                                        span.cc-flow__lane Image
-                                        span Hover point B
-                                    li
-                                        span.cc-flow__lane Keyboard
-                                        span Ctrl+P: pin B
-                                    li
-                                        span.cc-flow__lane Tool panel
-                                        span Read #1 vs #2 in footer
-                                    li
-                                        span.cc-flow__lane Editor sliders
-                                        span Adjust
-                                    li
-                                        span.cc-flow__lane Tool panel
-                                        span Re-read footer: only #2 changed
-                                .cc-flow__stat
-                                    p.cc-flow__n 6
-                                    p.cc-flow__label Attention jumps
-                                    p.cc-flow__note 1 live reading at a time. The other slot goes stale.
-                        .split-figure__group
-                            p.split-figure__title Stage 3 · Eyedropper markers
-                            .cc-flow
-                                .cc-flow__chart
-                                    img.ui-shot(src='images/colorcompare/05-stage3.png?v=3' width='2400' height='560' alt="Stage 3 attention path: 4 steps, 3 jumps" loading='lazy')
-                                ol.cc-flow__steps
-                                    li
-                                        span.cc-flow__lane Tool panel
-                                        span Pick up eyedropper
-                                    li
-                                        span.cc-flow__lane Image
-                                        span Click A, B, C…
-                                    li
-                                        span.cc-flow__lane Editor sliders
-                                        span Adjust
-                                    li
-                                        span.cc-flow__lane Image
-                                        span Read every value at its point
-                                .cc-flow__stat
-                                    p.cc-flow__n 3
-                                    p.cc-flow__label Attention jumps
-                                    p.cc-flow__note Every marker stays live, and lock keeps a before value next to it.
+                            h4.screen-steps__flow Stage 2 · Slots + pin
+                            p.split-figure__lede 7 steps, 6 attention jumps. 1 live reading at a time. The other slot goes stale.
+                            +screen-steps([
+                                ['point-a', 'Hover point A', 'Image'],
+                                ['key-x', 'Ctrl+X: switch slot', 'Keyboard'],
+                                ['point-b', 'Hover point B', 'Image'],
+                                ['key-p', 'Ctrl+P: pin B', 'Keyboard'],
+                                ['scope-both', 'Read #1 vs #2 in footer', 'Tool panel'],
+                                ['sliders', 'Adjust', 'Editor sliders'],
+                                ['scope-second', 'Re-read footer: only #2 changed', 'Tool panel'],
+                            ], 4)
+                        .split-figure__group.is-picked
+                            h4.screen-steps__flow Stage 3 · Eyedropper markers
+                            p.split-figure__lede 4 steps, 3 attention jumps. Every marker stays live, and lock keeps a before value next to it.
+                            +screen-steps([
+                                ['scope-dropper', 'Pick up eyedropper', 'Tool panel'],
+                                ['points', 'Click A, B, C…', 'Image'],
+                                ['sliders', 'Adjust', 'Editor sliders'],
+                                ['points-read', 'Read every value at its point', 'Image'],
+                            ], 4)
                     small.caption Comparing two skin tones while adjusting: 6 attention jumps in stage 2, 3 in stage 3. Steps reconstructed from each build’s controls (stage 2: 90fa84a, stage 3: bf5a4eb).
                     p <strong>Reference:</strong> The PowerToys Color Picker. Its small readout sits right next to the cursor and can show HSL. I took that idea, a value that floats beside the point being sampled, and made it persistent: each marker keeps its readout on screen after you click.
                     .split-figure

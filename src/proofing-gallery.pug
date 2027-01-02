@@ -1,21 +1,5 @@
 include _header.pug
-//- One flow: chart on desktop, numbered list on phones, with its count beside it.
-mixin flow(title, cls, img, height, alt, steps, n, label, note)
-    .split-figure__group(class=cls)
-        p.split-figure__title= title
-        .cc-flow
-            .cc-flow__chart
-                img(src='images/proofing-gallery/flows/' + img width='680' height=height alt=alt loading='lazy')
-            ol.cc-flow__steps
-                each s in steps
-                    li
-                        span.cc-flow__lane= s[0]
-                        |  
-                        span= s[1]
-            .cc-flow__stat
-                p.cc-flow__n= n
-                p.cc-flow__label= label
-                p.cc-flow__note= note
+include _steps.pug
 
 //- A screenshot with numbered badges on it and the matching legend underneath.
 mixin shot(title, img, w, h, alt, marks)
@@ -158,10 +142,28 @@ body
                             .comp-cell.hl(data-label='New Proofing Gallery') None
                     p #[strong What I chose:] A compare view for up to 5 photos, each with its own zoom.
                     h3.looks-h6 Same task, two flows
-                    p Pick a favorite from two similar photos, starting in the gallery. Every change of row is a change of screen. Counted from the steps in each build, not measured with users.
+                    p Pick a favorite from two similar photos, starting in the gallery. Under each step is the screen it happens on. Counted from the steps in each build, not measured with users.
+                    +step-sketches
+                        +proofing-sketches
                     .split-figure.split-figure--options
-                        +flow('Prototype A · Star ratings', 'is-worst', 'star-ratings.svg', 152, 'Prototype A, Star ratings: 4 steps, one large photo at a time', [['Gallery', 'Open the first photo'], ['Lightbox', 'Go to the second photo'], ['Lightbox', 'Go back to check the first'], ['Lightbox', 'Rate the favorite']], 1, 'Large photo at a time', 'The comparing happens in your memory.')
-                        +flow('Prototype B · Compare view (picked)', 'is-picked', 'compare-view.svg', 152, 'Prototype B, Compare view (picked): 4 steps, up to 5 large photos at once', [['Gallery', 'Check the first photo'], ['Gallery', 'Check the second photo'], ['Gallery', 'Tap Compare'], ['Compare view', 'Rate the favorite']], 5, 'Large photos at once, at most', 'Same number of steps, but the comparing happens on screen.')
+                        .split-figure__group.is-worst
+                            h4.screen-steps__flow Prototype A · Star ratings
+                            p.split-figure__lede 4 steps, 1 large photo at a time. The comparing happens in your memory.
+                            +screen-steps([
+                                ['gallery-open', 'Open the first photo', 'Gallery'],
+                                ['lightbox-next', 'Go to the second photo', 'Lightbox'],
+                                ['lightbox-back', 'Go back to check the first', 'Lightbox'],
+                                ['lightbox-rate', 'Rate the favorite', 'Lightbox'],
+                            ])
+                        .split-figure__group.is-picked
+                            h4.screen-steps__flow Prototype B · Compare view (picked)
+                            p.split-figure__lede 4 steps, up to 5 large photos at once. Same number of steps, but the comparing happens on screen.
+                            +screen-steps([
+                                ['gallery-check-1', 'Check the first photo', 'Gallery'],
+                                ['gallery-check-2', 'Check the second photo', 'Gallery'],
+                                ['gallery-compare', 'Tap Compare', 'Gallery'],
+                                ['compare-rate', 'Rate the favorite', 'Compare view'],
+                            ])
 
             section.bg-light-1.section--continued
                 .content
@@ -187,10 +189,27 @@ body
                     p #[strong What I gave up:] One connected checkout. Paying for extras is still separate from sending the list.
                     p #[strong Since then:] The first cart still made clients copy the list and email it to me. A Send List button now does that for them.
                     h3.looks-h6 Same task, two flows
-                    p Send me your two picks, starting with both open in compare. Counted from the steps in each build, with the cart as it works today. Not measured with users.
+                    p Send me your two picks, starting with both open in compare. Under each step is the screen it happens on. Counted from the steps in each build, with the cart as it works today. Not measured with users.
                     .split-figure.split-figure--options
-                        +flow('Prototype B · Compare view', 'is-worst', 'export.svg', 312, 'Prototype B, Compare view: 5 steps, 3 screen changes', [['Compare view', 'Rate your picks'], ['Compare view', 'Close'], ['Gallery', 'Open export'], ['Export dialog', 'Copy the filenames'], ['Your own email', 'Paste and send']], 3, 'Screen changes', 'The last one leaves the gallery completely.')
-                        +flow('Prototype C · Retouching cart (picked)', 'is-picked', 'cart.svg', 232, 'Prototype C, Retouching cart (picked): 4 steps, 2 screen changes', [['Compare view', 'Add your picks to the cart'], ['Compare view', 'Close'], ['Gallery', 'Open the cart'], ['Cart', 'Tap Send List']], 2, 'Screen changes', 'You never leave the gallery.')
+                        .split-figure__group.is-worst
+                            h4.screen-steps__flow Prototype B · Compare view
+                            p.split-figure__lede 5 steps, 3 screen changes. The last one leaves the gallery completely.
+                            +screen-steps([
+                                ['compare-rate', 'Rate your picks', 'Compare view'],
+                                ['compare-close', 'Close', 'Compare view'],
+                                ['gallery-export', 'Open export', 'Gallery'],
+                                ['export', 'Copy the filenames', 'Export dialog'],
+                                ['email', 'Paste and send', 'Your own email'],
+                            ])
+                        .split-figure__group.is-picked
+                            h4.screen-steps__flow Prototype C · Retouching cart (picked)
+                            p.split-figure__lede 4 steps, 2 screen changes. You never leave the gallery.
+                            +screen-steps([
+                                ['compare-cart', 'Add your picks to the cart', 'Compare view'],
+                                ['compare-close', 'Close', 'Compare view'],
+                                ['gallery-cart', 'Open the cart', 'Gallery'],
+                                ['cart', 'Tap Send List', 'Cart'],
+                            ])
 
             section.bg-white.section--continued
                 .content

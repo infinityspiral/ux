@@ -1,21 +1,5 @@
 include _header.pug
-//- One flow: chart on desktop, numbered list on phones, with its count beside it.
-mixin flow(title, cls, img, height, alt, steps, n, label, note)
-    .split-figure__group(class=cls)
-        p.split-figure__title= title
-        .cc-flow
-            .cc-flow__chart
-                img(src='images/battlemage/flows/' + img + '?v=2' width='680' height=height alt=alt loading='lazy')
-            ol.cc-flow__steps
-                each s in steps
-                    li
-                        span.cc-flow__lane= s[0]
-                        |  
-                        span= s[1]
-            .cc-flow__stat
-                p.cc-flow__n= n
-                p.cc-flow__label= label
-                p.cc-flow__note= note
+include _steps.pug
 
 //- A phone screen with numbered badges on it and the matching legend underneath.
 mixin phone(title, img, alt, marks, h)
@@ -131,10 +115,26 @@ body
                     p The first version, Wizard Tracker, split one task across a character menu, a form and two tabs. I cut it down to a spell finder, with a My spells list that’s always on screen. What I gave up: players track spell slots somewhere else.
                     p The new name says when you use it: in the middle of a fight.
                     h3.looks-h6 Same task, two flows
-                    p Save your first spell, starting from the spell list with nothing set up. Every change of row is a change of screen. Counted from the steps in each build, not measured with users.
+                    p Save your first spell, starting from the spell list with nothing set up. Under each step is the screen it happens on. Counted from the steps in each build, not measured with users.
+                    +step-sketches
+                        +battlemage-sketches
                     .split-figure.split-figure--options
-                        +flow('Prototype A · Initial Claude Output', 'is-worst', 'wizard-tracker.svg', 232, 'Prototype A, Initial Claude Output: 5 steps, 3 screen changes', [['Spell list', 'Tap the header'], ['Character menu', 'Tap Add new'], ['Character form', 'Type a name'], ['Character form', 'Tap Add character'], ['Spell list', 'Tap + on a spell']], 5, 'Steps', 'You had to make a character before the + even appeared.')
-                        +flow('Prototype B · Battle Mage (picked)', 'is-picked', 'battle-mage.svg', 152, 'Prototype B, Battle Mage (picked): 1 step, no screen changes', [['Spell list', 'Tap a spell']], 1, 'Step', 'Nothing to set up.')
+                        .split-figure__group.is-worst
+                            h4.screen-steps__flow Prototype A · Initial Claude Output
+                            p.split-figure__lede 5 steps, 3 screen changes. You had to make a character before the + even appeared.
+                            +screen-steps([
+                                ['spells-header', 'Tap the header', 'Spell list'],
+                                ['menu', 'Tap Add&nbsp;new', 'Character menu'],
+                                ['form-name', 'Type a name', 'Character form'],
+                                ['form-add', 'Tap Add character', 'Character form'],
+                                ['spells-plus', 'Tap + on a&nbsp;spell', 'Spell list']
+                            ])
+                        .split-figure__group.is-picked
+                            h4.screen-steps__flow Prototype B · Battle Mage (picked)
+                            p.split-figure__lede 1 step, no screen changes. Nothing to set up.
+                            +screen-steps([
+                                ['spells-tap', 'Tap a spell', 'Spell list']
+                            ])
 
             section.bg-light-1.section--continued
                 .content

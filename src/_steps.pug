@@ -1,0 +1,237 @@
+//- Steps that happen in an app or website: a loose sketch of the screen over each step.
+//- Reference and rules: design-system/step-visuals.html, mockup 2.
+//- Once per page: +step-sketches with that page's set inside (+dam-sketches, +battlemage-sketches, +proofing-sketches, +colorcompare-sketches).
+//- Then +screen-steps([[sketch, step, screen], …], maxColumns) for each flow. Blue marks what matters in the step.
+
+mixin sk-cards(x, n, w, gap, on)
+    each y, r in [30, 52]
+        - for (let c = 0; c < n; c++)
+            rect(class=(on === r * n + c ? 'sk-key' : 'sk-soft') x=x + c * (w + gap) y=y width=w height='18' rx='2')
+
+mixin sketch(id)
+    symbol(id='sk-' + id viewBox='0 0 120 84')
+        rect.sk-page(width='120' height='84')
+        rect.sk-bar(width='120' height='8')
+        block
+
+mixin step-sketches
+    svg(width='0' height='0' style='position: absolute;' aria-hidden='true')
+        block
+
+mixin dam-sketches
+    +sketch('search')
+        rect.sk-field(x='10' y='14' width='100' height='12' rx='6')
+        circle.sk-strong(cx='102' cy='20' r='3')
+        rect.sk-soft(x='10' y='38' width='100' height='4' rx='2')
+        rect.sk-soft(x='10' y='48' width='70' height='4' rx='2')
+    +sketch('results')
+        rect.sk-strong(x='10' y='14' width='60' height='8' rx='2')
+        +sk-cards(10, 4, 21, 6)
+    +sketch('detail')
+        rect.sk-key(x='10' y='14' width='66' height='58' rx='2')
+        rect.sk-strong(x='82' y='14' width='28' height='6' rx='2')
+        rect.sk-soft(x='82' y='26' width='28' height='4' rx='2')
+        rect.sk-soft(x='82' y='34' width='28' height='4' rx='2')
+        rect.sk-soft(x='82' y='42' width='20' height='4' rx='2')
+    each on in [-1, 0, 1, 2]
+        +sketch(on < 0 ? 'panel' : 'panel-' + (on + 1))
+            rect.sk-strong(x='10' y='14' width='40' height='8' rx='2')
+            +sk-cards(10, 3, 16, 4, on)
+            if on >= 0
+                rect.sk-key(x='74' y='14' width='36' height='58' rx='2')
+    +sketch('fullscreen')
+        rect.sk-strong(width='120' height='84')
+        rect.sk-key(x='20' y='8' width='80' height='68' rx='2')
+        path.sk-arrow(d='M13 36 7 42 13 48M107 36 113 42 107 48')
+
+//- Spell list rows: on = the blue row, plus = a + button on each row, with the first one blue.
+mixin sk-rows(y, n, on, plus)
+    - for (let r = 0; r < n; r++)
+        rect(class=(on === r ? 'sk-key' : 'sk-soft') x='10' y=y + r * 16 width=(plus ? 84 : 100) height='12' rx='2')
+        if plus
+            rect(class=(r === 0 ? 'sk-key' : 'sk-strong') x='98' y=y + r * 16 width='12' height='12' rx='2')
+
+mixin battlemage-sketches
+    +sketch('spells-header')
+        rect.sk-key(x='10' y='13' width='52' height='9' rx='2')
+        +sk-rows(30, 3)
+    +sketch('menu')
+        rect.sk-strong(x='10' y='13' width='52' height='9' rx='2')
+        rect.sk-field(x='10' y='27' width='70' height='46' rx='2')
+        rect.sk-soft(x='16' y='34' width='44' height='5' rx='2')
+        rect.sk-soft(x='16' y='45' width='36' height='5' rx='2')
+        rect.sk-key(x='16' y='56' width='58' height='11' rx='2')
+    +sketch('form-name')
+        rect.sk-strong(x='10' y='14' width='30' height='5' rx='2')
+        rect.sk-key(x='10' y='24' width='100' height='14' rx='2')
+        rect.sk-soft(x='10' y='44' width='100' height='8' rx='2')
+        rect.sk-strong(x='10' y='61' width='44' height='12' rx='2')
+    +sketch('form-add')
+        rect.sk-strong(x='10' y='14' width='30' height='5' rx='2')
+        rect.sk-field(x='10' y='25' width='100' height='12' rx='2')
+        rect.sk-strong(x='16' y='29' width='40' height='4' rx='2')
+        rect.sk-soft(x='10' y='44' width='100' height='8' rx='2')
+        rect.sk-key(x='10' y='61' width='44' height='12' rx='2')
+    +sketch('spells-plus')
+        rect.sk-strong(x='10' y='13' width='52' height='9' rx='2')
+        +sk-rows(30, 3, -1, true)
+    +sketch('spells-tap')
+        rect.sk-field(x='10' y='13' width='100' height='10' rx='2')
+        +sk-rows(29, 3, 0)
+        rect.sk-strong(y='76' width='120' height='8')
+
+//- Proofing gallery thumbnails: on = the blue photo, checks = one box per photo, tick = the blue box.
+mixin sk-photos(y, on, checks, tick)
+    each row, r in [y, y + 28]
+        - for (let c = 0; c < 3; c++)
+            rect(class=(on === r * 3 + c ? 'sk-key' : 'sk-soft') x=10 + c * 35 y=row width='30' height=(checks ? 15 : 22) rx='2')
+            if checks
+                rect(class=(tick === r * 3 + c ? 'sk-key' : 'sk-strong') x=33 + c * 35 y=row + 17 width='7' height='7' rx='1')
+
+//- Five ratings, drawn as dots.
+mixin sk-stars(x, y, on)
+    - for (let s = 0; s < 5; s++)
+        circle(class=(on ? 'sk-key' : 'sk-soft') cx=x + s * 8 cy=y r='3')
+
+//- Compare view: two photos in a white panel over the gallery. on = what's blue: rate, close or cart.
+mixin sk-compare(on)
+    rect.sk-strong(width='120' height='84')
+    rect.sk-page(x='8' y='8' width='94' height='68' rx='2')
+    each x in [13, 57]
+        rect.sk-soft(x=x y='13' width='40' height='46' rx='2')
+        +sk-stars(x + 4, 67, on === 'rate')
+        if on === 'cart'
+            circle.sk-key(cx=x + 33 cy='20' r='6')
+    circle(class=(on === 'close' ? 'sk-key' : 'sk-soft') cx='111' cy='14' r='6')
+
+mixin proofing-sketches
+    +sketch('gallery-open')
+        rect.sk-strong(x='10' y='13' width='52' height='8' rx='2')
+        +sk-photos(28, 0)
+    each n in [0, 1]
+        +sketch('gallery-check-' + (n + 1))
+            rect.sk-strong(x='10' y='13' width='52' height='8' rx='2')
+            +sk-photos(26, -1, true, n)
+    +sketch('gallery-compare')
+        rect.sk-strong(x='10' y='15' width='40' height='5' rx='2')
+        rect.sk-key(x='76' y='12' width='34' height='11' rx='2')
+        +sk-photos(28)
+    +sketch('gallery-export')
+        rect.sk-strong(x='10' y='13' width='40' height='8' rx='2')
+        rect.sk-key(x='72' y='12' width='38' height='11' rx='2')
+        +sk-photos(28)
+    +sketch('gallery-cart')
+        rect.sk-strong(x='10' y='13' width='52' height='8' rx='2')
+        circle.sk-key(cx='103' cy='18' r='7')
+        +sk-photos(28)
+    each on in ['next', 'back', 'rate']
+        +sketch('lightbox-' + on)
+            rect.sk-strong(width='120' height='84')
+            rect.sk-soft(x='34' y='8' width='52' height='58' rx='2')
+            circle(class=(on === 'back' ? 'sk-key' : 'sk-soft') cx='14' cy='38' r='9')
+            circle(class=(on === 'next' ? 'sk-key' : 'sk-soft') cx='106' cy='38' r='9')
+            path.sk-arrow(d='M16 34 12 38 16 42M104 34 108 38 104 42')
+            +sk-stars(44, 75, on === 'rate')
+    each on in ['rate', 'close', 'cart']
+        +sketch('compare-' + on)
+            +sk-compare(on)
+    +sketch('export')
+        rect.sk-strong(width='120' height='84')
+        rect.sk-page(x='10' y='16' width='100' height='52' rx='3')
+        rect.sk-strong(x='17' y='24' width='40' height='7' rx='2')
+        rect.sk-soft(x='17' y='46' width='52' height='12' rx='2')
+        rect.sk-key(x='75' y='46' width='28' height='12' rx='2')
+    +sketch('email')
+        rect.sk-soft(x='10' y='15' width='100' height='5' rx='2')
+        rect.sk-soft(x='10' y='26' width='100' height='5' rx='2')
+        rect.sk-strong(x='10' y='39' width='74' height='5' rx='2')
+        rect.sk-key(x='10' y='60' width='34' height='13' rx='2')
+    +sketch('cart')
+        rect.sk-strong(x='10' y='13' width='52' height='8' rx='2')
+        rect.sk-key(x='10' y='26' width='100' height='12' rx='2')
+        each y in [43, 59]
+            rect.sk-soft(x='10' y=y width='100' height='13' rx='2')
+            rect.sk-strong(x='13' y=y + 2 width='9' height='9' rx='1')
+
+//- Color Compare: the photo with sampling points. labels = a readout beside each point.
+mixin sk-viewer(points, labels)
+    rect.sk-soft(x='8' y='14' width='104' height='62' rx='2')
+    each p in points
+        if labels
+            rect.sk-page(x=p[0] + 8 y=p[1] - 7 width='40' height='14' rx='2')
+            rect.sk-key(x=p[0] + 12 y=p[1] - 2 width='32' height='4' rx='2')
+        circle.sk-point(cx=p[0] cy=p[1] r='6')
+
+//- The Color Compare window: wheel on top, readings in the footer.
+mixin sk-scope(one, two)
+    circle.sk-field(cx='60' cy='38' r='23')
+    circle.sk-soft(cx='54' cy='34' r='6')
+    if one
+        rect(class=one x='10' y='68' width='46' height='8' rx='2')
+        rect(class=two x='64' y='68' width='46' height='8' rx='2')
+
+//- Keyboard with Ctrl and one letter key in blue: k = [row, column].
+mixin sk-keys(k)
+    each y, r in [17, 33, 49]
+        - for (let c = 0; c < 7; c++)
+            rect(class=(k[0] === r && k[1] === c ? 'sk-key' : 'sk-soft') x=9 + c * 15 y=y width='12' height='12' rx='2')
+    rect.sk-key(x='9' y='65' width='20' height='11' rx='2')
+    rect.sk-soft(x='32' y='65' width='57' height='11' rx='2')
+    rect.sk-soft(x='92' y='65' width='19' height='11' rx='2')
+
+mixin colorcompare-sketches
+    +sketch('point-a')
+        +sk-viewer([[40, 34]])
+    +sketch('point-b')
+        +sk-viewer([[78, 56]])
+    +sketch('points')
+        +sk-viewer([[30, 30], [80, 38], [50, 62]])
+    +sketch('points-read')
+        +sk-viewer([[20, 28], [56, 46], [24, 64]], true)
+    +sketch('key-x')
+        +sk-keys([2, 2])
+    +sketch('key-p')
+        +sk-keys([0, 6])
+    +sketch('scope-both')
+        +sk-scope('sk-key', 'sk-key')
+    +sketch('scope-second')
+        +sk-scope('sk-soft', 'sk-key')
+    +sketch('scope-dropper')
+        +sk-scope
+        circle.sk-key(cx='19' cy='24' r='9')
+    +sketch('sliders')
+        each s, i in [[22, 74], [42, 44], [62, 88]]
+            rect.sk-soft(x='10' y=s[0] - 2 width='100' height='4' rx='2')
+            circle(class=(i === 1 ? 'sk-key' : 'sk-strong') cx=s[1] cy=s[0] r='7')
+
+//- Handwritten sticky notes with arrows between them: a design journey, one short lesson per stage.
+//- notes = [title, lesson]. Four across, two per row on phones. Loads the Caveat font, so use once per page.
+mixin step-notes(label, notes)
+    - const right = [['M3 17C11 8 24 7 40 16', 'M31 8C34 11 37 13 41 16C36 18 33 20 30 24'], ['M3 13C13 22 27 23 40 14', 'M30 9C34 10 38 12 41 14C38 17 36 20 34 25'], ['M3 16C10 11 15 20 22 15C28 11 33 14 40 15', 'M31 7C34 10 38 13 41 15C37 17 33 20 31 24']]
+    - const back = ['M104 3C101 20 72 15 50 19C31 22 20 27 15 39', 'M7 29C10 33 12 37 14 41C18 37 22 34 27 32']
+    link(href='https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&display=swap' rel='stylesheet')
+    ol.step-notes(aria-label=label)
+        each s, i in notes
+            li
+                .step-notes__note
+                    span.step-notes__n= i + 1
+                    span.step-notes__title= s[0]
+                    span.step-notes__text= s[1]
+                if i < notes.length - 1
+                    svg.step-notes__arrow(class=(i % 2 ? 'is-wide-only' : '') viewBox='0 0 44 30' aria-hidden='true')
+                        each d in right[i % 3]
+                            path(d=d)
+                    if i % 2
+                        svg.step-notes__arrow.is-back(viewBox='0 0 120 44' aria-hidden='true')
+                            each d in back
+                                path(d=d)
+
+mixin screen-steps(steps, max)
+    ol.screen-steps(style=`--n: ${max || 5};`)
+        each s, i in steps
+            li
+                svg.screen-steps__sketch(viewBox='0 0 120 84' aria-hidden='true')
+                    use(href='#sk-' + s[0])
+                span.screen-steps__n= (i + 1) + '.'
+                span.screen-steps__title!= s[1]
+                span.screen-steps__screen= s[2]

@@ -1,4 +1,5 @@
 include _header.pug
+include _steps.pug
 body
     .wrapper.bg-light-1
         .page
@@ -140,95 +141,44 @@ body
                     h2.looks-h3 Decision 2 · Preview beside the results
                     p In the legacy app, seeing large previews meant going back and forth between the results and each item. People put up with that because the preview was worth it. I wanted to keep the large preview and get rid of the back and forth, so I prototyped two directions.
                     h3.looks-h6 Same task, three flows
-                    p Look at large previews of three items and end up at the results. Every change of row is a change of screen.
+                    p Look at large previews of three items and end up at the results. Under each step is the screen it happens on.
+                    +step-sketches
+                        +dam-sketches
                     .split-figure.split-figure--options
                         .split-figure__group.is-worst
-                            p.split-figure__title Old flow
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/old.svg?v=3' width='680' height='152' alt="Old flow: 8 steps, 6 screen changes" loading='lazy')
-                                ol.cc-flow__steps
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Search
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span See results
-                                    li
-                                        span.cc-flow__lane Detail page
-                                        span Open item 1
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Back to results
-                                    li
-                                        span.cc-flow__lane Detail page
-                                        span Open item 2
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Back to results
-                                    li
-                                        span.cc-flow__lane Detail page
-                                        span Open item 3
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Back to results
-                                .cc-flow__stat
-                                    p.cc-flow__n 6
-                                    p.cc-flow__label Screen changes
-                                    p.cc-flow__note Every new preview means going back to the results first.
+                            h4.screen-steps__flow Old flow
+                            p.split-figure__lede 8 steps, 6 screen changes. Every new preview means going back to the results first.
+                            +screen-steps([
+                                ['search', 'Search', 'Results page'],
+                                ['results', 'See results', 'Results page'],
+                                ['detail', 'Open item&nbsp;1', 'Detail page'],
+                                ['results', 'Back to results', 'Results page'],
+                                ['detail', 'Open item&nbsp;2', 'Detail page'],
+                                ['results', 'Back to results', 'Results page'],
+                                ['detail', 'Open item&nbsp;3', 'Detail page'],
+                                ['results', 'Back to results', 'Results page']
+                            ])
                         .split-figure__group.is-picked
-                            p.split-figure__title Prototype A · Side panel (picked)
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/prototype-a.svg?v=3' width='680' height='152' alt="Prototype A · Side panel (picked): 5 steps, 0 screen changes" loading='lazy')
-                                ol.cc-flow__steps
-                                    li
-                                        span.cc-flow__lane Results and side panel
-                                        span Search
-                                    li
-                                        span.cc-flow__lane Results and side panel
-                                        span See results
-                                    li
-                                        span.cc-flow__lane Results and side panel
-                                        span Click card 1
-                                    li
-                                        span.cc-flow__lane Results and side panel
-                                        span Arrow to item 2
-                                    li
-                                        span.cc-flow__lane Results and side panel
-                                        span Arrow to item 3
-                                .cc-flow__stat
-                                    p.cc-flow__n 0
-                                    p.cc-flow__label Screen changes
-                                    p.cc-flow__note Results and preview share one screen.
+                            h4.screen-steps__flow Prototype A · Side panel (picked)
+                            p.split-figure__lede 5 steps, no screen changes. Results and preview share one screen.
+                            +screen-steps([
+                                ['search', 'Search', 'Results and side panel'],
+                                ['panel', 'See results', 'Results and side panel'],
+                                ['panel-1', 'Click card&nbsp;1', 'Results and side panel'],
+                                ['panel-2', 'Arrow to item&nbsp;2', 'Results and side panel'],
+                                ['panel-3', 'Arrow to item&nbsp;3', 'Results and side panel']
+                            ])
                         .split-figure__group
-                            p.split-figure__title Prototype B · Straight to fullscreen
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/prototype-b.svg?v=2' width='680' height='152' alt="Prototype B · Straight to fullscreen: 6 steps, 2 screen changes" loading='lazy')
-                                ol.cc-flow__steps
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Search
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span See results
-                                    li
-                                        span.cc-flow__lane Fullscreen
-                                        span Click card 1
-                                    li
-                                        span.cc-flow__lane Fullscreen
-                                        span Arrow to item 2
-                                    li
-                                        span.cc-flow__lane Fullscreen
-                                        span Arrow to item 3
-                                    li
-                                        span.cc-flow__lane Results page
-                                        span Close to get back to results
-                                .cc-flow__stat
-                                    p.cc-flow__n 2
-                                    p.cc-flow__label Screen changes
-                                    p.cc-flow__note Quick between previews, but the results are hidden until you close.
+                            h4.screen-steps__flow Prototype B · Straight to fullscreen
+                            p.split-figure__lede 6 steps, 2 screen changes. Quick between previews, but the results are hidden until you close.
+                            +screen-steps([
+                                ['search', 'Search', 'Results page'],
+                                ['results', 'See results', 'Results page'],
+                                ['fullscreen', 'Click card&nbsp;1', 'Fullscreen'],
+                                ['fullscreen', 'Arrow to item&nbsp;2', 'Fullscreen'],
+                                ['fullscreen', 'Arrow to item&nbsp;3', 'Fullscreen'],
+                                ['results', 'Close to get back to results', 'Results page']
+                            ])
 
             section.bg-light-1.section--continued
                 .content

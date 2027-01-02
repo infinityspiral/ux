@@ -368,6 +368,206 @@
 	font-size: var(--ds-typography-scale-body-small-size);
 }
 
+// Steps in an app or website: a loose sketch of the screen over each step (src/_steps.pug).
+// The sketch is narrower than its text, so the chevron gets space and the text still has room.
+// Steps never get narrower than 136px: extra ones start a new row, --n per row at most.
+.screen-steps {
+	--step-line: var(--cc-accent-text);
+	display: grid;
+	gap: var(--ds-space-md);
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--ds-typography-scale-body-size);
+	line-height: 1.3;
+
+	.is-worst & { --step-line: var(--ds-color-text-red); }
+	.is-picked & { --step-line: var(--cc-good-text); }
+
+	li {
+		position: relative;
+		display: grid;
+		// Second line starts under the title, not under the number.
+		grid-template-columns: 116px auto 1fr;
+		grid-template-rows: 1fr auto auto 1fr;
+		column-gap: var(--ds-space-2xs);
+		row-gap: var(--ds-space-2xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&::before { content: none; }
+	}
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(auto-fill, minmax(max(136px, (100% - (var(--n) - 1) * 24px) / var(--n) - 0.1px), 1fr));
+		gap: var(--ds-space-lg);
+		// Hides the chevron of a step that starts a new row
+		overflow-x: clip;
+
+		li {
+			grid-template-columns: auto 1fr;
+			grid-template-rows: none;
+			align-content: start;
+		}
+		li + li::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: -26px;
+			width: 11px;
+			height: 11px;
+			// Middle of the sketch: 35% of the step's width, less half of what the sketch gives up
+			margin-top: calc(35% - 11px);
+			border: solid var(--step-line);
+			border-width: 3px 3px 0 0;
+			transform: rotate(45deg);
+		}
+	}
+}
+// Flows that follow one another: much more space than between rows of steps (24px), so a new
+// flow doesn't read as one more row. No divider: the space and the flow title are enough.
+.split-figure > .split-figure__group:has(> .screen-steps) + .split-figure__group:has(> .screen-steps) {
+	margin-top: calc(var(--ds-space-3xl) - var(--ds-space-prose-paragraph)); // the figure's gap adds the rest
+
+	@media (min-width: $breakForDesktop) {
+		margin-top: calc(var(--ds-space-4xl) - var(--ds-space-prose-paragraph));
+	}
+}
+// Names the whole flow. Heading font and a bigger size, so it can't be mistaken for a step title.
+.screen-steps__flow:is(h3, h4) {
+	margin: 0;
+	font-family: var(--ds-typography-family-heading);
+	font-size: var(--ds-typography-scale-lead-size);
+	font-weight: var(--ds-typography-weight-bold);
+	line-height: var(--ds-typography-scale-lead-line-height);
+	letter-spacing: normal;
+
+	@media (min-width: $breakForTablet) {
+		font-size: var(--ds-typography-scale-title-size);
+		line-height: var(--ds-typography-scale-title-line-height);
+	}
+	+ .split-figure__lede { margin-top: var(--ds-space-2xs); }
+}
+.screen-steps__sketch {
+	grid-row: 1 / -1;
+	align-self: center;
+	box-sizing: border-box;
+	width: 104px;
+	border: var(--ds-border-width-sm) solid var(--ds-p-color-neutral-400);
+	border-radius: var(--ds-radius-sm);
+	background: var(--ds-p-color-neutral-0);
+
+	@media (min-width: $breakForTablet) {
+		grid-row: auto;
+		grid-column: 1 / -1;
+		width: calc(100% - 16px);
+		margin: 0 0 var(--ds-space-2xs);
+	}
+}
+.screen-steps__n {
+	grid-row: 2;
+	font-weight: var(--ds-typography-weight-semibold);
+	font-variant-numeric: tabular-nums;
+}
+.screen-steps__title {
+	grid-row: 2;
+	font-weight: var(--ds-typography-weight-semibold);
+	text-wrap: pretty;
+}
+.screen-steps__screen {
+	grid-row: 3;
+	grid-column: -2;
+	color: var(--ds-color-text-emphasis-low);
+	text-wrap: pretty;
+}
+// Handwritten sticky notes (src/_steps.pug, +step-notes). Square corners, a slight tilt and hand-drawn arrows.
+.content > ol.step-notes > li {
+	position: relative;
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&::before { content: none; }
+	&:nth-child(even) .step-notes__note { rotate: 1.2deg; }
+	&:nth-child(3n) .step-notes__note { rotate: -1.8deg; }
+}
+.content > ol.step-notes {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ds-space-2xl) var(--ds-space-3xl);
+	max-width: none;
+	margin: var(--ds-space-lg) 0 var(--ds-space-3xl);
+	padding: 0;
+	font: 500 22px/1.3 Caveat, cursive;
+
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0 52px; // arrow plus 6px on each side
+		margin-bottom: var(--ds-space-4xl);
+		font-size: 20px; // the longest title word has to fit a 113px note
+	}
+	@media (min-width: $breakForDesktop) { font-size: 25px; }
+}
+.step-notes__note {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ds-space-2xs);
+	min-width: 0;
+	min-height: 136px;
+	padding: var(--ds-space-sm) var(--ds-space-sm) var(--ds-space-md);
+	background: #FFF3B0;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+	rotate: -1deg;
+}
+.step-notes__n,
+.step-notes__title { font-weight: 700; }
+.step-notes__text {
+	margin-top: auto;
+	padding-top: var(--ds-space-2xs);
+	font-size: 20px;
+	color: var(--ds-color-text-emphasis-low);
+}
+.step-notes__arrow {
+	position: absolute;
+	z-index: 1;
+	top: 44px;
+	left: calc(100% + 4px);
+	width: 40px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	overflow: visible;
+
+	@media (min-width: $breakForTablet) { left: calc(100% + 6px); }
+	// Two per row on phones: the second note's arrow goes back to the start of the next row.
+	&.is-wide-only {
+		display: none;
+
+		@media (min-width: $breakForTablet) { display: block; }
+	}
+	&.is-back {
+		top: 100%;
+		left: -79px;
+		width: 110px;
+		height: 40px;
+
+		@media (min-width: $breakForTablet) { display: none; }
+	}
+}
+.sk-page { fill: var(--ds-p-color-neutral-0); }
+.sk-bar { fill: var(--ds-p-color-neutral-200); }
+.sk-soft { fill: #C9CDD1; }
+.sk-strong { fill: #8A9096; }
+.sk-key { fill: #7CB8E8; }
+.sk-point { fill: #7CB8E8; stroke: var(--ds-p-color-neutral-0); stroke-width: 2; }
+.sk-field { fill: var(--ds-p-color-neutral-0); stroke: #8A9096; stroke-width: 2; }
+.sk-arrow { fill: none; stroke: var(--ds-p-color-neutral-0); stroke-width: 3; }
+
 // Persona card: title plus a 2×2 grid of Facts / Problems / Behaviors / Goals, stacked on
 // mobile. Replaces a screenshot of the same table (Boeing New Business Generator).
 .persona-card {
