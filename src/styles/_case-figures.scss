@@ -519,6 +519,18 @@
 	gap: var(--ds-space-xl);
 }
 .split-figure__row--delight img + #{$look-h6} { margin-top: var(--ds-space-xl); }
+// A phone before and after in the page's opening figure: side by side from tablet up, filling the same
+// width as the previews above it, and set 48px below them.
+.split-figure__row--pair {
+	margin-top: var(--ds-space-prose-paragraph);
+
+	@media (min-width: $breakForTablet) {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+
+		.ui-shot { max-width: none; }
+	}
+}
 @media (min-width: $breakForDesktop) {
 	.split-figure__row--panels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	// Three options side by side.

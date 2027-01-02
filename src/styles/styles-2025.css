@@ -5843,6 +5843,19 @@ html.is-lightbox-open {
   margin-top: var(--ds-space-xl);
 }
 
+.split-figure__row--pair {
+  margin-top: var(--ds-space-prose-paragraph);
+}
+@media (min-width: 767px) {
+  .split-figure__row--pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .split-figure__row--pair .ui-shot {
+    max-width: none;
+  }
+}
+
 @media (min-width: 992px) {
   .split-figure__row--panels {
     grid-template-columns: repeat(3, minmax(0, 1fr));
