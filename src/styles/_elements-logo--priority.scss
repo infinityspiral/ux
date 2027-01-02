@@ -1831,6 +1831,34 @@ blockquote {
 	font-size: var(--ds-size-icon-tile-glyph);
 }
 
+// Who uses it: round portraits with the role underneath. 2 x 2 on phones, one row from tablet up.
+.persona-list {
+	margin: var(--ds-space-lg) 0 var(--ds-space-xl);
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(2, 128px);
+	gap: var(--ds-space-lg) var(--ds-space-xl);
+
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(4, 128px);
+	}
+	li {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		text-align: center;
+		color: var(--ds-color-text-emphasis-high);
+		font-size: var(--ds-typography-scale-body-size);
+		line-height: var(--ds-typography-scale-body-line-height);
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0 auto var(--ds-space-xs);
+	}
+}
+
 // Icon list with headings: icon left, centered on the heading line; description starts at the
 // heading's left edge. Plain text, no boxes. One column on mobile, two from tablet up.
 .icon-list {
