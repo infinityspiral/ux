@@ -33,7 +33,7 @@ mixin shot(title, img, w, h, alt, marks)
                     span.cc-legend__text= m[3]
 
 mixin card(status, title, works, costs, result)
-    li.cc-timeline__stage
+    li.cc-timeline__stage(class=status === 'Picked' ? 'is-picked' : 'is-not-picked')
         p.cc-timeline__pivot= status
         p.cc-timeline__title= title
         ul

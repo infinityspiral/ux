@@ -5817,6 +5817,25 @@ html.is-lightbox-open {
   line-height: inherit;
 }
 
+.cc-timeline--tradeoffs .cc-timeline__stage.is-picked {
+  --option-color: var(--ds-color-icon-positive);
+  --option-text: color-mix(in srgb, var(--ds-color-icon-positive) 50%, black);
+}
+.cc-timeline--tradeoffs .cc-timeline__stage.is-not-picked {
+  --option-color: var(--ds-color-icon-negative);
+  --option-text: var(--ds-color-icon-negative);
+}
+.cc-timeline--tradeoffs .cc-timeline__stage:is(.is-picked, .is-not-picked) {
+  border-color: color-mix(in srgb, var(--option-color) 45%, white);
+  background: color-mix(in srgb, var(--option-color) 6%, white);
+}
+.cc-timeline--tradeoffs .cc-timeline__stage:is(.is-picked, .is-not-picked) .cc-timeline__pivot {
+  color: var(--option-text);
+}
+.cc-timeline--tradeoffs .cc-timeline__stage:is(.is-picked, .is-not-picked) .cc-timeline__result {
+  border-top-color: color-mix(in srgb, var(--option-color) 25%, white);
+}
+
 .split-figure__row--phones .badged-img,
 .split-figure__row--phones .ui-shot,
 .split-figure__row--panels .badged-img,

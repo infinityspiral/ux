@@ -63,7 +63,7 @@ body
                     p #[strong What we gave up:] Some mobile features. Not everything on desktop made it to phones.
                     //- Three options: as many columns as fit, one on phones.
                     ol.cc-timeline.cc-timeline--tradeoffs(aria-label='Tradeoffs of each option' style='grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));')
-                        li.cc-timeline__stage
+                        li.cc-timeline__stage.is-picked
                             p.cc-timeline__pivot Picked
                             p.cc-timeline__title Fewer features, both screens
                             ul
@@ -80,7 +80,7 @@ body
                                     i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
                                     span Still two versions to design and build
                             p.cc-timeline__result #[strong Result:] Released. Very few people switched back, according to the team.
-                        li.cc-timeline__stage
+                        li.cc-timeline__stage.is-not-picked
                             p.cc-timeline__pivot Not picked
                             p.cc-timeline__title Desktop first
                             ul
@@ -97,7 +97,7 @@ body
                                     i.fa-solid.fa-thumbs-down(role='img' aria-label='Costs')
                                     span Leaves the mobile goal for later
                             p.cc-timeline__result #[strong Result:] We started this way, then built mobile alongside.
-                        li.cc-timeline__stage
+                        li.cc-timeline__stage.is-not-picked
                             p.cc-timeline__pivot Not picked
                             p.cc-timeline__title Full parity
                             ul

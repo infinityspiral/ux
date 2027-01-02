@@ -500,6 +500,24 @@
 	&::before { content: none; }
 	> i { line-height: inherit; }
 }
+// Picked and not picked: a soft tint with a darker border, both mixed from the thumb icon colors.
+.cc-timeline--tradeoffs .cc-timeline__stage {
+	&.is-picked {
+		--option-color: var(--ds-color-icon-positive);
+		--option-text: color-mix(in srgb, var(--ds-color-icon-positive) 50%, black); // the icon green is too light for text
+	}
+	&.is-not-picked {
+		--option-color: var(--ds-color-icon-negative);
+		--option-text: var(--ds-color-icon-negative);
+	}
+	&:is(.is-picked, .is-not-picked) {
+		border-color: color-mix(in srgb, var(--option-color) 45%, white);
+		background: color-mix(in srgb, var(--option-color) 6%, white);
+
+		.cc-timeline__pivot { color: var(--option-text); }
+		.cc-timeline__result { border-top-color: color-mix(in srgb, var(--option-color) 25%, white); }
+	}
+}
 
 // Battle Mage: phone screens and panel crops. The images keep their real size, so they stay sharp
 // when the row stacks; each legend runs in one column under its own screen.
