@@ -6022,6 +6022,19 @@ li:last-child > .version-steps__arrow {
 .craft__compare {
   margin-top: var(--ds-space-5xl);
 }
+@media (max-width: 766.98px) {
+  .craft__compare {
+    display: flex;
+    flex-direction: column;
+  }
+  .craft__compare .craft__phones {
+    order: -1;
+    margin-top: 0;
+  }
+  .craft__compare .craft__shots {
+    margin-top: var(--ds-space-3xl);
+  }
+}
 @media (min-width: 1280px) {
   .craft__compare {
     display: grid;
@@ -6147,7 +6160,6 @@ li:last-child > .version-steps__arrow {
 }
 
 .craft__teaser {
-  position: relative;
   display: grid;
   gap: var(--ds-space-xl);
   align-items: center;
@@ -6160,17 +6172,18 @@ li:last-child > .version-steps__arrow {
 .craft__teaser .craft__heading {
   text-wrap: balance;
 }
+.craft__teaser .craft__heading a {
+  color: inherit;
+  text-decoration: none;
+}
+.craft__teaser .craft__heading a:hover, .craft__teaser .craft__heading a:focus-visible {
+  text-decoration: underline;
+}
 .craft__teaser .craft__intro {
   margin-bottom: 0;
 }
 .craft__teaser .craft__link {
   margin-top: var(--ds-space-2xs);
-}
-.craft__teaser .craft__link a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
 }
 .craft__teaser .craft__teaser-shot {
   display: block;
