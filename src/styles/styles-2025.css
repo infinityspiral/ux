@@ -5586,99 +5586,6 @@ html.is-lightbox-open {
   font-weight: var(--ds-typography-weight-bold);
 }
 
-.cc-flow {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-prose-paragraph);
-  margin-top: var(--ds-space-prose-paragraph);
-}
-@media (min-width: 992px) {
-  .cc-flow {
-    display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: var(--ds-space-lg);
-    align-items: center;
-  }
-}
-
-.cc-flow__chart {
-  display: none;
-}
-@media (min-width: 992px) {
-  .cc-flow__chart {
-    display: block;
-  }
-}
-
-.cc-flow__steps {
-  display: grid;
-  gap: var(--ds-space-xs);
-  margin: 0;
-  padding: 0;
-  counter-reset: flow-step;
-}
-.cc-flow__steps li {
-  list-style: none;
-  position: relative;
-  counter-increment: flow-step;
-  margin: 0;
-  padding-left: var(--ds-space-lg);
-}
-.cc-flow__steps li::before {
-  content: counter(flow-step) ".";
-  position: absolute;
-  left: 0;
-}
-.cc-flow__steps .cc-flow__lane {
-  display: inline-block;
-  margin-right: var(--ds-space-xs);
-  padding: 0 var(--ds-space-xs);
-  border-radius: var(--ds-radius-xs);
-  background: var(--ds-color-surface-table-header);
-  font-size: var(--ds-typography-scale-body-small-size);
-  font-weight: var(--ds-typography-weight-semibold);
-}
-@media (min-width: 992px) {
-  .cc-flow__steps {
-    display: none;
-  }
-}
-
-.cc-flow__stat {
-  padding: var(--ds-space-md);
-  border: var(--ds-border-width-sm) solid var(--ds-color-border-hairline);
-  border-radius: var(--ds-radius-sm);
-  background: var(--ds-color-surface-raised);
-  text-align: center;
-}
-.cc-flow__stat p {
-  margin: 0;
-}
-
-.cc-flow__n {
-  color: var(--cc-accent-text);
-  font-size: var(--ds-typography-component-flow-number-size);
-  font-weight: var(--ds-typography-weight-bold);
-  line-height: var(--ds-typography-component-flow-number-line-height);
-}
-.split-figure__group:last-of-type .cc-flow__n {
-  color: var(--cc-good-text);
-}
-
-.split-figure .split-figure__group.is-worst .cc-flow__n {
-  color: var(--ds-color-text-red);
-}
-
-.cc-flow__label {
-  font-weight: var(--ds-typography-weight-semibold);
-}
-
-.cc-flow__note {
-  margin-top: var(--ds-space-xs) !important;
-  color: var(--ds-color-text-emphasis-low);
-  font-size: var(--ds-typography-scale-body-small-size);
-}
-
 .screen-steps {
   --step-line: var(--cc-accent-text);
   display: grid;
@@ -5735,11 +5642,11 @@ html.is-lightbox-open {
   }
 }
 
-.split-figure > .split-figure__group:has(> .screen-steps) + .split-figure__group:has(> .screen-steps) {
+.split-figure > .split-figure__group:has(> .screen-steps__flow) + .split-figure__group:has(> .screen-steps__flow) {
   margin-top: calc(var(--ds-space-3xl) - var(--ds-space-prose-paragraph));
 }
 @media (min-width: 992px) {
-  .split-figure > .split-figure__group:has(> .screen-steps) + .split-figure__group:has(> .screen-steps) {
+  .split-figure > .split-figure__group:has(> .screen-steps__flow) + .split-figure__group:has(> .screen-steps__flow) {
     margin-top: calc(var(--ds-space-4xl) - var(--ds-space-prose-paragraph));
   }
 }
@@ -5797,6 +5704,40 @@ html.is-lightbox-open {
   grid-column: -2;
   color: var(--ds-color-text-emphasis-low);
   text-wrap: pretty;
+}
+
+.sketch-copies {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--ds-space-xs);
+}
+.sketch-copies .screen-steps__sketch {
+  grid-row: auto;
+  grid-column: auto;
+  width: 100%;
+  margin: 0;
+}
+@media (min-width: 767px) {
+  .sketch-copies {
+    gap: var(--ds-space-md) var(--ds-space-lg);
+  }
+  .sketch-copies .screen-steps__sketch {
+    width: calc(100% - 16px);
+  }
+}
+
+.screen-steps--source .screen-steps__title,
+.screen-steps--source .screen-steps__screen {
+  grid-column: 2/-1;
+}
+@media (min-width: 767px) {
+  .screen-steps--source .screen-steps__title,
+  .screen-steps--source .screen-steps__screen {
+    grid-column: 1/-1;
+  }
+  .screen-steps--source li:nth-child(n+3)::after {
+    content: none;
+  }
 }
 
 .content > ol.step-notes > li {
@@ -6038,13 +5979,6 @@ html.is-lightbox-open {
   color: var(--ds-color-text-emphasis-normal);
   font-size: var(--ds-typography-scale-lead-size);
   font-style: italic;
-}
-
-.split-figure--options .split-figure__group .cc-flow__n {
-  color: var(--cc-accent-text);
-}
-.split-figure--options .split-figure__group.is-picked .cc-flow__n {
-  color: var(--cc-good-text);
 }
 
 .badged-img {

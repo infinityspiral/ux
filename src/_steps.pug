@@ -1,6 +1,6 @@
 //- Steps that happen in an app or website: a loose sketch of the screen over each step.
 //- Reference and rules: design-system/step-visuals.html, mockup 2.
-//- Once per page: +step-sketches with that page's set inside (+dam-sketches, +battlemage-sketches, +proofing-sketches, +colorcompare-sketches).
+//- Once per page: +step-sketches with that page's set inside (+dam-sketches, +battlemage-sketches, +proofing-sketches, +colorcompare-sketches, +content-item-sketches).
 //- Then +screen-steps([[sketch, step, screen], …], maxColumns) for each flow. Blue marks what matters in the step.
 
 mixin sk-cards(x, n, w, gap, on)
@@ -225,6 +225,61 @@ mixin step-notes(label, notes)
                         svg.step-notes__arrow.is-back(viewBox='0 0 120 44' aria-hidden='true')
                             each d in back
                                 path(d=d)
+
+//- Content item sketches: p = [kind, x, y, width, height]. i image, t title, l line, k the part that changes.
+mixin sk-parts(parts)
+    - const kinds = {i: 'sk-soft', t: 'sk-strong', l: 'sk-soft', k: 'sk-key'}
+    each p in parts
+        rect(class=kinds[p[0]] x=p[1] y=p[2] width=p[3] height=p[4] rx='2')
+
+mixin content-item-sketches
+    //- Ten versions of the same item: same parts, each in its own order and layout.
+    -
+        const versions = [
+            [['i', 10, 14, 44, 62], ['t', 60, 16, 44, 7], ['l', 60, 30, 50, 5], ['k', 60, 42, 30, 9], ['l', 60, 58, 42, 5]],
+            [['t', 10, 14, 60, 7], ['i', 10, 27, 100, 32], ['l', 10, 66, 46, 5], ['k', 78, 64, 32, 9]],
+            [['k', 10, 14, 34, 9], ['l', 52, 16, 58, 5], ['i', 10, 30, 100, 30], ['t', 10, 67, 64, 7]],
+            [['t', 10, 15, 46, 7], ['l', 10, 30, 50, 5], ['l', 10, 42, 40, 5], ['k', 10, 62, 36, 10], ['i', 66, 14, 44, 62]],
+            [['i', 34, 13, 52, 32], ['t', 34, 50, 52, 6], ['k', 42, 61, 36, 8], ['l', 34, 74, 52, 4]],
+            [['i', 10, 14, 22, 18], ['t', 38, 15, 50, 7], ['l', 38, 26, 72, 5], ['l', 10, 42, 100, 5], ['l', 10, 52, 100, 5], ['k', 74, 64, 36, 10]],
+            [['i', 10, 14, 100, 40], ['k', 10, 60, 28, 14], ['t', 44, 60, 66, 6], ['l', 44, 70, 46, 4]],
+            [['l', 10, 15, 34, 5], ['t', 10, 25, 50, 7], ['k', 82, 15, 28, 10], ['i', 10, 38, 64, 38], ['l', 82, 40, 28, 5], ['l', 82, 51, 28, 5]],
+            [['i', 10, 14, 30, 28], ['i', 10, 48, 30, 28], ['t', 48, 16, 62, 7], ['k', 48, 30, 62, 8], ['l', 48, 50, 62, 5], ['l', 48, 61, 44, 5]],
+            [['t', 30, 14, 60, 7], ['k', 44, 26, 32, 8], ['i', 20, 40, 80, 28], ['l', 30, 73, 60, 4]],
+        ]
+    each v, n in versions
+        +sketch('version-' + (n + 1))
+            +sk-parts(v)
+    +sketch('shared-item')
+        +sk-parts([['i', 30, 13, 60, 34], ['l', 30, 52, 20, 4], ['t', 30, 59, 60, 6], ['k', 30, 69, 40, 8]])
+    +sketch('view-card')
+        +sk-parts([['i', 12, 14, 42, 32], ['t', 12, 51, 42, 6], ['l', 12, 62, 28, 5], ['i', 66, 14, 42, 32], ['t', 66, 51, 42, 6], ['l', 66, 62, 28, 5]])
+    +sketch('view-grid')
+        each y in [14, 35, 56]
+            +sk-parts([['i', 10, y, 20, 15], ['t', 36, y + 4, 40, 6], ['l', 82, y + 5, 28, 5]])
+    +sketch('view-preview')
+        +sk-cards(10, 2, 18, 4)
+        +sk-parts([['i', 58, 14, 52, 36], ['t', 58, 55, 46, 6], ['l', 58, 66, 30, 5]])
+    +sketch('view-detail')
+        +sk-parts([['i', 10, 14, 62, 42], ['t', 10, 61, 50, 7], ['l', 10, 72, 32, 4], ['l', 80, 16, 30, 5], ['l', 80, 27, 30, 5], ['l', 80, 38, 22, 5]])
+
+//- Many copies of one thing, for a count. Decorative, so the line above it has to say what there are.
+mixin sketch-copies(prefix, n)
+    .sketch-copies(aria-hidden='true')
+        - for (let c = 1; c <= n; c++)
+            svg.screen-steps__sketch(viewBox='0 0 120 84')
+                use(href='#sk-' + prefix + '-' + c)
+
+//- One source and the screens that follow it. Only the source gets an arrow. Each item = [sketch, title, note].
+mixin sketch-source(items)
+    ul.screen-steps.screen-steps--source(style=`--n: ${items.length};`)
+        each s in items
+            li
+                svg.screen-steps__sketch(viewBox='0 0 120 84' aria-hidden='true')
+                    use(href='#sk-' + s[0])
+                span.screen-steps__title= s[1]
+                if s[2]
+                    span.screen-steps__screen= s[2]
 
 mixin screen-steps(steps, max)
     ol.screen-steps(style=`--n: ${max || 5};`)

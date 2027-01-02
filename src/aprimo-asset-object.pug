@@ -1,4 +1,5 @@
 include _header.pug
+include _steps.pug
 body
     .wrapper.bg-light-1
         .page
@@ -119,35 +120,28 @@ body
                     p I had two ways to deal with 10 versions owned by 5 teams: fix each app separately, or replace them all with one shared object.
                     p I went with the shared content item, and ruled out separate fixes on paper because the audit made the case by itself. Fixing each app would have made 10 versions nicer and left us with 10 versions. They'd have started drifting again with the next feature.
                     h3.looks-h6 Where one change lands
-                    p How many versions have to be updated when a property or CTA changes. Counted from the audit, not measured.
+                    p How many versions have to be updated when a property or CTA changes. Blue marks each place the change has to be made. Counted from the audit, not measured.
+                    +step-sketches
+                        +content-item-sketches
                     .split-figure.split-figure--options
                         .split-figure__group.is-worst
-                            p.split-figure__title Old setup
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/content-item-old.svg' width='680' height='152' alt="Old setup: one change has to be made in 10 versions" loading='lazy')
-                                .cc-flow__stat
-                                    p.cc-flow__n 10
-                                    p.cc-flow__label Versions to maintain
-                                    p.cc-flow__note Each one is built and maintained on its own.
+                            h4.screen-steps__flow Old setup
+                            p.split-figure__lede 10 versions to maintain. Each one is built and maintained on its own.
+                            +sketch-copies('version', 10)
                         .split-figure__group
-                            p.split-figure__title Separate fixes (not picked)
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/content-item-separate.svg' width='680' height='152' alt="Separate fixes: one change still has to be made in 10 versions" loading='lazy')
-                                .cc-flow__stat
-                                    p.cc-flow__n 10
-                                    p.cc-flow__label Versions to maintain
-                                    p.cc-flow__note Each one improves, but there are still 10.
+                            h4.screen-steps__flow Separate fixes (not picked)
+                            p.split-figure__lede 10 versions to maintain. Each one improves, but there are still 10.
+                            +sketch-copies('version', 10)
                         .split-figure__group.is-picked
-                            p.split-figure__title Shared content item (picked)
-                            .cc-flow
-                                .cc-flow__chart
-                                    img(src='images/aprimo/flows/content-item-shared.svg' width='680' height='152' alt="Shared content item: one change is made once and reaches the Card, Grid, Intermediate Preview and Detail Page views" loading='lazy')
-                                .cc-flow__stat
-                                    p.cc-flow__n 1
-                                    p.cc-flow__label Version to maintain
-                                    p.cc-flow__note The rules live in one place and all 4 views follow them.
+                            h4.screen-steps__flow Shared content item (picked)
+                            p.split-figure__lede 1 version to maintain. The rules live in one place and all 4 views follow them.
+                            +sketch-source([
+                                ['shared-item', 'Shared content item', 'The one place to change'],
+                                ['view-card', 'Card'],
+                                ['view-grid', 'Grid'],
+                                ['view-preview', 'Intermediate Preview'],
+                                ['view-detail', 'Detail Page'],
+                            ])
 
             section.bg-light-1.section--continued
                 .content
