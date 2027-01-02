@@ -59,7 +59,7 @@ body
                             img(src='images/aquent/aquent-card-logo.png', alt='Aquent', style='opacity: 1')
 
 
-            //- Teaser for design-craft.html
+            //- Teaser for design-craft.html. A click anywhere in it opens that page (see .craft__teaser in _craft.scss).
             section.bg-light-2.craft
                 .content
                     .craft__teaser
@@ -68,9 +68,9 @@ body
                             p.craft__intro <strong>Can it though? </strong>Claude’s first version of my app was functional, but the flow wasn’t intuitive and it could have been any app. Getting from the first screen to the final took judgment about what to cut, what to stress and how it should feel to use.
                             p.craft__link
                                 a(href='design-craft.html') Find out more
-                        figure.craft__teaser-shot
+                        a.craft__teaser-shot(href='design-craft.html')
                             img.ui-shot(src='images/battlemage/wizard-tracker-desktop.jpg' alt="Claude’s first version of the app, Wizard Tracker: dark gray panels, a long filter list and plain spell cards that all look alike." width='1280' height='900' loading='lazy')
-                            figcaption: a(href='design-craft.html') How did AI miss on this design?
+                            span.craft__teaser-caption How did AI miss on this design?
 
             section.bg-light-1
                 .content.content--compact-cards#project-content
@@ -78,40 +78,6 @@ body
                     //.sidenote
                     //    p <strong>Bridging the gap between design and engineering</strong>
                     //    p I previously developed this site from scratch using HTML5, CSS3, and JS using Node.js to run a local preview server which compiles and minifies Sass on the fly with Autoprefixer, CSS Lint and ES Lint. Version control is run through Github pages. I have a wide range of skills enabling me to bridge the communication gap between business stakeholders, designers and engineering teams.
-
-                    h3.looks-h4.projects-heading New AI-assisted prototyping
-                    p.projects-intro Human design preferences paired with Claude Code to build full interactive prototypes. Testing real interactions from the first version.
-                    .projects.projects--compact
-                        +flipCard('battlemage.html', 'battlemage')
-                            .preview
-                            .title <span class="card-brand"><span class="company">Personal Project</span></span> <span class="card-project"><span class="card-project-icon"></span>Battle Mage</span> <span class="card-subtitle">D&amp;D Spell Finder</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a spell finder in 2 days that 5+ other players have used in real games. Saving your first spell takes 1 step instead of 5.
-                            p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
-                        +flipCard('colorcompare.html', 'colorcompare')
-                            .preview
-                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> <span class="card-project"><span class="card-project-icon"></span>Color Compare</span> <span class="card-subtitle">Windows Software</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a live HSL color readout that floats on top of Capture One, so I can match skin tones across a set where my eyes are already looking. Two pivots and four sessions from first commit to shipped app.
-                            p.overview <strong>Overview: </strong> Capture One's color readouts are RGB and sit in fixed spots, so matching skin tones across a set meant guessing. I designed and built, with Claude as a coding partner, an always-on-top Windows app that shows live HSL at markers I drop on the image.
-                        +flipCard('proofing-gallery.html', 'proofing-gallery')
-                            .preview
-                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
-                            .tags
-                                .tag.ux UX
-                                .tag.ui UI
-                                .tag.fd Dev
-                                .tag.ai AI
-                            p.impact <strong>Impact: </strong> Built a self-hosted photo proofing tool in 2 days. Clients compare similar shots side by side and send their picks without help, and other photographers have asked to buy it.
-                            p.overview <strong>Overview: </strong> Most proofing tools make clients star-rate thumbnails, but people choose by seeing similar shots side by side, as large as possible. I designed and built a self-hosted gallery for comparing, selecting and checking out, using AI-assisted prototyping.
 
                     h3.looks-h4.projects-heading Enterprise products
                     p.projects-intro Large systems with real customers, several teams and years of history to work around. Some of my highest-stakes work is confidential, but the case studies below show the same research, prioritization, and systems thinking I bring to every project.
@@ -176,8 +142,8 @@ body
                                 .tag.uxr UXR
                                 .tag.redacted Limited
                             //small.description <strong>Context: </strong> Leveraging data-driven design to uncover unknown problems and frame solution strategy for teams across the organization alongside new feature development.
-                            p.impact <strong>Impact: </strong> 5+ years as the solo designer on 6 enterprise web and mobile apps that touched billions in sales and services, from e-commerce for $750,000+ machinery to parts and service tools.
-                            p.overview <strong>Overview: </strong> Internal and customer-facing apps for dealers, sales staff, warehouses and management: purchase quotes, warranties, service agreements, parts inventory and scheduling. Few visuals could leave the company, so this one is mostly told in words.
+                            p.impact <strong>Impact: </strong> Designed apps that touched billions in sales and services, from e-commerce for $750,000+ machinery to parts and service tools.
+                            p.overview <strong>Overview: </strong> 5+ years as the solo designer on 6 internal and customer-facing web and mobile apps for dealers, sales staff, warehouses and management: purchase quotes, warranties, service agreements, parts inventory and scheduling. Few visuals could leave the company, so this one is mostly told in words.
                         //- PixelMania is off the homepage; the page still works at pixelmania.html. To bring the card back, un-comment this block.
                             +flipCard('pixelmania.html', 'pixelmania')
                                 .preview
@@ -197,6 +163,40 @@ body
                         //    small.description <strong>Context: </strong> Leveraging data-driven design to uncover unknown problems and frame solution strategy for teams across the organization alongside new feature development.
                         //    p.impact <strong>Impact: </strong> Helped the business turn a cyber security report into a format people might actually want to read by leveraging pop culture (The Walking Dead) and infographics.
                         //
+
+                    h3.looks-h4.projects-heading New AI-assisted prototyping
+                    p.projects-intro Human design preferences paired with Claude Code to build full interactive prototypes. Testing real interactions from the first version.
+                    .projects.projects--compact
+                        +flipCard('battlemage.html', 'battlemage')
+                            .preview
+                            .title <span class="card-brand"><span class="company">Personal Project</span></span> <span class="card-project"><span class="card-project-icon"></span>Battle Mage</span> <span class="card-subtitle">D&amp;D Spell Finder</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Player turns are faster and their actions are more organized. 5+ other players have used it in real games.
+                            p.overview <strong>Overview: </strong> Players were paging through a book mid-combat while everyone waited. My first version tried to track everything, so I cut it down to one job: find the right spell fast, on a phone. I designed it and directed the build with Claude.
+                        +flipCard('colorcompare.html', 'colorcompare')
+                            .preview
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> <span class="card-project"><span class="card-project-icon"></span>Color Compare</span> <span class="card-subtitle">Windows Software</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> I match skin tones across a set in fewer passes, with live HSL readouts right where I'm already looking.
+                            p.overview <strong>Overview: </strong> Capture One's color readouts are RGB and sit in fixed spots, so matching skin tones across a set meant guessing. I designed and built, with Claude as a coding partner, an always-on-top Windows app that shows live HSL at markers I drop on the image.
+                        +flipCard('proofing-gallery.html', 'proofing-gallery')
+                            .preview
+                            .title <span class="card-brand"><span class="card-logo"></span><span class="company">InfinitySpiral</span></span> Client Proofing Gallery <span class="card-subtitle">Ecom Signoff/Checkout</span>
+                            .tags
+                                .tag.ux UX
+                                .tag.ui UI
+                                .tag.fd Dev
+                                .tag.ai AI
+                            p.impact <strong>Impact: </strong> Clients compare similar shots side by side and send their picks without help. Other photographers have asked to buy it.
+                            p.overview <strong>Overview: </strong> Most proofing tools make clients star-rate thumbnails, but people choose by seeing similar shots side by side, as large as possible. I designed and built a self-hosted gallery for comparing, selecting and checking out, using AI-assisted prototyping.
 
             section.bg-light-2
                 .content

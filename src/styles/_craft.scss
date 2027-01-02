@@ -16,16 +16,18 @@
 .content > p.craft__intro {
 	max-width: 65ch;
 }
-.craft__points {
-	display: grid;
-	gap: var(--ds-p-space-48);
+// The before and after on desktop, the same pair on a phone, the animation, and the lists. Stacked in that
+// order on phones and tablets. From 1280px the desktop shots sit left of the lists, with the rest
+// under both. Any narrower and the lists run far past the images.
+.craft__compare {
 	margin-top: var(--ds-space-5xl);
-}
-// Before and after, stacked at full width, with the text groups between them.
-.craft__shots {
-	display: grid;
-	gap: var(--ds-p-space-48);
-	margin-top: var(--ds-space-xl);
+
+	@media (min-width: 1280px) {
+		display: grid;
+		grid-template: 'shots points' auto 'phones phones' auto 'quill quill' auto / 3fr 2fr;
+		column-gap: var(--ds-p-space-48);
+		align-items: start;
+	}
 
 	.split-figure__title {
 		margin-bottom: var(--ds-space-prose-label);
@@ -35,24 +37,54 @@
 		width: 100%;
 		margin: 0;
 	}
-
-	// Added to the grid gap: 80px above the text groups, 64px above the After heading.
-	.craft__points { margin-top: var(--ds-space-xl); }
-	.craft__after { margin-top: var(--ds-space-md); }
-	// the animation belongs to the After image above it
-	.craft__quill {
-		margin-top: var(--ds-space-lg);
-
-		small.caption {
-			display: block;
-			margin-top: var(--ds-space-prose-label);
-			line-height: var(--ds-typography-scale-body-small-line-height); // wraps to two lines on phones
-		}
+	// Says which screen the preview shows.
+	small.caption {
+		display: block;
+		margin: var(--ds-space-prose-label) 0 0;
 	}
+}
+.craft__points {
+	display: grid;
+	grid-area: points;
+	gap: var(--ds-p-space-48);
+	margin-top: var(--ds-space-5xl);
+
+	// Down by the Before heading (one line plus its gap), so the first icon lines up with the top of the image.
+	@media (min-width: 1280px) {
+		margin-top: calc(1lh + var(--ds-space-prose-label));
+	}
+}
+.craft__shots {
+	display: grid;
+	grid-area: shots;
+	gap: var(--ds-space-3xl);
+
+	@media (min-width: 1280px) { gap: var(--ds-space-xl); } // keeps the column close to the height of the lists
+}
+// The same two versions on a phone. Stacked on phones, side by side at the left from tablet up.
+.craft__phones {
+	display: grid;
+	grid-area: phones;
+	grid-template-columns: minmax(0, 375px);
+	gap: var(--ds-space-3xl);
+	margin-top: var(--ds-space-3xl);
+
+	@media (min-width: $breakForTablet) {
+		grid-template-columns: repeat(2, minmax(0, 375px));
+		gap: var(--ds-space-xl);
+	}
+}
+// The animation has its own heading, spaced like the one above After.
+.craft__quill {
+	grid-area: quill;
+	margin-top: var(--ds-space-3xl);
 }
 .craft__points {
 	@media (min-width: $breakForTablet) {
 		grid-template-columns: 1fr 1fr; // two by two, lined up with the screenshots above
+	}
+	@media (min-width: 1280px) {
+		grid-template-columns: 1fr; // one column beside the screenshots
 	}
 
 	h2,
@@ -88,12 +120,11 @@
 	margin-bottom: 0;
 
 	+ .craft__link { margin-top: var(--ds-space-2xs); }
-	+ .craft__link + .craft__shots { margin-top: var(--ds-space-5xl); }
 }
 .craft__link {
 	margin: var(--ds-space-lg) 0 0;
 
-	.craft__shots + & { margin-top: var(--ds-space-3xl); } // the one that closes the page
+	.craft__compare + & { margin-top: var(--ds-space-3xl); } // the one that closes the page
 
 	a {
 		display: inline-block;
@@ -101,7 +132,9 @@
 	}
 }
 // Homepage teaser: copy on the left, the first draft on the right. Stacked on phones.
+// The whole block is one click target: the "Find out more" link is stretched over it.
 .craft__teaser {
+	position: relative;
 	display: grid;
 	gap: var(--ds-space-xl);
 	align-items: center;
@@ -110,18 +143,21 @@
 
 	.craft__heading { text-wrap: balance; }
 	.craft__intro { margin-bottom: 0; }
-	.craft__link { margin-top: var(--ds-space-2xs); }
-	.craft__teaser-shot { margin: 0; }
-	// Plain text, not the boxed figcaption used elsewhere.
-	figcaption {
-		margin: 0;
-		padding: 0;
-		border: 0;
+	.craft__link {
+		margin-top: var(--ds-space-2xs);
 
-		a {
-			display: inline-block;
-			padding-block: var(--ds-space-sm); // 44px tap target, and the gap under the image
+		a::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
 		}
+	}
+	// Image and caption are one link, which also keeps the image out of the lightbox.
+	.craft__teaser-shot { display: block; }
+	.craft__teaser-caption {
+		display: block;
+		padding-block: var(--ds-space-sm); // the gap under the image
 	}
 	img {
 		display: block;
