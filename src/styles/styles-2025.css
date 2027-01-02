@@ -6169,9 +6169,25 @@ li:last-child > .version-steps__arrow {
 .craft__teaser .craft__teaser-shot {
   display: block;
 }
-.craft__teaser .craft__teaser-caption {
-  display: block;
-  padding-block: var(--ds-space-sm);
+.craft__teaser .craft__teaser-pair {
+  display: grid;
+  gap: var(--ds-space-lg);
+}
+@media (min-width: 767px) {
+  .craft__teaser .craft__teaser-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.craft__teaser .craft__teaser-pair img {
+  height: auto;
+  aspect-ratio: 780/914;
+  object-fit: cover;
+  object-position: top;
+}
+.craft__teaser .craft__teaser-label {
+  display: inline-block;
+  margin-bottom: var(--ds-space-prose-label);
+  font-weight: var(--ds-typography-weight-bold);
 }
 .craft__teaser img {
   display: block;

@@ -131,7 +131,8 @@
 		padding-block: var(--ds-space-sm); // 44px+ tap target
 	}
 }
-// Homepage teaser: copy on the left, the first draft on the right. Stacked on phones.
+// Homepage teaser: copy on the left, the first draft and the final on a phone on the right. All stacked
+// on phones.
 // The whole block is one click target: the "Find out more" link is stretched over it.
 .craft__teaser {
 	position: relative;
@@ -153,11 +154,25 @@
 			z-index: 1;
 		}
 	}
-	// Image and caption are one link, which also keeps the image out of the lightbox.
+	// The images and their labels are one link, which also keeps the images out of the lightbox.
 	.craft__teaser-shot { display: block; }
-	.craft__teaser-caption {
-		display: block;
-		padding-block: var(--ds-space-sm); // the gap under the image
+	.craft__teaser-pair {
+		display: grid;
+		gap: var(--ds-space-lg);
+
+		@media (min-width: $breakForTablet) { grid-template-columns: 1fr 1fr; }
+	}
+	// Only the top of each screen: the draft is still all controls where the final shows its first spell.
+	.craft__teaser-pair img {
+		height: auto;
+		aspect-ratio: 780 / 914;
+		object-fit: cover;
+		object-position: top;
+	}
+	.craft__teaser-label {
+		display: inline-block; // keeps the link's underline off it
+		margin-bottom: var(--ds-space-prose-label);
+		font-weight: var(--ds-typography-weight-bold);
 	}
 	img {
 		display: block;
